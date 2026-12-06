@@ -85,7 +85,7 @@ jobs:
 
       - name: Upload docs/ (image cards) for GitHub Pages
         if: steps.draft.outputs.status == 'ready'
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: docs
 
