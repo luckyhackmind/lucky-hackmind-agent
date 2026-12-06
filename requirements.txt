@@ -1,5 +1,5 @@
 anthropic>=0.40
 feedparser>=6.0.11
-requests>=2.32
+requests>=2.34.2
 PyYAML>=6.0.1
 Pillow>=10.4
