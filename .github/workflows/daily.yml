@@ -38,7 +38,7 @@ jobs:
       status: ${{ steps.draft.outputs.status }}
       date: ${{ steps.draft.outputs.date }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-python@v6
         with:
@@ -109,7 +109,7 @@ jobs:
     # reviewer there, see README). "publish-auto" has no reviewers.
     environment: ${{ vars.APPROVAL_MODE == 'false' && 'publish-auto' || 'publish-approval' }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.ref_name }}    # latest commit, including today's draft
 
