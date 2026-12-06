@@ -1,0 +1,144 @@
+# Daily cybersecurity post for Lucky Hackmind.
+#
+# 08:47 JST = 23:47 UTC on the PREVIOUS day (Japan is UTC+9, no daylight saving).
+# GitHub may start scheduled runs a few minutes late at busy times.
+#
+# Flow:  draft  ->  deploy image to GitHub Pages  ->  publish (waits for your
+#        approval when the APPROVAL_MODE repository variable is "true")
+#
+# Safety: nothing is posted unless the DRY_RUN repository variable is "false".
+
+name: Daily cyber post
+
+on:
+  schedule:
+    - cron: "47 23 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (generate only, never post)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write     # commit drafts, logs and state back to the repo
+  pages: write        # publish the image card to GitHub Pages
+  id-token: write     # required by actions/deploy-pages
+
+env:
+  # Manual runs use the checkbox; scheduled runs use the repository variable.
+  DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && (inputs.dry_run && 'true' || 'false') || (vars.DRY_RUN || 'true') }}
+  APPROVAL_MODE: ${{ vars.APPROVAL_MODE || 'true' }}
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    outputs:
+      status: ${{ steps.draft.outputs.status }}
+      date: ${{ steps.draft.outputs.date }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Token health check
+        continue-on-error: true
+        run: python -m agent.main health
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          META_APP_ID: ${{ secrets.META_APP_ID }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          LINKEDIN_CLIENT_ID: ${{ secrets.LINKEDIN_CLIENT_ID }}
+          LINKEDIN_CLIENT_SECRET: ${{ secrets.LINKEDIN_CLIENT_SECRET }}
+          LINKEDIN_TOKEN_EXPIRES_AT: ${{ secrets.LINKEDIN_TOKEN_EXPIRES_AT }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+
+      - name: Research, write and build the draft
+        id: draft
+        run: python -m agent.main draft
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}     # higher GitHub search rate limit
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+
+      - name: Commit draft, card and logs
+        if: always()
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output docs logs state || true
+          git diff --cached --quiet || git commit -m "draft: ${{ steps.draft.outputs.date || 'run' }}"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Upload docs/ (image cards) for GitHub Pages
+        if: steps.draft.outputs.status == 'ready'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+
+  deploy-pages:
+    needs: draft
+    if: needs.draft.outputs.status == 'ready'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  publish:
+    needs: [draft, deploy-pages]
+    if: needs.draft.outputs.status == 'ready'
+    runs-on: ubuntu-latest
+    # With APPROVAL_MODE=true this job waits in the "publish-approval"
+    # environment until you click Approve (add yourself as a required
+    # reviewer there, see README). "publish-auto" has no reviewers.
+    environment: ${{ vars.APPROVAL_MODE == 'false' && 'publish-auto' || 'publish-approval' }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}    # latest commit, including today's draft
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Publish
+        run: python -m agent.main publish --date "${{ needs.draft.outputs.date }}"
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          LINKEDIN_PERSON_URN: ${{ secrets.LINKEDIN_PERSON_URN }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+
+      - name: Commit updated state and logs
+        if: always()
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add logs state || true
+          git diff --cached --quiet || git commit -m "published: ${{ needs.draft.outputs.date }}"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

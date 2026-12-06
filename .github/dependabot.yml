@@ -1,0 +1,11 @@
+# Keeps the GitHub Actions and Python packages up to date with small PRs.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: monthly

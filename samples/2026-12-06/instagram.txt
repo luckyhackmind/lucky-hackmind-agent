@@ -1,0 +1,22 @@
+🛡️ Daily Cyber Brief · Sun, 6 Dec 2026
+
+📰 Top stories
+1. CISA: PingIDM and Azure API flaws under attack: CISA added two Ping Identity PingIDM bugs and one Azure API Management bug to its Known Exploited Vulnerabilities list after attackers began abusing them. The Azure issue only hits the Classic tier.
+2. Acronis backup plugin for cPanel exploited: Acronis confirmed limited, targeted attacks on a flaw in its Backup plugin for cPanel/WHM and its Plesk extension that can expose sensitive information. CISA now lists it as known exploited.
+3. TeamCity bug targeted one day after disclosure: Attackers started going after CVE-2026-136858 in self-hosted JetBrains TeamCity a day after it was revealed. The bug lets an outsider pose as a trusted build agent.
+
+🤖 AI update: AI models helped find weaknesses in web crypto. Anthropic and OpenAI say their researchers, working with unreleased AI models, separately uncovered weaknesses in the cryptography that protects internet traffic and shared the details with U.S. officials.
+
+🛠️ Tool of the Day: Betterleaks. Scans git history, files and GitHub or GitLab projects for passwords, API keys and tokens that were committed by mistake.
+(Authorized use only.)
+
+🎓 Learning Pathway · Day 1: How the internet moves data
+Anything you send online is cut into small packets, each labelled with where it is going. Routers pass them along hop by hop, like a relay of post offices, and the other device puts them back together. Knowing this path shows where data can be watched, slowed or blocked.
+Free resource: Cloudflare Learning: How does the internet work?
+
+💡 Tip: Never paste passwords or API keys into code, chats or tickets. Keep them in a password manager or secrets vault, and rotate any you think leaked.
+
+Sources: The Hacker News, BleepingComputer, GitHub
+🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio
+
+#CyberSecurity #InfoSec #VulnerabilityManagement #DevSecOps #CISA #BlueTeam #AI #PostQuantum #AppSec #CyberAwareness

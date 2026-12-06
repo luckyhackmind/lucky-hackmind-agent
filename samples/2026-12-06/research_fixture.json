@@ -1,0 +1,143 @@
+{
+  "_note": "Real items published 3-5 Dec 2026, collected by hand for the DRY_RUN sample because the build machine could not reach the RSS feeds directly. 'summary' fields are short factual notes standing in for each feed's description. A live run fills this in automatically from config/sources.yaml.",
+  "lookback_hours": 48,
+  "kev_cves": [
+    "CVE-2026-80325",
+    "CVE-2026-80326",
+    "CVE-2026-139934",
+    "CVE-2026-87887"
+  ],
+  "feed_errors": [],
+  "news": [
+    {
+      "title": "Critical JetBrains TeamCity flaw exploited to hijack build agents",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
+      "source": "BleepingComputer",
+      "published": "2026-12-04T19:18:00+00:00",
+      "summary": "Attackers began targeting JetBrains TeamCity On-Premises through CVE-2026-136858, an authentication bypass that lets someone impersonate an authorized build agent, one day after disclosure according to watchTowr. JetBrains fixed it in versions 2026.1.7, 2026.2.3 and 2026.3. Build secrets and software artifacts could be exposed.",
+      "category": "news",
+      "weight": 1.15,
+      "cves": [
+        "CVE-2026-136858"
+      ],
+      "in_kev": false,
+      "score": 0.0,
+      "also_covered_by": []
+    },
+    {
+      "title": "JetBrains TeamCity Vulnerability Exploited One Day After Disclosure",
+      "url": "https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/",
+      "source": "SecurityWeek",
+      "published": "2026-12-04T12:00:00+00:00",
+      "summary": "Tracked as CVE-2026-136858, the TeamCity flaw allows impersonating a build agent and intercepting builds assigned to it. WatchTowr reported exploitation attempts.",
+      "category": "news",
+      "weight": 1.0,
+      "cves": [
+        "CVE-2026-136858"
+      ],
+      "in_kev": false,
+      "score": 0.0,
+      "also_covered_by": []
+    },
+    {
+      "title": "Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
+      "source": "The Hacker News",
+      "published": "2026-12-05T08:00:00+00:00",
+      "summary": "The Canadian Centre for Cyber Security warned that two patched flaws in Veeam Service Provider Console, CVE-2026-58072 and CVE-2026-58073, are being exploited; Veeam fixed them in August 2026 in version 9.3.0.35057. Separately, VulnCheck saw over 1,000 attacks from 12 IP addresses against OpenEMR honeypots exploiting eight flaws, with web shells and an SSH backdoor implant deployed. OpenEMR users should update to 8.5.0, limit internet exposure and check for web shells and unknown SSH keys.",
+      "category": "news",
+      "weight": 1.0,
+      "cves": [
+        "CVE-2026-58072",
+        "CVE-2026-58073",
+        "CVE-2026-124488"
+      ],
+      "in_kev": false,
+      "score": 0.0,
+      "also_covered_by": []
+    },
+    {
+      "title": "CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation",
+      "url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
+      "source": "The Hacker News",
+      "published": "2026-12-05T06:00:00+00:00",
+      "summary": "CISA added CVE-2026-80325 and CVE-2026-80326 in Ping Identity PingIDM and CVE-2026-139934 in Microsoft Azure API Management (Classic tier only) to its Known Exploited Vulnerabilities catalog, with a December 7, 2026 deadline for federal agencies. Microsoft fixed the Azure issue on its side on November 19, 2026, but the fix does not invalidate credentials that were already exposed, so customers should rotate secrets stored in or referenced by API Management and look for unexpected activity.",
+      "category": "news",
+      "weight": 1.0,
+      "cves": [
+        "CVE-2026-80325",
+        "CVE-2026-80326",
+        "CVE-2026-139934"
+      ],
+      "in_kev": false,
+      "score": 0.0,
+      "also_covered_by": []
+    },
+    {
+      "title": "Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign",
+      "url": "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html",
+      "source": "The Hacker News",
+      "published": "2026-12-04T09:00:00+00:00",
+      "summary": "CISA added CVE-2026-87887, an incorrect authorization flaw leading to information disclosure in the Acronis Backup plugin for cPanel and WHM and the Plesk extension, to its KEV catalog after Acronis confirmed limited, targeted attacks.",
+      "category": "news",
+      "weight": 1.0,
+      "cves": [
+        "CVE-2026-87887"
+      ],
+      "in_kev": false,
+      "score": 0.0,
+      "also_covered_by": []
+    },
+    {
+      "title": "Critical vBulletin Flaw Gets Public Exploit for Unauthenticated Remote Code Execution",
+      "url": "https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html",
+      "source": "The Hacker News",
+      "published": "2026-12-03T10:00:00+00:00",
+      "summary": "A proof-of-concept is public for CVE-2026-137330 in self-hosted vBulletin forums, fixed in a November 19 update. No confirmed attacks have been reported.",
+      "category": "news",
+      "weight": 1.0,
+      "cves": [
+        "CVE-2026-137330"
+      ],
+      "in_kev": false,
+      "score": 0.0,
+      "also_covered_by": []
+    }
+  ],
+  "ai": [
+    {
+      "title": "Anthropic, OpenAI confirm flaws in cryptography securing the internet",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/",
+      "source": "BleepingComputer",
+      "published": "2026-12-05T19:29:00+00:00",
+      "summary": "Researchers at Anthropic and OpenAI independently found weaknesses in cryptography currently used to secure the internet, working with unreleased AI models, and reported them to the U.S. government. The companies confirmed these were the findings behind an NSA warning that urged operators of national security systems to speed up their move to post-quantum cryptography.",
+      "category": "ai",
+      "weight": 1.0,
+      "cves": [],
+      "in_kev": false,
+      "score": 0.0,
+      "also_covered_by": []
+    }
+  ],
+  "tools": [
+    {
+      "name": "betterleaks",
+      "full_name": "betterleaks/betterleaks",
+      "url": "https://github.com/betterleaks/betterleaks",
+      "description": "Find leaked secrets everywhere. A configurable, fast secrets scanner for git history, files, stdin, GitHub and GitLab, from the original author of Gitleaks.",
+      "stars": 3000,
+      "license": "MIT",
+      "topics": [
+        "secrets-detection",
+        "devsecops",
+        "sast",
+        "security-tools",
+        "gitleaks"
+      ],
+      "language": "Go",
+      "created_at": "2026-02-03T18:21:41Z",
+      "pushed_at": "2026-11-30T00:00:00Z",
+      "score": 0.0
+    }
+  ]
+}

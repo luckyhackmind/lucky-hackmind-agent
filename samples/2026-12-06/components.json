@@ -1,0 +1,41 @@
+{
+  "news": [
+    {
+      "ref": "N1",
+      "card_title": "CISA: PingIDM and Azure API flaws under attack",
+      "summary": "CISA added two Ping Identity PingIDM bugs and one Azure API Management bug to its Known Exploited Vulnerabilities list after attackers began abusing them. The Azure issue only hits the Classic tier.",
+      "why_it_matters": "Patch PingIDM and rotate secrets kept in Azure API Management: Microsoft's fix does not cancel credentials that already leaked."
+    },
+    {
+      "ref": "N2",
+      "card_title": "Acronis backup plugin for cPanel exploited",
+      "summary": "Acronis confirmed limited, targeted attacks on a flaw in its Backup plugin for cPanel/WHM and its Plesk extension that can expose sensitive information. CISA now lists it as known exploited.",
+      "why_it_matters": "Web hosts using the plugin should update it now and review who could reach their backup data."
+    },
+    {
+      "ref": "N3",
+      "card_title": "TeamCity bug targeted one day after disclosure",
+      "summary": "Attackers started going after CVE-2026-136858 in self-hosted JetBrains TeamCity a day after it was revealed. The bug lets an outsider pose as a trusted build agent.",
+      "why_it_matters": "CI/CD servers hold build secrets, so update to a fixed TeamCity release and check your agents for anything unexpected."
+    }
+  ],
+  "ai": [
+    {
+      "ref": "A1",
+      "card_title": "AI models helped find weaknesses in web crypto",
+      "summary": "Anthropic and OpenAI say their researchers, working with unreleased AI models, separately uncovered weaknesses in the cryptography that protects internet traffic and shared the details with U.S. officials.",
+      "why_it_matters": "The findings sit behind an NSA push for faster post-quantum migration, so crypto upgrade plans just became more urgent."
+    }
+  ],
+  "tool": {
+    "card_title": "Betterleaks: find leaked secrets in code",
+    "what_it_does": "Scans git history, files and GitHub or GitLab projects for passwords, API keys and tokens that were committed by mistake.",
+    "who_its_for": "Developers, DevSecOps teams and students checking their own repositories."
+  },
+  "lesson": {
+    "explanation": "Anything you send online is cut into small packets, each labelled with where it is going. Routers pass them along hop by hop, like a relay of post offices, and the other device puts them back together. Knowing this path shows where data can be watched, slowed or blocked."
+  },
+  "tip": "Never paste passwords or API keys into code, chats or tickets. Keep them in a password manager or secrets vault, and rotate any you think leaked.",
+  "hashtags": ["#CyberSecurity", "#InfoSec", "#VulnerabilityManagement", "#DevSecOps", "#CISA", "#BlueTeam", "#AI", "#PostQuantum", "#AppSec", "#CyberAwareness"],
+  "alt_text": "Lucky Hackmind Daily Cyber Brief card listing today's three top security stories, an AI update, Tool of the Day Betterleaks and Learning Pathway lesson one."
+}

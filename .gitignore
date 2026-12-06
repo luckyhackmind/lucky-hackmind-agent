@@ -1,0 +1,14 @@
+# secrets: NEVER commit these
+.env
+*.env
+!.env.example
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# local scratch
+.DS_Store

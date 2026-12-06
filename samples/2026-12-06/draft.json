@@ -1,0 +1,233 @@
+{
+  "status": "ready",
+  "date": "2026-12-06",
+  "created_at": "2026-12-06T11:51:36.485484+00:00",
+  "day_number": 1,
+  "drafted_at_index": 0,
+  "news": [
+    {
+      "title": "CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation",
+      "url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
+      "source": "The Hacker News",
+      "published": "2026-12-05T06:00:00+00:00",
+      "summary": "CISA added CVE-2026-80325 and CVE-2026-80326 in Ping Identity PingIDM and CVE-2026-139934 in Microsoft Azure API Management (Classic tier only) to its Known Exploited Vulnerabilities catalog, with a December 7, 2026 deadline for federal agencies. Microsoft fixed the Azure issue on its side on November 19, 2026, but the fix does not invalidate credentials that were already exposed, so customers should rotate secrets stored in or referenced by API Management and look for unexpected activity.",
+      "category": "news",
+      "weight": 1.0,
+      "cves": [
+        "CVE-2026-80325",
+        "CVE-2026-80326",
+        "CVE-2026-139934"
+      ],
+      "in_kev": true,
+      "score": 80.0,
+      "also_covered_by": []
+    },
+    {
+      "title": "Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign",
+      "url": "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html",
+      "source": "The Hacker News",
+      "published": "2026-12-04T09:00:00+00:00",
+      "summary": "CISA added CVE-2026-87887, an incorrect authorization flaw leading to information disclosure in the Acronis Backup plugin for cPanel and WHM and the Plesk extension, to its KEV catalog after Acronis confirmed limited, targeted attacks.",
+      "category": "news",
+      "weight": 1.0,
+      "cves": [
+        "CVE-2026-87887"
+      ],
+      "in_kev": true,
+      "score": 77.0,
+      "also_covered_by": []
+    },
+    {
+      "title": "Critical JetBrains TeamCity flaw exploited to hijack build agents",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
+      "source": "BleepingComputer",
+      "published": "2026-12-04T19:18:00+00:00",
+      "summary": "Attackers began targeting JetBrains TeamCity On-Premises through CVE-2026-136858, an authentication bypass that lets someone impersonate an authorized build agent, one day after disclosure according to watchTowr. JetBrains fixed it in versions 2026.1.7, 2026.2.3 and 2026.3. Build secrets and software artifacts could be exposed.",
+      "category": "news",
+      "weight": 1.15,
+      "cves": [
+        "CVE-2026-136858"
+      ],
+      "in_kev": false,
+      "score": 55.5,
+      "also_covered_by": [
+        "SecurityWeek"
+      ]
+    }
+  ],
+  "ai": [
+    {
+      "title": "Anthropic, OpenAI confirm flaws in cryptography securing the internet",
+      "url": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/",
+      "source": "BleepingComputer",
+      "published": "2026-12-05T19:29:00+00:00",
+      "summary": "Researchers at Anthropic and OpenAI independently found weaknesses in cryptography currently used to secure the internet, working with unreleased AI models, and reported them to the U.S. government. The companies confirmed these were the findings behind an NSA warning that urged operators of national security systems to speed up their move to post-quantum cryptography.",
+      "category": "ai",
+      "weight": 1.0,
+      "cves": [],
+      "in_kev": false,
+      "score": 12.54,
+      "also_covered_by": []
+    }
+  ],
+  "tool": {
+    "name": "betterleaks",
+    "full_name": "betterleaks/betterleaks",
+    "url": "https://github.com/betterleaks/betterleaks",
+    "description": "Find leaked secrets everywhere. A configurable, fast secrets scanner for git history, files, stdin, GitHub and GitLab, from the original author of Gitleaks.",
+    "stars": 3000,
+    "license": "MIT",
+    "topics": [
+      "secrets-detection",
+      "devsecops",
+      "sast",
+      "security-tools",
+      "gitleaks"
+    ],
+    "language": "Go",
+    "created_at": "2026-02-03T18:21:41Z",
+    "pushed_at": "2026-11-30T00:00:00Z",
+    "score": 39.77
+  },
+  "lesson": {
+    "day": 1,
+    "index": 0,
+    "module": "Networking Basics",
+    "title": "How the internet moves data",
+    "concept": "Data is split into packets that travel through routers to reach a destination; why this matters for security.",
+    "resource_name": "Cloudflare Learning: How does the internet work?",
+    "resource_url": "https://www.cloudflare.com/learning/network-layer/how-does-the-internet-work/"
+  },
+  "components": {
+    "news": [
+      {
+        "ref": "N1",
+        "card_title": "CISA: PingIDM and Azure API flaws under attack",
+        "summary": "CISA added two Ping Identity PingIDM bugs and one Azure API Management bug to its Known Exploited Vulnerabilities list after attackers began abusing them. The Azure issue only hits the Classic tier.",
+        "why_it_matters": "Patch PingIDM and rotate secrets kept in Azure API Management: Microsoft's fix does not cancel credentials that already leaked."
+      },
+      {
+        "ref": "N2",
+        "card_title": "Acronis backup plugin for cPanel exploited",
+        "summary": "Acronis confirmed limited, targeted attacks on a flaw in its Backup plugin for cPanel/WHM and its Plesk extension that can expose sensitive information. CISA now lists it as known exploited.",
+        "why_it_matters": "Web hosts using the plugin should update it now and review who could reach their backup data."
+      },
+      {
+        "ref": "N3",
+        "card_title": "TeamCity bug targeted one day after disclosure",
+        "summary": "Attackers started going after CVE-2026-136858 in self-hosted JetBrains TeamCity a day after it was revealed. The bug lets an outsider pose as a trusted build agent.",
+        "why_it_matters": "CI/CD servers hold build secrets, so update to a fixed TeamCity release and check your agents for anything unexpected."
+      }
+    ],
+    "ai": [
+      {
+        "ref": "A1",
+        "card_title": "AI models helped find weaknesses in web crypto",
+        "summary": "Anthropic and OpenAI say their researchers, working with unreleased AI models, separately uncovered weaknesses in the cryptography that protects internet traffic and shared the details with U.S. officials.",
+        "why_it_matters": "The findings sit behind an NSA push for faster post-quantum migration, so crypto upgrade plans just became more urgent."
+      }
+    ],
+    "tool": {
+      "card_title": "Betterleaks: find leaked secrets in code",
+      "what_it_does": "Scans git history, files and GitHub or GitLab projects for passwords, API keys and tokens that were committed by mistake.",
+      "who_its_for": "Developers, DevSecOps teams and students checking their own repositories."
+    },
+    "lesson": {
+      "explanation": "Anything you send online is cut into small packets, each labelled with where it is going. Routers pass them along hop by hop, like a relay of post offices, and the other device puts them back together. Knowing this path shows where data can be watched, slowed or blocked."
+    },
+    "tip": "Never paste passwords or API keys into code, chats or tickets. Keep them in a password manager or secrets vault, and rotate any you think leaked.",
+    "hashtags": [
+      "#CyberSecurity",
+      "#InfoSec",
+      "#VulnerabilityManagement",
+      "#DevSecOps",
+      "#CISA",
+      "#BlueTeam",
+      "#AI",
+      "#PostQuantum",
+      "#AppSec",
+      "#CyberAwareness"
+    ],
+    "alt_text": "Lucky Hackmind Daily Cyber Brief card listing today's three top security stories, an AI update, Tool of the Day Betterleaks and Learning Pathway lesson one."
+  },
+  "posts": {
+    "date": "2026-12-06",
+    "day_number": 1,
+    "facebook": "🛡️ Daily Cyber Brief · Sun, 6 Dec 2026\n\n📰 TOP 3 CYBER NEWS\n\n1. CISA: PingIDM and Azure API flaws under attack\nCISA added two Ping Identity PingIDM bugs and one Azure API Management bug to its Known Exploited Vulnerabilities list after attackers began abusing them. The Azure issue only hits the Classic tier.\nWhy it matters: Patch PingIDM and rotate secrets kept in Azure API Management: Microsoft's fix does not cancel credentials that already leaked.\nSource: The Hacker News · https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html\n\n2. Acronis backup plugin for cPanel exploited\nAcronis confirmed limited, targeted attacks on a flaw in its Backup plugin for cPanel/WHM and its Plesk extension that can expose sensitive information. CISA now lists it as known exploited.\nWhy it matters: Web hosts using the plugin should update it now and review who could reach their backup data.\nSource: The Hacker News · https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html\n\n3. TeamCity bug targeted one day after disclosure\nAttackers started going after CVE-2026-136858 in self-hosted JetBrains TeamCity a day after it was revealed. The bug lets an outsider pose as a trusted build agent.\nWhy it matters: CI/CD servers hold build secrets, so update to a fixed TeamCity release and check your agents for anything unexpected.\nSource: BleepingComputer · https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/\n\n🤖 AI UPDATE\nAI models helped find weaknesses in web crypto\nAnthropic and OpenAI say their researchers, working with unreleased AI models, separately uncovered weaknesses in the cryptography that protects internet traffic and shared the details with U.S. officials.\nWhy it matters: The findings sit behind an NSA push for faster post-quantum migration, so crypto upgrade plans just became more urgent.\nSource: BleepingComputer · https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/\n\n🛠️ TOOL OF THE DAY: Betterleaks\nScans git history, files and GitHub or GitLab projects for passwords, API keys and tokens that were committed by mistake.\nDevelopers, DevSecOps teams and students checking their own repositories.\n3.0k GitHub stars · MIT license · Go\nhttps://github.com/betterleaks/betterleaks\nFor learning, defence and authorized testing only.\n\n🎓 LEARNING PATHWAY · Day 1: How the internet moves data\nAnything you send online is cut into small packets, each labelled with where it is going. Routers pass them along hop by hop, like a relay of post offices, and the other device puts them back together. Knowing this path shows where data can be watched, slowed or blocked.\nFree resource: Cloudflare Learning: How does the internet work?\nhttps://www.cloudflare.com/learning/network-layer/how-does-the-internet-work/\n\n💡 TIP OF THE DAY\nNever paste passwords or API keys into code, chats or tickets. Keep them in a password manager or secrets vault, and rotate any you think leaked.\n\nFollow Lucky Hackmind for a new brief every morning.\n\n#CyberSecurity #InfoSec #VulnerabilityManagement #DevSecOps #CISA",
+    "instagram": "🛡️ Daily Cyber Brief · Sun, 6 Dec 2026\n\n📰 Top stories\n1. CISA: PingIDM and Azure API flaws under attack: CISA added two Ping Identity PingIDM bugs and one Azure API Management bug to its Known Exploited Vulnerabilities list after attackers began abusing them. The Azure issue only hits the Classic tier.\n2. Acronis backup plugin for cPanel exploited: Acronis confirmed limited, targeted attacks on a flaw in its Backup plugin for cPanel/WHM and its Plesk extension that can expose sensitive information. CISA now lists it as known exploited.\n3. TeamCity bug targeted one day after disclosure: Attackers started going after CVE-2026-136858 in self-hosted JetBrains TeamCity a day after it was revealed. The bug lets an outsider pose as a trusted build agent.\n\n🤖 AI update: AI models helped find weaknesses in web crypto. Anthropic and OpenAI say their researchers, working with unreleased AI models, separately uncovered weaknesses in the cryptography that protects internet traffic and shared the details with U.S. officials.\n\n🛠️ Tool of the Day: Betterleaks. Scans git history, files and GitHub or GitLab projects for passwords, API keys and tokens that were committed by mistake.\n(Authorized use only.)\n\n🎓 Learning Pathway · Day 1: How the internet moves data\nAnything you send online is cut into small packets, each labelled with where it is going. Routers pass them along hop by hop, like a relay of post offices, and the other device puts them back together. Knowing this path shows where data can be watched, slowed or blocked.\nFree resource: Cloudflare Learning: How does the internet work?\n\n💡 Tip: Never paste passwords or API keys into code, chats or tickets. Keep them in a password manager or secrets vault, and rotate any you think leaked.\n\nSources: The Hacker News, BleepingComputer, GitHub\n🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio\n\n#CyberSecurity #InfoSec #VulnerabilityManagement #DevSecOps #CISA #BlueTeam #AI #PostQuantum #AppSec #CyberAwareness",
+    "linkedin_body": "Daily Cyber Brief | Sun, 6 Dec 2026\n\nTop 3 in cybersecurity today:\n\n1. CISA: PingIDM and Azure API flaws under attack\nCISA added two Ping Identity PingIDM bugs and one Azure API Management bug to its Known Exploited Vulnerabilities list after attackers began abusing them.\nhttps://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html\n\n2. Acronis backup plugin for cPanel exploited\nAcronis confirmed limited, targeted attacks on a flaw in its Backup plugin for cPanel/WHM and its Plesk extension that can expose sensitive information.\nhttps://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html\n\n3. TeamCity bug targeted one day after disclosure\nAttackers started going after CVE-2026-136858 in self-hosted JetBrains TeamCity a day after it was revealed.\nhttps://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/\n\nAI update: AI models helped find weaknesses in web crypto\nhttps://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/\n\nTool of the Day: Betterleaks (3.0k GitHub stars). Authorized use only.\nhttps://github.com/betterleaks/betterleaks\n\nLearning Pathway, Day 1: How the internet moves data\nFree resource: https://www.cloudflare.com/learning/network-layer/how-does-the-internet-work/",
+    "linkedin_hashtags": [
+      "#CyberSecurity",
+      "#InfoSec",
+      "#VulnerabilityManagement",
+      "#DevSecOps",
+      "#CISA"
+    ],
+    "alt_text": "Lucky Hackmind Daily Cyber Brief card listing today's three top security stories, an AI update, Tool of the Day Betterleaks and Learning Pathway lesson one.",
+    "warnings": [
+      "LinkedIn main text is 1336 chars (slightly over the 1300 target, kept to preserve news summaries)"
+    ]
+  },
+  "image_url": "",
+  "selection": {
+    "news": [
+      {
+        "title": "CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation",
+        "source": "The Hacker News",
+        "score": 80.0,
+        "why": [
+          "source weight 1",
+          "CVE in CISA KEV (+30)",
+          "exploited signal ['active exploitation', 'exploited'] (+25)",
+          "widely used software ['Microsoft', 'Azure'] (+11)",
+          "has CVE ID (+4)",
+          "recency +0.0"
+        ]
+      },
+      {
+        "title": "Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign",
+        "source": "The Hacker News",
+        "score": 77.0,
+        "why": [
+          "source weight 1",
+          "CVE in CISA KEV (+30)",
+          "exploited signal ['active exploitation'] (+25)",
+          "widely used software ['cPanel'] (+8)",
+          "has CVE ID (+4)",
+          "recency +0.0"
+        ]
+      },
+      {
+        "title": "Critical JetBrains TeamCity flaw exploited to hijack build agents",
+        "source": "BleepingComputer",
+        "score": 55.5,
+        "why": [
+          "source weight 1.15",
+          "exploited signal ['exploited'] (+25)",
+          "widely used software ['JetBrains', 'TeamCity'] (+11)",
+          "has CVE ID (+4)",
+          "covered by 2 outlets (+4)",
+          "recency +0.0"
+        ]
+      }
+    ],
+    "runner_ups": [
+      {
+        "title": "Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks",
+        "source": "The Hacker News",
+        "score": 47.0
+      },
+      {
+        "title": "Critical vBulletin Flaw Gets Public Exploit for Unauthenticated Remote Code Execution",
+        "source": "The Hacker News",
+        "score": 22.0
+      }
+    ],
+    "candidates": {
+      "news": 6,
+      "ai": 1,
+      "tools": 1
+    }
+  },
+  "feed_errors": []
+}

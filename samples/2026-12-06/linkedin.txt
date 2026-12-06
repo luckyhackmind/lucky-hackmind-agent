@@ -1,0 +1,26 @@
+Daily Cyber Brief | Sun, 6 Dec 2026
+
+Top 3 in cybersecurity today:
+
+1. CISA: PingIDM and Azure API flaws under attack
+CISA added two Ping Identity PingIDM bugs and one Azure API Management bug to its Known Exploited Vulnerabilities list after attackers began abusing them.
+https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html
+
+2. Acronis backup plugin for cPanel exploited
+Acronis confirmed limited, targeted attacks on a flaw in its Backup plugin for cPanel/WHM and its Plesk extension that can expose sensitive information.
+https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html
+
+3. TeamCity bug targeted one day after disclosure
+Attackers started going after CVE-2026-136858 in self-hosted JetBrains TeamCity a day after it was revealed.
+https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/
+
+AI update: AI models helped find weaknesses in web crypto
+https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/
+
+Tool of the Day: Betterleaks (3.0k GitHub stars). Authorized use only.
+https://github.com/betterleaks/betterleaks
+
+Learning Pathway, Day 1: How the internet moves data
+Free resource: https://www.cloudflare.com/learning/network-layer/how-does-the-internet-work/
+
+#CyberSecurity #InfoSec #VulnerabilityManagement #DevSecOps #CISA

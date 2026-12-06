@@ -1,0 +1,111 @@
+# ---------------------------------------------------------------------------
+# Lucky Hackmind daily agent: main settings
+# Everything here is safe to commit. Secrets NEVER go in this file:
+# they live in GitHub Secrets (cloud) or in a local .env file (your computer).
+# ---------------------------------------------------------------------------
+
+brand:
+  name: "Lucky Hackmind"
+  tagline: "Daily cyber news, tools & learning"
+  # Shown on the image card footer. Leave "" to hide.
+  handle: "Lucky Hackmind"
+
+audience: >-
+  A mixed audience: beginners and students entering cybersecurity, working SOC
+  analysts, and the general public who are curious about security and AI.
+
+language: "English"
+
+schedule:
+  timezone: "Asia/Tokyo"
+  # For your reference only. The real schedule is the cron line in
+  # .github/workflows/daily.yml (08:47 JST = 23:47 UTC the day before).
+  post_time: "08:47"
+
+# Safety switches. Environment variables override these:
+#   DRY_RUN=false       -> really publish (default is true = never publish)
+#   APPROVAL_MODE=false -> no approval email (the GitHub approval gate is set
+#                          by the APPROVAL_MODE repository variable, see README)
+dry_run: true
+approval_mode: true
+
+platforms:
+  facebook:
+    enabled: true
+    max_hashtags: 5
+  instagram:
+    enabled: true
+    max_hashtags: 10        # you asked for up to 10 (Instagram's own cap is 30)
+    caption_limit: 2200     # Instagram's documented caption limit
+  linkedin:
+    enabled: true
+    target_chars: 1300      # main text aim; the agent shortens to fit
+    hard_limit: 3000        # never exceed
+    min_hashtags: 3
+    max_hashtags: 5
+
+content:
+  news_items: 3             # "Top 3" cyber news
+  min_news_items: 3         # fewer than this -> post nothing, email you
+  ai_items: 1               # AI update section (set 0 to turn it off)
+  include_tool: true
+  require_tool: true        # no tool found -> post nothing, email you
+  lookback_hours: 24
+  fallback_lookback_hours: 48   # used only if 24h gives too few items
+  max_items_per_source: 2       # keeps the Top 3 from coming from one site
+  max_draft_age_hours: 30       # an approved draft older than this is NOT posted
+
+writer:
+  model: "claude-sonnet-5-5"
+  max_tokens: 3000
+  temperature: 0.3
+  max_attempts: 2           # rewrite once if the fact-checker rejects the draft
+
+apis:
+  graph_api_version: "v27.0"    # Meta Graph API, checked Dec 2026
+  linkedin_version: "202611"    # LinkedIn-Version header, checked Dec 2026
+
+image:
+  size: 1080
+  jpeg_quality: 92
+  # Change these to re-theme every card.
+  theme:
+    background: "#0A0F1C"
+    background_2: "#101A33"
+    panel: "#131E36"
+    border: "#22304F"
+    accent: "#22D3EE"       # cyan
+    accent_2: "#A3E635"     # lime
+    accent_3: "#F472B6"     # pink (AI section)
+    text: "#EAF0FA"
+    muted: "#8EA0BF"
+
+hosting:
+  # Public base URL where card images are served (Instagram must download them).
+  # Leave "" to use GitHub Pages automatically: https://<owner>.github.io/<repo>
+  pages_base_url: ""
+  cards_dir: "docs/cards"
+  wait_for_image_seconds: 300
+
+history:
+  keep_days: 180
+  title_similarity: 0.82    # 0-1; how close two headlines must be to count as the same story
+
+tools_research:
+  topics: [security, pentesting, osint, threat-intelligence, blue-team, dfir, siem, detection-engineering, vulnerability-scanner]
+  new_repo_days: 120        # "new" tools: created in the last N days ...
+  new_repo_min_stars: 80    # ... with at least this many stars
+  established_min_stars: 1500   # "trending" established tools: pushed recently with many stars
+  pushed_within_days: 14
+  require_license: true
+  # Repos whose name/description contain these are never featured.
+  exclude_keywords: [malware, ransomware, stealer, keylogger, botnet, ddos, crypter, "phishing kit", rootkit, "remote access trojan", cheat, "0day", spyware, "bypass edr", "av evasion", "credential dump"]
+
+ranking:
+  # Signals that push an item up. Edit freely.
+  exploited_keywords: ["actively exploited", "active exploitation", "exploited in the wild", "exploited", "in active attacks", "active cyberattacks", "under attack", "zero-day", "0-day", "mass exploitation", "emergency patch"]
+  # public proof-of-concept code raises urgency, but less than real attacks
+  poc_keywords: ["proof-of-concept", "public exploit", "poc exploit"]
+  breach_keywords: ["breach", "data leak", "ransomware", "stolen data", "extortion", "compromised"]
+  major_vendors: [Microsoft, Windows, Google, Chrome, Android, Apple, iOS, macOS, Cisco, Fortinet, FortiOS, Ivanti, VMware, Citrix, "Palo Alto", Linux, AWS, Azure, Oracle, SAP, Atlassian, Confluence, WordPress, OpenSSL, Juniper, SonicWall, "Check Point", Zoom, Slack, GitHub, npm, PyPI, Docker, Kubernetes, Okta, Salesforce, Veeam, JetBrains, TeamCity, cPanel, Exchange, Outlook, Firefox, Safari, Ubuntu, "Red Hat", Synology, QNAP]
+  demote_keywords: [webinar, sponsored, "deal", podcast, "partner content", "buyer's guide", "how to choose", "best antivirus"]

@@ -1,0 +1,71 @@
+# ---------------------------------------------------------------------------
+# Research sources. Add, remove or re-weight anything here.
+#   weight:   1.0 = normal. Higher = trusted more when ranking.
+#   category: news | advisory | ai
+# If a feed stops working, the daily log (logs/<date>.json) lists it under
+# "feed_errors" so you can fix or remove the URL.
+# ---------------------------------------------------------------------------
+
+feeds:
+  # --- Cybersecurity news ---------------------------------------------------
+  - name: "The Hacker News"
+    url: "https://feeds.feedburner.com/TheHackersNews"
+    category: news
+    weight: 1.0
+  - name: "BleepingComputer"
+    url: "https://www.bleepingcomputer.com/feed/"
+    category: news
+    weight: 1.15
+  - name: "Krebs on Security"
+    url: "https://krebsonsecurity.com/feed/"
+    category: news
+    weight: 1.1
+  - name: "SecurityWeek"
+    url: "https://www.securityweek.com/feed/"
+    category: news
+    weight: 1.0
+  - name: "Dark Reading"
+    url: "https://www.darkreading.com/rss.xml"
+    category: news
+    weight: 0.95
+  - name: "The Record"
+    url: "https://therecord.media/feed"
+    category: news
+    weight: 1.1
+
+  # --- Official advisories --------------------------------------------------
+  - name: "CISA Advisories"
+    url: "https://www.cisa.gov/cybersecurity-advisories/all.xml"
+    category: advisory
+    weight: 1.2
+
+  # --- AI news (for the daily "AI Update" section) --------------------------
+  - name: "MIT Technology Review (AI)"
+    url: "https://www.technologyreview.com/topic/artificial-intelligence/feed"
+    category: ai
+    weight: 1.1
+  - name: "The Verge (AI)"
+    url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+    category: ai
+    weight: 1.0
+  - name: "Ars Technica (AI)"
+    url: "https://arstechnica.com/ai/feed/"
+    category: ai
+    weight: 1.0
+  - name: "VentureBeat (AI)"
+    url: "https://venturebeat.com/category/ai/feed/"
+    category: ai
+    weight: 0.9
+  - name: "Hugging Face Blog"
+    url: "https://huggingface.co/blog/feed.xml"
+    category: ai
+    weight: 0.9
+
+# CISA Known Exploited Vulnerabilities catalog (official JSON feed).
+# Used two ways: news items that mention a KEV CVE are ranked higher, and
+# CVEs newly added to KEV become candidate news items themselves.
+kev:
+  enabled: true
+  url: "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+  as_news_items: true
+  weight: 1.25

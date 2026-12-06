@@ -1,0 +1,258 @@
+# ---------------------------------------------------------------------------
+# Learning Pathway: one lesson per published day, in order. Never repeats.
+# Progress lives in state/curriculum_progress.json.
+#
+# Each lesson:
+#   title:    short name (shown on the card)
+#   concept:  what the lesson must explain (Claude explains it simply)
+#   resource: ONE free, legitimate resource (the link is used exactly as written)
+#
+# You can add lessons at the end at any time. Don't reorder lessons that have
+# already been posted, or the day numbers will shift.
+# When the list runs out: if loop is false, the lesson section is left out and
+# you get an email asking you to add more.
+# ---------------------------------------------------------------------------
+
+loop: false
+warn_when_remaining: 7
+
+modules:
+  - name: "Networking Basics"
+    lessons:
+      - title: "How the internet moves data"
+        concept: "Data is split into packets that travel through routers to reach a destination; why this matters for security."
+        resource: {name: "Cloudflare Learning: How does the internet work?", url: "https://www.cloudflare.com/learning/network-layer/how-does-the-internet-work/"}
+      - title: "IP addresses"
+        concept: "What an IP address is, public vs private addresses, and IPv4 vs IPv6 at a high level."
+        resource: {name: "Cloudflare Learning: What is my IP address?", url: "https://www.cloudflare.com/learning/dns/glossary/what-is-my-ip-address/"}
+      - title: "The OSI model"
+        concept: "The seven OSI layers as a way to describe where a network problem or attack happens."
+        resource: {name: "Cloudflare Learning: The OSI model", url: "https://www.cloudflare.com/learning/ddos/glossary/open-systems-interconnection-model-osi/"}
+      - title: "TCP/IP"
+        concept: "How TCP/IP works, the TCP three-way handshake, and how UDP differs."
+        resource: {name: "Cloudflare Learning: What is TCP/IP?", url: "https://www.cloudflare.com/learning/ddos/glossary/tcp-ip/"}
+      - title: "DNS"
+        concept: "How DNS turns names into IP addresses and why attackers abuse or spoof DNS."
+        resource: {name: "Cloudflare Learning: What is DNS?", url: "https://www.cloudflare.com/learning/dns/what-is-dns/"}
+      - title: "Ports and protocols"
+        concept: "What ports are, common well-known ports, and why exposed ports increase risk."
+        resource: {name: "Cloudflare Learning: What is a computer port?", url: "https://www.cloudflare.com/learning/network-layer/what-is-a-computer-port/"}
+      - title: "HTTPS and TLS"
+        concept: "How HTTPS uses TLS to encrypt web traffic and what the padlock does and does not prove."
+        resource: {name: "Cloudflare Learning: What is HTTPS?", url: "https://www.cloudflare.com/learning/ssl/what-is-https/"}
+      - title: "Firewalls"
+        concept: "What firewalls do, allow/deny rules, and the idea of default-deny."
+        resource: {name: "Cloudflare Learning: What is a firewall?", url: "https://www.cloudflare.com/learning/security/what-is-a-firewall/"}
+      - title: "VPNs"
+        concept: "What a VPN protects, what it does not, and how companies use VPNs for remote access."
+        resource: {name: "Cloudflare Learning: What is a VPN?", url: "https://www.cloudflare.com/learning/access-management/what-is-a-vpn/"}
+
+  - name: "Linux Foundations"
+    lessons:
+      - title: "Why Linux matters in security"
+        concept: "Why most servers and security tools run on Linux, and how to practise the command line safely in a legal game."
+        resource: {name: "OverTheWire: Bandit wargame", url: "https://overthewire.org/wargames/bandit/"}
+      - title: "Navigating the file system"
+        concept: "The Linux directory tree, absolute vs relative paths, and where important files live."
+        resource: {name: "Linux Journey", url: "https://linuxjourney.com/"}
+      - title: "Users, groups and permissions"
+        concept: "Read/write/execute permissions, owners and groups, and why least privilege matters."
+        resource: {name: "Linux Journey", url: "https://linuxjourney.com/"}
+      - title: "Processes and services"
+        concept: "What processes and services are and how defenders spot unexpected ones."
+        resource: {name: "Linux Journey", url: "https://linuxjourney.com/"}
+      - title: "Linux logs"
+        concept: "Where Linux keeps logs and why logs are a defender's first evidence."
+        resource: {name: "Linux Journey", url: "https://linuxjourney.com/"}
+      - title: "Updates and package managers"
+        concept: "How package managers install and patch software, and why patching quickly matters."
+        resource: {name: "Linux Journey", url: "https://linuxjourney.com/"}
+
+  - name: "Security Fundamentals"
+    lessons:
+      - title: "The CIA triad"
+        concept: "Confidentiality, integrity and availability, with an everyday example of each."
+        resource: {name: "NIST CSRC Glossary: Information security", url: "https://csrc.nist.gov/glossary/term/information_security"}
+      - title: "Multi-factor authentication"
+        concept: "Something you know, have, are; why MFA blocks most account takeovers; phishing-resistant MFA."
+        resource: {name: "CISA: More than a password (MFA)", url: "https://www.cisa.gov/MFA"}
+      - title: "Passwords and password managers"
+        concept: "Why long unique passwords matter and how password managers make that practical."
+        resource: {name: "CISA: Secure Our World", url: "https://www.cisa.gov/secure-our-world"}
+      - title: "Encryption basics"
+        concept: "Symmetric vs asymmetric encryption explained with a simple analogy."
+        resource: {name: "Cloudflare Learning: What is encryption?", url: "https://www.cloudflare.com/learning/ssl/what-is-encryption/"}
+      - title: "Hashing and password storage"
+        concept: "What hashing is, how it differs from encryption, and why sites should hash passwords with salts."
+        resource: {name: "OWASP Password Storage Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"}
+      - title: "Phishing and social engineering"
+        concept: "How phishing tricks people, common warning signs, and how to report it."
+        resource: {name: "UK NCSC: Phishing attacks guidance", url: "https://www.ncsc.gov.uk/guidance/phishing"}
+      - title: "Malware and ransomware"
+        concept: "Main malware types and the defences that stop most ransomware (backups, patching, MFA)."
+        resource: {name: "UK NCSC: Mitigating malware and ransomware attacks", url: "https://www.ncsc.gov.uk/guidance/mitigating-malware-and-ransomware-attacks"}
+      - title: "CVEs explained"
+        concept: "What a CVE ID is, who assigns it, and how to read one in the news."
+        resource: {name: "CVE Program: Overview", url: "https://www.cve.org/About/Overview"}
+      - title: "CVSS severity scores"
+        concept: "What CVSS scores measure, and why severity is not the same as real-world risk."
+        resource: {name: "FIRST: CVSS", url: "https://www.first.org/cvss/"}
+      - title: "The CISA KEV catalog"
+        concept: "Why 'known exploited' is the strongest signal for what to patch first."
+        resource: {name: "CISA Known Exploited Vulnerabilities Catalog", url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"}
+      - title: "NIST Cybersecurity Framework"
+        concept: "The six CSF 2.0 functions (Govern, Identify, Protect, Detect, Respond, Recover) as a map of security work."
+        resource: {name: "NIST Cybersecurity Framework", url: "https://www.nist.gov/cyberframework"}
+      - title: "Least privilege and Zero Trust"
+        concept: "Give only the access needed, and verify every request instead of trusting the network."
+        resource: {name: "NIST SP 800-207: Zero Trust Architecture", url: "https://csrc.nist.gov/pubs/sp/800/207/final"}
+
+  - name: "Web Security & OWASP Top 10"
+    lessons:
+      - title: "How web apps work"
+        concept: "Requests, responses, cookies and sessions, and where web security problems come from."
+        resource: {name: "PortSwigger Web Security Academy", url: "https://portswigger.net/web-security"}
+      - title: "OWASP Top 10 overview"
+        concept: "What the OWASP Top 10 is and how developers and testers use it."
+        resource: {name: "OWASP Top 10", url: "https://owasp.org/www-project-top-ten/"}
+      - title: "Broken access control"
+        concept: "When users can reach data or actions they should not, and how servers should enforce access."
+        resource: {name: "Web Security Academy: Access control", url: "https://portswigger.net/web-security/access-control"}
+      - title: "SQL injection"
+        concept: "Why mixing user input into database queries is dangerous, and how parameterised queries prevent it (concept only)."
+        resource: {name: "Web Security Academy: SQL injection", url: "https://portswigger.net/web-security/sql-injection"}
+      - title: "Cross-site scripting (XSS)"
+        concept: "How untrusted input can run in other users' browsers, and how output encoding and CSP help."
+        resource: {name: "Web Security Academy: Cross-site scripting", url: "https://portswigger.net/web-security/cross-site-scripting"}
+      - title: "Authentication flaws"
+        concept: "Weak login, reset and session handling, and the defences against them."
+        resource: {name: "Web Security Academy: Authentication", url: "https://portswigger.net/web-security/authentication"}
+      - title: "SSRF"
+        concept: "Server-side request forgery explained simply, and why cloud metadata services make it risky."
+        resource: {name: "Web Security Academy: SSRF", url: "https://portswigger.net/web-security/ssrf"}
+      - title: "Security headers"
+        concept: "How HTTP security headers harden a site and how misconfiguration creates risk."
+        resource: {name: "OWASP HTTP Headers Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html"}
+      - title: "Software supply chain and SBOMs"
+        concept: "Why third-party components create risk and how an SBOM lists what is inside software."
+        resource: {name: "CISA: Software Bill of Materials", url: "https://www.cisa.gov/sbom"}
+      - title: "Secure coding habits"
+        concept: "A few habits that prevent most web bugs: validate input, encode output, least privilege, safe defaults."
+        resource: {name: "OWASP Cheat Sheet Series", url: "https://cheatsheetseries.owasp.org/"}
+
+  - name: "SOC & Blue Team"
+    lessons:
+      - title: "What a SOC does"
+        concept: "The Security Operations Centre: monitoring, triage, escalation, and the analyst tiers."
+        resource: {name: "TryHackMe: SOC Level 1 path", url: "https://tryhackme.com/path/outline/soclevel1"}
+      - title: "Logs and SIEM"
+        concept: "Why logs are collected centrally and what a SIEM does with them."
+        resource: {name: "Elastic: What is SIEM?", url: "https://www.elastic.co/what-is/siem"}
+      - title: "Endpoint visibility with Sysmon"
+        concept: "Why endpoint telemetry like process and network events helps defenders."
+        resource: {name: "Microsoft Sysinternals: Sysmon", url: "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon"}
+      - title: "Alert triage"
+        concept: "How an analyst decides if an alert is real: context, scope, false positives, escalation."
+        resource: {name: "TryHackMe: SOC Level 1 path", url: "https://tryhackme.com/path/outline/soclevel1"}
+      - title: "MITRE ATT&CK"
+        concept: "Tactics vs techniques, and how ATT&CK gives defenders a shared language."
+        resource: {name: "MITRE ATT&CK", url: "https://attack.mitre.org/"}
+      - title: "The Pyramid of Pain"
+        concept: "Why detecting attacker behaviours hurts them more than blocking hashes or IPs."
+        resource: {name: "David Bianco: The Pyramid of Pain", url: "http://detect-respond.blogspot.com/2013/03/the-pyramid-of-pain.html"}
+      - title: "Incident response lifecycle"
+        concept: "Prepare, detect, contain, eradicate, recover, learn, as described in NIST guidance."
+        resource: {name: "NIST SP 800-61 Rev. 3", url: "https://csrc.nist.gov/pubs/sp/800/61/r3/final"}
+      - title: "Email security: SPF, DKIM, DMARC"
+        concept: "How these three records help stop spoofed email and what analysts check in headers."
+        resource: {name: "Cloudflare Learning: DMARC, DKIM and SPF", url: "https://www.cloudflare.com/learning/email-security/dmarc-dkim-spf/"}
+
+  - name: "Threat Hunting & Intel"
+    lessons:
+      - title: "What threat hunting is"
+        concept: "Proactively searching for threats using a hypothesis, instead of waiting for alerts."
+        resource: {name: "MITRE ATT&CK", url: "https://attack.mitre.org/"}
+      - title: "Sigma detection rules"
+        concept: "Sigma as a shared, vendor-neutral format for writing detections."
+        resource: {name: "SigmaHQ on GitHub", url: "https://github.com/SigmaHQ/sigma"}
+      - title: "YARA rules"
+        concept: "How YARA matches patterns in files to classify suspicious samples."
+        resource: {name: "YARA documentation", url: "https://virustotal.github.io/yara/"}
+      - title: "Threat intelligence sharing"
+        concept: "What threat intel is (IOCs, TTPs, context) and how communities share it."
+        resource: {name: "MISP Project", url: "https://www.misp-project.org/"}
+
+  - name: "Cloud Security"
+    lessons:
+      - title: "Shared responsibility"
+        concept: "Which security tasks the cloud provider owns and which remain the customer's."
+        resource: {name: "AWS: Shared Responsibility Model", url: "https://aws.amazon.com/compliance/shared-responsibility-model/"}
+      - title: "Cloud identity and access"
+        concept: "Why identity is the new perimeter in the cloud, and IAM best practices."
+        resource: {name: "AWS IAM security best practices", url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"}
+      - title: "Secure configuration baselines"
+        concept: "Why misconfiguration causes many cloud breaches and how benchmarks help."
+        resource: {name: "CIS Benchmarks", url: "https://www.cisecurity.org/cis-benchmarks"}
+      - title: "Cloud audit logging"
+        concept: "Why API activity logs are essential evidence in cloud investigations."
+        resource: {name: "AWS CloudTrail User Guide", url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"}
+      - title: "Container and Kubernetes security"
+        concept: "Basic container risks and the main Kubernetes security controls."
+        resource: {name: "Kubernetes: Security concepts", url: "https://kubernetes.io/docs/concepts/security/"}
+
+  - name: "AI & Security"
+    lessons:
+      - title: "Security risks of AI apps"
+        concept: "The main risks when apps use large language models, at a beginner level."
+        resource: {name: "OWASP GenAI Security Project (LLM Top 10)", url: "https://genai.owasp.org/"}
+      - title: "Prompt injection"
+        concept: "How hidden instructions in content can mislead an AI system, and the defences (concept only)."
+        resource: {name: "OWASP GenAI Security Project", url: "https://genai.owasp.org/"}
+      - title: "Using AI tools safely at work"
+        concept: "Data leakage, verifying output, and secure AI system development principles."
+        resource: {name: "UK NCSC: Guidelines for secure AI system development", url: "https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development"}
+      - title: "MITRE ATLAS"
+        concept: "ATLAS as an ATT&CK-style knowledge base of threats against AI systems."
+        resource: {name: "MITRE ATLAS", url: "https://atlas.mitre.org/"}
+
+  - name: "Pentesting Fundamentals (authorized testing only)"
+    lessons:
+      - title: "Ethics, scope and permission"
+        concept: "Testing is only legal with written permission and a clear scope; rules of engagement."
+        resource: {name: "Penetration Testing Execution Standard", url: "http://www.pentest-standard.org/"}
+      - title: "Reconnaissance and OSINT ethics"
+        concept: "What open-source intelligence is and the ethical/legal limits on collecting it."
+        resource: {name: "OSINT Framework", url: "https://osintframework.com/"}
+      - title: "Network scanning in your own lab"
+        concept: "What port scanning reveals and why you only scan systems you own or are authorized to test."
+        resource: {name: "Nmap Reference Guide", url: "https://nmap.org/book/man.html"}
+      - title: "Build a safe home lab"
+        concept: "Practising legally on purpose-built labs and virtual machines instead of real targets."
+        resource: {name: "Hack The Box Academy", url: "https://academy.hackthebox.com/"}
+      - title: "Writing a good report"
+        concept: "Findings are only useful if clearly reported: risk, evidence, and fix recommendations."
+        resource: {name: "Penetration Testing Execution Standard: Reporting", url: "http://www.pentest-standard.org/index.php/Reporting"}
+
+  - name: "Certifications & Career"
+    lessons:
+      - title: "Choosing your path"
+        concept: "Blue team, red team, GRC, cloud and AI security roles and how to pick a starting direction."
+        resource: {name: "roadmap.sh Cyber Security roadmap", url: "https://roadmap.sh/cyber-security"}
+      - title: "ISC2 Certified in Cybersecurity (CC)"
+        concept: "An entry-level certification and its free training offer."
+        resource: {name: "ISC2: Certified in Cybersecurity", url: "https://www.isc2.org/certifications/cc"}
+      - title: "CompTIA Security+"
+        concept: "What Security+ covers, who it is for, and free study videos."
+        resource: {name: "Professor Messer (free Security+ videos)", url: "https://www.professormesser.com/"}
+      - title: "CompTIA CySA+ for analysts"
+        concept: "An analyst-focused certification for SOC and blue team roles."
+        resource: {name: "CompTIA CySA+", url: "https://www.comptia.org/certifications/cybersecurity-analyst"}
+      - title: "CEH"
+        concept: "What the Certified Ethical Hacker covers and how it compares with hands-on certs."
+        resource: {name: "EC-Council: CEH", url: "https://www.eccouncil.org/train-certify/certified-ethical-hacker-ceh/"}
+      - title: "OSCP"
+        concept: "A hands-on penetration testing certification and the skills to build before attempting it."
+        resource: {name: "OffSec: PEN-200 (OSCP)", url: "https://www.offsec.com/courses/pen-200/"}
+      - title: "Building a portfolio"
+        concept: "Write-ups, home lab notes and GitHub projects that show employers real skills."
+        resource: {name: "roadmap.sh Cyber Security roadmap", url: "https://roadmap.sh/cyber-security"}
