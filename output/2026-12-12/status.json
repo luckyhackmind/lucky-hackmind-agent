@@ -1,0 +1,5 @@
+{
+  "status": "failed",
+  "date": "2026-12-12",
+  "error": "Missing required secret/environment variable: ANTHROPIC_API_KEY"
+}
