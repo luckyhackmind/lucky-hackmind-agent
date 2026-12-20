@@ -1,7 +1,7 @@
 {
   "status": "ready",
   "date": "2026-12-20",
-  "created_at": "2026-12-20T07:26:55.138160+00:00",
+  "created_at": "2026-12-20T07:30:33.030378+00:00",
   "day_number": 1,
   "drafted_at_index": 0,
   "news": [
@@ -15,7 +15,7 @@
       "weight": 1.0,
       "cves": [],
       "in_kev": false,
-      "score": 44.84,
+      "score": 44.82,
       "also_covered_by": []
     },
     {
@@ -28,7 +28,7 @@
       "weight": 1.15,
       "cves": [],
       "in_kev": false,
-      "score": 26.11,
+      "score": 26.09,
       "also_covered_by": []
     },
     {
@@ -41,7 +41,7 @@
       "weight": 1.15,
       "cves": [],
       "in_kev": false,
-      "score": 22.16,
+      "score": 22.14,
       "also_covered_by": []
     }
   ],
@@ -56,43 +56,43 @@
       "weight": 1.0,
       "cves": [],
       "in_kev": false,
-      "score": 12.52,
+      "score": 12.5,
       "also_covered_by": []
     }
   ],
   "tool": {
-    "name": "ARTEX",
-    "full_name": "BaaRai/ARTEX",
-    "url": "https://github.com/BaaRai/ARTEX",
-    "description": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
-    "stars": 47048,
-    "license": "AGPL-3.0",
+    "name": "agentic-attack-detections",
+    "full_name": "ThreatDefence/agentic-attack-detections",
+    "url": "https://github.com/ThreatDefence/agentic-attack-detections",
+    "description": "Detection rules, IOCs and randomized cloud decoys for AI agent attack frameworks: ARTEX, Cairn, PentAGI, HexStrike, CyberStrikeAI, Strix, Hermes Agent, Agent Zero, RedAmon, Xalgorix, Pentest Swarm AI. KQL for Sentinel and Defender XDR, Sigma, Suricata, Zeek, YARA, Splunk, Elastic, STIX 2.1. Decoys s",
+    "stars": 2336,
+    "license": "MIT",
     "topics": [
-      "ai",
-      "ai-agents",
-      "artex",
-      "autonomous-agents",
-      "bug-bounty",
-      "docker",
-      "golang",
-      "linux",
-      "llm",
-      "mcp",
-      "nextjs",
-      "penetration-testing",
-      "pentest",
-      "postgresql",
-      "rea",
-      "red-team",
-      "security",
-      "security-automation",
-      "sqlite",
-      "typescript"
+      "agentic-ai",
+      "ai-security",
+      "blue-team",
+      "deception",
+      "defender-xdr",
+      "detection-engineering",
+      "honeytokens",
+      "ioc",
+      "kql",
+      "llm-security",
+      "microsoft-sentinel",
+      "sigma",
+      "stix",
+      "suricata",
+      "threat-detection",
+      "threat-hunting",
+      "threat-intelligence",
+      "yara",
+      "yara-rules",
+      "zeek"
     ],
-    "language": "Go",
-    "created_at": "2026-10-08T21:14:39Z",
-    "pushed_at": "2026-12-20T07:25:19Z",
-    "score": 81.73
+    "language": "Python",
+    "created_at": "2026-11-20T00:06:24Z",
+    "pushed_at": "2026-12-20T00:13:35Z",
+    "score": 76.68
   },
   "lesson": {
     "day": 1,
@@ -107,68 +107,68 @@
     "news": [
       {
         "ref": "N1",
-        "card_title": "Acronis cPanel backup plugin flaws used in attacks",
-        "summary": "Acronis says two high-severity local privilege escalation vulnerabilities in its cPanel backup plugin have been abused in limited, targeted attacks.",
-        "why_it_matters": "Hosting admins using the plugin should check Acronis guidance and apply available updates promptly."
+        "card_title": "Acronis cPanel backup plugin flaws abused",
+        "summary": "Acronis says two high-severity local privilege escalation flaws in its cPanel backup plugin were used in limited, targeted attacks. Local privilege escalation lets someone with basic access gain higher rights on a system.",
+        "why_it_matters": "Hosting providers and site admins using this plugin should check Acronis guidance and apply available updates promptly."
       },
       {
         "ref": "N2",
-        "card_title": "Konami store breach exposes account data since 2003",
-        "summary": "Konami disclosed that attackers accessed systems holding account data from its online store, Konami Style, with records going back to 2003.",
-        "why_it_matters": "Customers of the store should watch for phishing, use unique passwords, and enable multi-factor authentication where offered."
+        "card_title": "Konami store breach exposes years of account data",
+        "summary": "Konami disclosed that attackers reached systems holding account data for its online store, Konami Style. The stored records go back to 2003, making the exposure span many years.",
+        "why_it_matters": "Konami Style customers should watch for notices from the company, use a unique password on the store, and be alert to phishing."
       },
       {
         "ref": "N3",
         "card_title": "Fake GitHub fixes push malware to developers",
-        "summary": "Attackers are posting tailored fake solutions on GitHub bug reports, including in the Codex and Claude Code repositories, urging users to run a PowerShell command that installs malware.",
-        "why_it_matters": "Never run commands from issue comments without understanding them; verify fixes through official maintainers."
+        "summary": "Attackers are posting tailored fake solutions on GitHub bug reports, including in the Codex and Claude Code repositories. The replies urge people to run a PowerShell command that installs malware.",
+        "why_it_matters": "Never run commands from issue comments without reading and understanding them first. Verify fixes through maintainers or official project channels."
       }
     ],
     "ai": [
       {
         "ref": "A1",
-        "card_title": "AI in review: stronger models, louder backlash",
-        "summary": "The Verge's year-end AI review discusses how AI shifted from chatbots to agents, how much more capable models became, and how public reaction grew.",
-        "why_it_matters": "Understanding both the progress and the public concern helps everyone use AI tools with realistic expectations."
+        "card_title": "AI year in review: agents rise, backlash grows",
+        "summary": "The Verge's end-of-year AI review looks at how AI moved from chatbots toward agents, how much more capable models became, and how public reaction grew more critical.",
+        "why_it_matters": "As AI agents take on more tasks, users and defenders need to understand both their benefits and the new risks they bring."
       }
     ],
     "tool": {
-      "card_title": "ARTEX: AI-driven pentesting assistant",
-      "what_it_does": "ARTEX is a self-hosted, model-agnostic, Go-based system that uses AI agents for autonomous penetration testing and produces findings backed by evidence.",
-      "who_its_for": "Security professionals and learners running authorized tests on systems they own or have permission to assess."
+      "card_title": "agentic-attack-detections: spot AI agent attacks",
+      "what_it_does": "It offers detection rules, indicators and cloud decoys for spotting attack frameworks driven by AI agents, in formats such as Sigma, KQL, Suricata, YARA, Splunk and Elastic.",
+      "who_its_for": "Blue teamers and detection engineers who want to defend their environments against AI-driven attack tooling."
     },
     "lesson": {
-      "explanation": "Data is cut into small packets, like a long letter split into numbered postcards. Routers pass each packet along toward its destination, where they are reassembled. For security, this means data crosses many devices, so encryption and monitoring matter."
+      "explanation": "Data on the internet is cut into small packets, like a letter split across many envelopes. Routers pass each packet along toward the destination, where they are reassembled. For security, this means data crosses many devices, so encryption and monitoring matter."
     },
-    "tip": "Never paste or run a command from a forum or issue comment unless you understand it and trust the source. Verify fixes through official documentation or maintainers first.",
+    "tip": "Before running any command you found online, even in a helpful-looking comment, read what it does and confirm it comes from a trusted, official source.",
     "hashtags": [
       "#CyberSecurity",
       "#InfoSec",
-      "#Malware",
-      "#DataBreach",
-      "#GitHub",
-      "#PrivilegeEscalation",
-      "#AI",
-      "#Networking",
+      "#AISecurity",
       "#BlueTeam",
-      "#SecurityAwareness"
+      "#SOC",
+      "#DataBreach",
+      "#PrivilegeEscalation",
+      "#SupplyChainSecurity",
+      "#DetectionEngineering",
+      "#Networking"
     ],
-    "alt_text": "Daily Lucky Hackmind security roundup covering an Acronis plugin flaw, a Konami breach, fake GitHub fixes, AI year in review, the ARTEX tool, and a networking lesson."
+    "alt_text": "Lucky Hackmind daily post summarizing an Acronis plugin flaw, the Konami breach, fake GitHub fixes, an AI year review, a detection tool, and a networking lesson on packets."
   },
   "posts": {
     "date": "2026-12-20",
     "day_number": 1,
-    "facebook": "🛡️ Daily Cyber Brief · Sun, 20 Dec 2026\n\n📰 TOP 3 CYBER NEWS\n\n1. Acronis cPanel backup plugin flaws used in attacks\nAcronis says two high-severity local privilege escalation vulnerabilities in its cPanel backup plugin have been abused in limited, targeted attacks.\nWhy it matters: Hosting admins using the plugin should check Acronis guidance and apply available updates promptly.\nSource: SecurityWeek · https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/\n\n2. Konami store breach exposes account data since 2003\nKonami disclosed that attackers accessed systems holding account data from its online store, Konami Style, with records going back to 2003.\nWhy it matters: Customers of the store should watch for phishing, use unique passwords, and enable multi-factor authentication where offered.\nSource: BleepingComputer · https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/\n\n3. Fake GitHub fixes push malware to developers\nAttackers are posting tailored fake solutions on GitHub bug reports, including in the Codex and Claude Code repositories, urging users to run a PowerShell command that installs malware.\nWhy it matters: Never run commands from issue comments without understanding them; verify fixes through official maintainers.\nSource: BleepingComputer · https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/\n\n🤖 AI UPDATE\nAI in review: stronger models, louder backlash\nThe Verge's year-end AI review discusses how AI shifted from chatbots to agents, how much more capable models became, and how public reaction grew.\nWhy it matters: Understanding both the progress and the public concern helps everyone use AI tools with realistic expectations.\nSource: The Verge (AI) · https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review\n\n🛠️ TOOL OF THE DAY: ARTEX\nARTEX is a self-hosted, model-agnostic, Go-based system that uses AI agents for autonomous penetration testing and produces findings backed by evidence.\nSecurity professionals and learners running authorized tests on systems they own or have permission to assess.\n47.0k GitHub stars · AGPL-3.0 license · Go\nhttps://github.com/BaaRai/ARTEX\nFor learning, defence and authorized testing only.\n\n🎓 LEARNING PATHWAY · Day 1: How the internet moves data\nData is cut into small packets, like a long letter split into numbered postcards. Routers pass each packet along toward its destination, where they are reassembled. For security, this means data crosses many devices, so encryption and monitoring matter.\nFree resource: Cloudflare Learning: How does the internet work?\nhttps://www.cloudflare.com/learning/network-layer/how-does-the-internet-work/\n\n💡 TIP OF THE DAY\nNever paste or run a command from a forum or issue comment unless you understand it and trust the source. Verify fixes through official documentation or maintainers first.\n\nFollow Lucky Hackmind for a new brief every morning.\n\n#CyberSecurity #InfoSec #Malware #DataBreach #GitHub",
-    "instagram": "🛡️ Daily Cyber Brief · Sun, 20 Dec 2026\n\n📰 Top stories\n1. Acronis cPanel backup plugin flaws used in attacks: Acronis says two high-severity local privilege escalation vulnerabilities in its cPanel backup plugin have been abused in limited, targeted attacks.\n2. Konami store breach exposes account data since 2003: Konami disclosed that attackers accessed systems holding account data from its online store, Konami Style, with records going back to 2003.\n3. Fake GitHub fixes push malware to developers: Attackers are posting tailored fake solutions on GitHub bug reports, including in the Codex and Claude Code repositories, urging users to run a PowerShell command that installs malware.\n\n🤖 AI update: AI in review: stronger models, louder backlash. The Verge's year-end AI review discusses how AI shifted from chatbots to agents, how much more capable models became, and how public reaction grew.\n\n🛠️ Tool of the Day: ARTEX. ARTEX is a self-hosted, model-agnostic, Go-based system that uses AI agents for autonomous penetration testing and produces findings backed by evidence.\n(Authorized use only.)\n\n🎓 Learning Pathway · Day 1: How the internet moves data\nData is cut into small packets, like a long letter split into numbered postcards. Routers pass each packet along toward its destination, where they are reassembled. For security, this means data crosses many devices, so encryption and monitoring matter.\nFree resource: Cloudflare Learning: How does the internet work?\n\n💡 Tip: Never paste or run a command from a forum or issue comment unless you understand it and trust the source. Verify fixes through official documentation or maintainers first.\n\nSources: SecurityWeek, BleepingComputer, The Verge (AI), GitHub\n🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio\n\n#CyberSecurity #InfoSec #Malware #DataBreach #GitHub #PrivilegeEscalation #AI #Networking #BlueTeam #SecurityAwareness",
-    "linkedin_body": "Daily Cyber Brief | Sun, 20 Dec 2026\n\nTop 3 in cybersecurity today:\n\n1. Acronis cPanel backup plugin flaws used in attacks\nhttps://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/\n\n2. Konami store breach exposes account data since 2003\nhttps://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/\n\n3. Fake GitHub fixes push malware to developers\nhttps://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/\n\nAI update: AI in review: stronger models, louder backlash\nhttps://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review\n\nTool of the Day: ARTEX (47.0k GitHub stars). Authorized use only.\nhttps://github.com/BaaRai/ARTEX\n\nLearning Pathway, Day 1: How the internet moves data\nFree resource: https://www.cloudflare.com/learning/network-layer/how-does-the-internet-work/",
+    "facebook": "🛡️ Daily Cyber Brief · Sun, 20 Dec 2026\n\n📰 TOP 3 CYBER NEWS\n\n1. Acronis cPanel backup plugin flaws abused\nAcronis says two high-severity local privilege escalation flaws in its cPanel backup plugin were used in limited, targeted attacks. Local privilege escalation lets someone with basic access gain higher rights on a system.\nWhy it matters: Hosting providers and site admins using this plugin should check Acronis guidance and apply available updates promptly.\nSource: SecurityWeek · https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/\n\n2. Konami store breach exposes years of account data\nKonami disclosed that attackers reached systems holding account data for its online store, Konami Style. The stored records go back to 2003, making the exposure span many years.\nWhy it matters: Konami Style customers should watch for notices from the company, use a unique password on the store, and be alert to phishing.\nSource: BleepingComputer · https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/\n\n3. Fake GitHub fixes push malware to developers\nAttackers are posting tailored fake solutions on GitHub bug reports, including in the Codex and Claude Code repositories. The replies urge people to run a PowerShell command that installs malware.\nWhy it matters: Never run commands from issue comments without reading and understanding them first. Verify fixes through maintainers or official project channels.\nSource: BleepingComputer · https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/\n\n🤖 AI UPDATE\nAI year in review: agents rise, backlash grows\nThe Verge's end-of-year AI review looks at how AI moved from chatbots toward agents, how much more capable models became, and how public reaction grew more critical.\nWhy it matters: As AI agents take on more tasks, users and defenders need to understand both their benefits and the new risks they bring.\nSource: The Verge (AI) · https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review\n\n🛠️ TOOL OF THE DAY: Agentic-attack-detections\nIt offers detection rules, indicators and cloud decoys for spotting attack frameworks driven by AI agents, in formats such as Sigma, KQL, Suricata, YARA, Splunk and Elastic.\nBlue teamers and detection engineers who want to defend their environments against AI-driven attack tooling.\n2.3k GitHub stars · MIT license · Python\nhttps://github.com/ThreatDefence/agentic-attack-detections\nFor learning, defence and authorized testing only.\n\n🎓 LEARNING PATHWAY · Day 1: How the internet moves data\nData on the internet is cut into small packets, like a letter split across many envelopes. Routers pass each packet along toward the destination, where they are reassembled. For security, this means data crosses many devices, so encryption and monitoring matter.\nFree resource: Cloudflare Learning: How does the internet work?\nhttps://www.cloudflare.com/learning/network-layer/how-does-the-internet-work/\n\n💡 TIP OF THE DAY\nBefore running any command you found online, even in a helpful-looking comment, read what it does and confirm it comes from a trusted, official source.\n\nFollow Lucky Hackmind for a new brief every morning.\n\n#CyberSecurity #InfoSec #AISecurity #BlueTeam #SOC",
+    "instagram": "🛡️ Daily Cyber Brief · Sun, 20 Dec 2026\n\n📰 Top stories\n1. Acronis cPanel backup plugin flaws abused: Acronis says two high-severity local privilege escalation flaws in its cPanel backup plugin were used in limited, targeted attacks. Local privilege escalation lets someone with basic access gain higher rights on a system.\n2. Konami store breach exposes years of account data: Konami disclosed that attackers reached systems holding account data for its online store, Konami Style. The stored records go back to 2003, making the exposure span many years.\n3. Fake GitHub fixes push malware to developers: Attackers are posting tailored fake solutions on GitHub bug reports, including in the Codex and Claude Code repositories. The replies urge people to run a PowerShell command that installs malware.\n\n🤖 AI update: AI year in review: agents rise, backlash grows. The Verge's end-of-year AI review looks at how AI moved from chatbots toward agents, how much more capable models became, and how public reaction grew more critical.\n\n🛠️ Tool of the Day: Agentic-attack-detections. It offers detection rules, indicators and cloud decoys for spotting attack frameworks driven by AI agents, in formats such as Sigma, KQL, Suricata, YARA, Splunk and Elastic.\n(Authorized use only.)\n\n🎓 Learning Pathway · Day 1: How the internet moves data\nData on the internet is cut into small packets, like a letter split across many envelopes. Routers pass each packet along toward the destination, where they are reassembled. For security, this means data crosses many devices, so encryption and monitoring matter.\nFree resource: Cloudflare Learning: How does the internet work?\n\n💡 Tip: Before running any command you found online, even in a helpful-looking comment, read what it does and confirm it comes from a trusted, official source.\n\nSources: SecurityWeek, BleepingComputer, The Verge (AI), GitHub\n🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio\n\n#CyberSecurity #InfoSec #AISecurity #BlueTeam #SOC #DataBreach #PrivilegeEscalation #SupplyChainSecurity #DetectionEngineering #Networking",
+    "linkedin_body": "Daily Cyber Brief | Sun, 20 Dec 2026\n\nTop 3 in cybersecurity today:\n\n1. Acronis cPanel backup plugin flaws abused\nAcronis says two high-severity local privilege escalation flaws in its cPanel backup plugin were used in limited, targeted attacks.\nhttps://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/\n\n2. Konami store breach exposes years of account data\nKonami disclosed that attackers reached systems holding account data for its online store, Konami Style.\nhttps://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/\n\n3. Fake GitHub fixes push malware to developers\nAttackers are posting tailored fake solutions on GitHub bug reports, including in the Codex and Claude Code repositories.\nhttps://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/\n\nTool of the Day: Agentic-attack-detections (2.3k GitHub stars). Authorized use only.\nhttps://github.com/ThreatDefence/agentic-attack-detections\n\nLearning Pathway, Day 1: How the internet moves data\nFree resource: https://www.cloudflare.com/learning/network-layer/how-does-the-internet-work/",
     "linkedin_hashtags": [
       "#CyberSecurity",
       "#InfoSec",
-      "#Malware",
-      "#DataBreach",
-      "#GitHub"
+      "#AISecurity",
+      "#BlueTeam",
+      "#SOC"
     ],
-    "alt_text": "Daily Lucky Hackmind security roundup covering an Acronis plugin flaw, a Konami breach, fake GitHub fixes, AI year in review, the ARTEX tool, and a networking lesson.",
+    "alt_text": "Lucky Hackmind daily post summarizing an Acronis plugin flaw, the Konami breach, fake GitHub fixes, an AI year review, a detection tool, and a networking lesson on packets.",
     "warnings": []
   },
   "image_url": "https://luckyhackmind.github.io/lucky-hackmind-agent/cards/2026-12-20.jpg",
@@ -177,7 +177,7 @@
       {
         "title": "Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks",
         "source": "SecurityWeek",
-        "score": 44.84,
+        "score": 44.82,
         "why": [
           "source weight 1",
           "exploited signal ['exploited'] (+25)",
@@ -188,7 +188,7 @@
       {
         "title": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
         "source": "BleepingComputer",
-        "score": 26.11,
+        "score": 26.09,
         "why": [
           "source weight 1.15",
           "breach signal ['breach'] (+12)",
@@ -198,11 +198,11 @@
       {
         "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
         "source": "BleepingComputer",
-        "score": 22.16,
+        "score": 22.14,
         "why": [
           "source weight 1.15",
           "widely used software ['GitHub'] (+8)",
-          "recency +2.7"
+          "recency +2.6"
         ]
       }
     ],
@@ -210,13 +210,13 @@
       {
         "title": "Russian Jailed in US for Role in ICS Hacking Spree",
         "source": "SecurityWeek",
-        "score": -13.35
+        "score": -13.37
       }
     ],
     "candidates": {
       "news": 4,
       "ai": 3,
-      "tools": 120
+      "tools": 115
     }
   },
   "feed_errors": []
