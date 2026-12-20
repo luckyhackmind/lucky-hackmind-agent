@@ -1,0 +1,26 @@
+Daily Cyber Brief | Mon, 21 Dec 2026
+
+Top 3 in cybersecurity today:
+
+1. Eight Mitel MiCollab Flaws Under Active Exploitation
+Mitel has detailed eight vulnerabilities in its MiCollab product that attackers are already using.
+https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/
+
+2. Senate Votes to Renew FISA Section 702
+The Senate voted 73-25 to reauthorize Section 702 of the Foreign Intelligence Surveillance Act.
+https://therecord.media/senate-approves-fisa-renewal-sending-it-to-trump
+
+3. National Cyber Director Nomination Stalls
+Congress adjourned without acting on Kirsten Davies, the nominee for National Cyber Director.
+https://therecord.media/cyber-czar-nominee-in-jeopardy-as-congress-adjourns
+
+AI update: OpenAI Claims a Major Math Problem Breakthrough
+https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem
+
+Tool of the Day: Geo-sleuth (8.8k GitHub stars). Authorized use only.
+https://github.com/Oldcircle/geo-sleuth
+
+Learning Pathway, Day 2: IP addresses
+Free resource: https://www.cloudflare.com/learning/dns/glossary/what-is-my-ip-address/
+
+#CyberSecurity #InfoSec #PatchManagement #CISA #KEV

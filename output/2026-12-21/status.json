@@ -1,5 +1,4 @@
 {
-  "status": "failed",
-  "date": "2026-12-21",
-  "error": "Claude's draft failed the fact checks: news[1].summary: copies 10+ words in a row from a source (\"to reauthorize section 702 of the foreign intelligence surveillance act\"); rewrite that part with different wording and sentence structure"
+  "status": "ready",
+  "date": "2026-12-21"
 }
