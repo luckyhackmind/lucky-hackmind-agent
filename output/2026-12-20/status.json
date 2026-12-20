@@ -1,5 +1,5 @@
 {
   "status": "failed",
   "date": "2026-12-20",
-  "error": "Missing required secret/environment variable: ANTHROPIC_API_KEY"
+  "error": "Messages.create() got an unexpected keyword argument 'temperature'"
 }
