@@ -1,0 +1,23 @@
+Daily Cyber Brief | Sun, 20 Dec 2026
+
+Top 3 in cybersecurity today:
+
+1. Acronis cPanel backup plugin flaws used in attacks
+https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/
+
+2. Konami store breach exposes account data since 2003
+https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/
+
+3. Fake GitHub fixes push malware to developers
+https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/
+
+AI update: AI in review: stronger models, louder backlash
+https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review
+
+Tool of the Day: ARTEX (47.0k GitHub stars). Authorized use only.
+https://github.com/BaaRai/ARTEX
+
+Learning Pathway, Day 1: How the internet moves data
+Free resource: https://www.cloudflare.com/learning/network-layer/how-does-the-internet-work/
+
+#CyberSecurity #InfoSec #Malware #DataBreach #GitHub

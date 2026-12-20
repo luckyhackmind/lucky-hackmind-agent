@@ -1,5 +1,4 @@
 {
-  "status": "failed",
-  "date": "2026-12-20",
-  "error": "Claude's draft failed the fact checks: news[0].summary: copies 8+ words in a row from a source; rewrite in your own words; news[2].summary: copies 8+ words in a row from a source; rewrite in your own words"
+  "status": "ready",
+  "date": "2026-12-20"
 }

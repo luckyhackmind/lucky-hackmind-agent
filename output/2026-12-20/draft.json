@@ -1,0 +1,223 @@
+{
+  "status": "ready",
+  "date": "2026-12-20",
+  "created_at": "2026-12-20T07:26:55.138160+00:00",
+  "day_number": 1,
+  "drafted_at_index": 0,
+  "news": [
+    {
+      "title": "Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks",
+      "url": "https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/",
+      "source": "SecurityWeek",
+      "published": "2026-12-19T12:58:06+00:00",
+      "summary": "Acronis warns that two high-severity local privilege escalation flaws have been exploited in limited, targeted attacks. The post Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks appeared first on SecurityWeek .",
+      "category": "news",
+      "weight": 1.0,
+      "cves": [],
+      "in_kev": false,
+      "score": 44.84,
+      "also_covered_by": []
+    },
+    {
+      "title": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
+      "url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
+      "source": "BleepingComputer",
+      "published": "2026-12-19T15:17:34+00:00",
+      "summary": "Japanese gaming giant Konami disclosed that hackers accessed systems storing account data dating back to 2003 on its online store, Konami Style. [...]",
+      "category": "news",
+      "weight": 1.15,
+      "cves": [],
+      "in_kev": false,
+      "score": 26.11,
+      "also_covered_by": []
+    },
+    {
+      "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+      "source": "BleepingComputer",
+      "published": "2026-12-19T15:26:32+00:00",
+      "summary": "Threat actors are replying to GitHub bug reports with tailored fake fixes that trick users into running a PowerShell command that installs malware. The comments have appeared on issues in OpenAI's Codex and Anthropic's Claude Code repositories, among dozens of other projects. [...]",
+      "category": "news",
+      "weight": 1.15,
+      "cves": [],
+      "in_kev": false,
+      "score": 22.16,
+      "also_covered_by": []
+    }
+  ],
+  "ai": [
+    {
+      "title": "The year AI got better, and the backlash got worse",
+      "url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
+      "source": "The Verge (AI)",
+      "published": "2026-12-19T15:00:00+00:00",
+      "summary": "Today, Verge senior AI reporter Hayden Field is back for our end-of-year AI review, where we dig into your questions about AI and how we cover it. And we had a lot to cover. This was the year AI went from chatbots to agents, when the models got shockingly more capable, and the public got […]",
+      "category": "ai",
+      "weight": 1.0,
+      "cves": [],
+      "in_kev": false,
+      "score": 12.52,
+      "also_covered_by": []
+    }
+  ],
+  "tool": {
+    "name": "ARTEX",
+    "full_name": "BaaRai/ARTEX",
+    "url": "https://github.com/BaaRai/ARTEX",
+    "description": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
+    "stars": 47048,
+    "license": "AGPL-3.0",
+    "topics": [
+      "ai",
+      "ai-agents",
+      "artex",
+      "autonomous-agents",
+      "bug-bounty",
+      "docker",
+      "golang",
+      "linux",
+      "llm",
+      "mcp",
+      "nextjs",
+      "penetration-testing",
+      "pentest",
+      "postgresql",
+      "rea",
+      "red-team",
+      "security",
+      "security-automation",
+      "sqlite",
+      "typescript"
+    ],
+    "language": "Go",
+    "created_at": "2026-10-08T21:14:39Z",
+    "pushed_at": "2026-12-20T07:25:19Z",
+    "score": 81.73
+  },
+  "lesson": {
+    "day": 1,
+    "index": 0,
+    "module": "Networking Basics",
+    "title": "How the internet moves data",
+    "concept": "Data is split into packets that travel through routers to reach a destination; why this matters for security.",
+    "resource_name": "Cloudflare Learning: How does the internet work?",
+    "resource_url": "https://www.cloudflare.com/learning/network-layer/how-does-the-internet-work/"
+  },
+  "components": {
+    "news": [
+      {
+        "ref": "N1",
+        "card_title": "Acronis cPanel backup plugin flaws used in attacks",
+        "summary": "Acronis says two high-severity local privilege escalation vulnerabilities in its cPanel backup plugin have been abused in limited, targeted attacks.",
+        "why_it_matters": "Hosting admins using the plugin should check Acronis guidance and apply available updates promptly."
+      },
+      {
+        "ref": "N2",
+        "card_title": "Konami store breach exposes account data since 2003",
+        "summary": "Konami disclosed that attackers accessed systems holding account data from its online store, Konami Style, with records going back to 2003.",
+        "why_it_matters": "Customers of the store should watch for phishing, use unique passwords, and enable multi-factor authentication where offered."
+      },
+      {
+        "ref": "N3",
+        "card_title": "Fake GitHub fixes push malware to developers",
+        "summary": "Attackers are posting tailored fake solutions on GitHub bug reports, including in the Codex and Claude Code repositories, urging users to run a PowerShell command that installs malware.",
+        "why_it_matters": "Never run commands from issue comments without understanding them; verify fixes through official maintainers."
+      }
+    ],
+    "ai": [
+      {
+        "ref": "A1",
+        "card_title": "AI in review: stronger models, louder backlash",
+        "summary": "The Verge's year-end AI review discusses how AI shifted from chatbots to agents, how much more capable models became, and how public reaction grew.",
+        "why_it_matters": "Understanding both the progress and the public concern helps everyone use AI tools with realistic expectations."
+      }
+    ],
+    "tool": {
+      "card_title": "ARTEX: AI-driven pentesting assistant",
+      "what_it_does": "ARTEX is a self-hosted, model-agnostic, Go-based system that uses AI agents for autonomous penetration testing and produces findings backed by evidence.",
+      "who_its_for": "Security professionals and learners running authorized tests on systems they own or have permission to assess."
+    },
+    "lesson": {
+      "explanation": "Data is cut into small packets, like a long letter split into numbered postcards. Routers pass each packet along toward its destination, where they are reassembled. For security, this means data crosses many devices, so encryption and monitoring matter."
+    },
+    "tip": "Never paste or run a command from a forum or issue comment unless you understand it and trust the source. Verify fixes through official documentation or maintainers first.",
+    "hashtags": [
+      "#CyberSecurity",
+      "#InfoSec",
+      "#Malware",
+      "#DataBreach",
+      "#GitHub",
+      "#PrivilegeEscalation",
+      "#AI",
+      "#Networking",
+      "#BlueTeam",
+      "#SecurityAwareness"
+    ],
+    "alt_text": "Daily Lucky Hackmind security roundup covering an Acronis plugin flaw, a Konami breach, fake GitHub fixes, AI year in review, the ARTEX tool, and a networking lesson."
+  },
+  "posts": {
+    "date": "2026-12-20",
+    "day_number": 1,
+    "facebook": "🛡️ Daily Cyber Brief · Sun, 20 Dec 2026\n\n📰 TOP 3 CYBER NEWS\n\n1. Acronis cPanel backup plugin flaws used in attacks\nAcronis says two high-severity local privilege escalation vulnerabilities in its cPanel backup plugin have been abused in limited, targeted attacks.\nWhy it matters: Hosting admins using the plugin should check Acronis guidance and apply available updates promptly.\nSource: SecurityWeek · https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/\n\n2. Konami store breach exposes account data since 2003\nKonami disclosed that attackers accessed systems holding account data from its online store, Konami Style, with records going back to 2003.\nWhy it matters: Customers of the store should watch for phishing, use unique passwords, and enable multi-factor authentication where offered.\nSource: BleepingComputer · https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/\n\n3. Fake GitHub fixes push malware to developers\nAttackers are posting tailored fake solutions on GitHub bug reports, including in the Codex and Claude Code repositories, urging users to run a PowerShell command that installs malware.\nWhy it matters: Never run commands from issue comments without understanding them; verify fixes through official maintainers.\nSource: BleepingComputer · https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/\n\n🤖 AI UPDATE\nAI in review: stronger models, louder backlash\nThe Verge's year-end AI review discusses how AI shifted from chatbots to agents, how much more capable models became, and how public reaction grew.\nWhy it matters: Understanding both the progress and the public concern helps everyone use AI tools with realistic expectations.\nSource: The Verge (AI) · https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review\n\n🛠️ TOOL OF THE DAY: ARTEX\nARTEX is a self-hosted, model-agnostic, Go-based system that uses AI agents for autonomous penetration testing and produces findings backed by evidence.\nSecurity professionals and learners running authorized tests on systems they own or have permission to assess.\n47.0k GitHub stars · AGPL-3.0 license · Go\nhttps://github.com/BaaRai/ARTEX\nFor learning, defence and authorized testing only.\n\n🎓 LEARNING PATHWAY · Day 1: How the internet moves data\nData is cut into small packets, like a long letter split into numbered postcards. Routers pass each packet along toward its destination, where they are reassembled. For security, this means data crosses many devices, so encryption and monitoring matter.\nFree resource: Cloudflare Learning: How does the internet work?\nhttps://www.cloudflare.com/learning/network-layer/how-does-the-internet-work/\n\n💡 TIP OF THE DAY\nNever paste or run a command from a forum or issue comment unless you understand it and trust the source. Verify fixes through official documentation or maintainers first.\n\nFollow Lucky Hackmind for a new brief every morning.\n\n#CyberSecurity #InfoSec #Malware #DataBreach #GitHub",
+    "instagram": "🛡️ Daily Cyber Brief · Sun, 20 Dec 2026\n\n📰 Top stories\n1. Acronis cPanel backup plugin flaws used in attacks: Acronis says two high-severity local privilege escalation vulnerabilities in its cPanel backup plugin have been abused in limited, targeted attacks.\n2. Konami store breach exposes account data since 2003: Konami disclosed that attackers accessed systems holding account data from its online store, Konami Style, with records going back to 2003.\n3. Fake GitHub fixes push malware to developers: Attackers are posting tailored fake solutions on GitHub bug reports, including in the Codex and Claude Code repositories, urging users to run a PowerShell command that installs malware.\n\n🤖 AI update: AI in review: stronger models, louder backlash. The Verge's year-end AI review discusses how AI shifted from chatbots to agents, how much more capable models became, and how public reaction grew.\n\n🛠️ Tool of the Day: ARTEX. ARTEX is a self-hosted, model-agnostic, Go-based system that uses AI agents for autonomous penetration testing and produces findings backed by evidence.\n(Authorized use only.)\n\n🎓 Learning Pathway · Day 1: How the internet moves data\nData is cut into small packets, like a long letter split into numbered postcards. Routers pass each packet along toward its destination, where they are reassembled. For security, this means data crosses many devices, so encryption and monitoring matter.\nFree resource: Cloudflare Learning: How does the internet work?\n\n💡 Tip: Never paste or run a command from a forum or issue comment unless you understand it and trust the source. Verify fixes through official documentation or maintainers first.\n\nSources: SecurityWeek, BleepingComputer, The Verge (AI), GitHub\n🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio\n\n#CyberSecurity #InfoSec #Malware #DataBreach #GitHub #PrivilegeEscalation #AI #Networking #BlueTeam #SecurityAwareness",
+    "linkedin_body": "Daily Cyber Brief | Sun, 20 Dec 2026\n\nTop 3 in cybersecurity today:\n\n1. Acronis cPanel backup plugin flaws used in attacks\nhttps://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/\n\n2. Konami store breach exposes account data since 2003\nhttps://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/\n\n3. Fake GitHub fixes push malware to developers\nhttps://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/\n\nAI update: AI in review: stronger models, louder backlash\nhttps://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review\n\nTool of the Day: ARTEX (47.0k GitHub stars). Authorized use only.\nhttps://github.com/BaaRai/ARTEX\n\nLearning Pathway, Day 1: How the internet moves data\nFree resource: https://www.cloudflare.com/learning/network-layer/how-does-the-internet-work/",
+    "linkedin_hashtags": [
+      "#CyberSecurity",
+      "#InfoSec",
+      "#Malware",
+      "#DataBreach",
+      "#GitHub"
+    ],
+    "alt_text": "Daily Lucky Hackmind security roundup covering an Acronis plugin flaw, a Konami breach, fake GitHub fixes, AI year in review, the ARTEX tool, and a networking lesson.",
+    "warnings": []
+  },
+  "image_url": "https://luckyhackmind.github.io/lucky-hackmind-agent/cards/2026-12-20.jpg",
+  "selection": {
+    "news": [
+      {
+        "title": "Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks",
+        "source": "SecurityWeek",
+        "score": 44.84,
+        "why": [
+          "source weight 1",
+          "exploited signal ['exploited'] (+25)",
+          "widely used software ['cPanel'] (+8)",
+          "recency +1.8"
+        ]
+      },
+      {
+        "title": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
+        "source": "BleepingComputer",
+        "score": 26.11,
+        "why": [
+          "source weight 1.15",
+          "breach signal ['breach'] (+12)",
+          "recency +2.6"
+        ]
+      },
+      {
+        "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
+        "source": "BleepingComputer",
+        "score": 22.16,
+        "why": [
+          "source weight 1.15",
+          "widely used software ['GitHub'] (+8)",
+          "recency +2.7"
+        ]
+      }
+    ],
+    "runner_ups": [
+      {
+        "title": "Russian Jailed in US for Role in ICS Hacking Spree",
+        "source": "SecurityWeek",
+        "score": -13.35
+      }
+    ],
+    "candidates": {
+      "news": 4,
+      "ai": 3,
+      "tools": 120
+    }
+  },
+  "feed_errors": []
+}
