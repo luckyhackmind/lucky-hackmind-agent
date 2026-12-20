@@ -98,6 +98,9 @@ def test_publish_step_updates_state_once_and_isolates_failures(tmp_path, monkeyp
     for d in ("config", "state", "assets"):
         shutil.copytree(ROOT / d, root / d)
     shutil.copytree(ROOT / "samples", root / "samples")
+    # start from a clean state, whatever the real repo has already posted
+    (root / "state" / "posted_history.json").write_text('{"items": []}')
+    (root / "state" / "curriculum_progress.json").write_text('{"next_index": 0, "cycle": 1, "history": []}')
     monkeypatch.setenv("DRY_RUN", "false")
     monkeypatch.setenv("APPROVAL_MODE", "false")
     from agent import main as m

@@ -47,8 +47,30 @@ def _norm_number(tok: str) -> str:
     return tok.replace(",", "").replace("$", "").rstrip("%")
 
 
+TOKEN_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9'\u2019]*")
+
+
+def _tokens(text: str) -> list[str]:
+    """Words for the copy check. A run of Capitalised words / numbers
+    ("Section 702", "Foreign Intelligence Surveillance Act", "Claude Code") is
+    one token: a name has to be repeated exactly, so it must not count as copying."""
+    out: list[str] = []
+    run: list[str] = []
+    for w in TOKEN_RE.findall(text):
+        if w[0].isupper() or w.isdigit():
+            run.append(w)
+            continue
+        if run:
+            out.append("_".join(run).lower())
+            run = []
+        out.append(w.lower())
+    if run:
+        out.append("_".join(run).lower())
+    return out
+
+
 def _ngrams(text: str, n: int) -> set[tuple[str, ...]]:
-    words = WORD_RE.findall(text.lower())
+    words = _tokens(text)
     return {tuple(words[i:i + n]) for i in range(len(words) - n + 1)}
 
 
@@ -82,14 +104,14 @@ def check_components(components: dict[str, Any], source_text: str, allowed_numbe
                 continue
             if CVE_RE.search(text) and any(n in c for c in CVE_RE.findall(text)):
                 continue  # digits that belong to a verified CVE ID
-            if n not in src_numbers:
+            if n not in src_numbers and not re.search(r"(?<!\d)" + re.escape(n) + r"(?!\d)", source_text.replace(",", "")):
                 problems.append(f"{path}: number '{tok}' does not appear in the sources (possible invented "
                                 "statistic); remove it or use only numbers that appear in the item text")
         if ATTACK_RE.search(text):
             problems.append(f"{path}: looks like attack commands or exploit code, which is not allowed")
         copied = _ngrams(text, copy_ngram) & src_ngrams if src_ngrams else set()
         if copied:
-            phrase = " ".join(sorted(copied)[0])
+            phrase = " ".join(sorted(copied)[0]).replace("_", " ")
             problems.append(f"{path}: copies {copy_ngram}+ words in a row from a source (\"{phrase}\"); "
                             "rewrite that part with different wording and sentence structure")
     return problems

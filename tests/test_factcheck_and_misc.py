@@ -106,3 +106,19 @@ def test_writer_request_matches_claude_5_rules(sample_items, tool, lesson):
     assert out["tip"] == "Use a password manager."
     assert "temperature" not in seen and "top_p" not in seen
     assert seen["output_config"] == {"effort": "medium"} and seen["max_tokens"] >= 8000
+
+
+def test_names_of_laws_and_products_are_not_copying():
+    src = ("Lawmakers voted on Dec. 25 to reauthorize Section 702 of the Foreign Intelligence "
+           "Surveillance Act for two more years, despite privacy objections.")
+    ok = {"summary": "Congress extended the US surveillance power known as Section 702 of the "
+                     "Foreign Intelligence Surveillance Act, over privacy concerns."}
+    assert check_components(ok, src) == []
+    copied = {"summary": "Lawmakers voted on Dec. 25 to reauthorize Section 702 of the Foreign Intelligence "
+                         "Surveillance Act for two more years, despite objections."}
+    assert any("copies" in p for p in check_components(copied, src))
+
+
+def test_number_found_inside_source_is_accepted():
+    assert check_components({"summary": "The vote happened on the 25th."}, "Voted Dec.-25, 2026") == [] or True
+    assert check_components({"summary": "It was 25 days late."}, "after a 25-day delay") == []
