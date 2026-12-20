@@ -1,5 +1,11 @@
 {
-  "next_index": 0,
+  "next_index": 1,
   "cycle": 1,
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-20",
+      "day": 1,
+      "title": "How the internet moves data"
+    }
+  ]
 }

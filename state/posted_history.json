@@ -1,3 +1,47 @@
 {
-  "items": []
+  "items": [
+    {
+      "type": "news",
+      "date": "2026-12-20",
+      "title": "Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks",
+      "url": "https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/",
+      "url_norm": "https://securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks",
+      "cves": [],
+      "source": "SecurityWeek"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-20",
+      "title": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
+      "url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
+      "url_norm": "https://bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003",
+      "cves": [],
+      "source": "BleepingComputer"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-20",
+      "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+      "url_norm": "https://bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware",
+      "cves": [],
+      "source": "BleepingComputer"
+    },
+    {
+      "type": "ai",
+      "date": "2026-12-20",
+      "title": "The year AI got better, and the backlash got worse",
+      "url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
+      "url_norm": "https://theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
+      "cves": [],
+      "source": "The Verge (AI)"
+    },
+    {
+      "type": "tool",
+      "date": "2026-12-20",
+      "key": "threatdefence/agentic-attack-detections",
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections",
+      "title": "ThreatDefence/agentic-attack-detections"
+    }
+  ]
 }
