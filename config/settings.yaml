@@ -19,8 +19,9 @@ language: "English"
 schedule:
   timezone: "Asia/Tokyo"
   # For your reference only. The real schedule is the cron line in
-  # .github/workflows/daily.yml (08:47 JST = 23:47 UTC the day before).
-  post_time: "08:47"
+  # .github/workflows/daily.yml: it starts at 07:07 JST (22:07 UTC the day before)
+  # so that, with GitHub's usual delay, the draft is ready by about 08:00 JST.
+  post_time: "08:00"
 
 # Safety switches. Environment variables override these:
 #   DRY_RUN=false       -> really publish (default is true = never publish)

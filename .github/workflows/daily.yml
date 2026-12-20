@@ -1,7 +1,9 @@
 # Daily cybersecurity post for Lucky Hackmind.
 #
-# 08:47 JST = 23:47 UTC on the PREVIOUS day (Japan is UTC+9, no daylight saving).
-# GitHub may start scheduled runs a few minutes late at busy times.
+# Target: draft waiting in your inbox by about 08:00 JST.
+# GitHub starts scheduled runs late (15-60 min was seen on this repo), so the
+# job is scheduled at 07:07 JST = 22:07 UTC on the PREVIOUS day (Japan is UTC+9,
+# no daylight saving). With approval mode on, the post goes out when you approve.
 #
 # Flow:  draft  ->  deploy image to GitHub Pages  ->  publish (waits for your
 #        approval when the APPROVAL_MODE repository variable is "true")
@@ -12,7 +14,7 @@ name: Daily cyber post
 
 on:
   schedule:
-    - cron: "47 23 * * *"
+    - cron: "7 22 * * *"
   workflow_dispatch:
     inputs:
       dry_run:

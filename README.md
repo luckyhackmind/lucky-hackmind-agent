@@ -1,6 +1,6 @@
 # Lucky Hackmind · Daily Cyber Brief agent
 
-Every morning at **08:47 JST** this agent:
+Every morning, ready by about **08:00 JST**, this agent:
 
 1. **Researches** the last 24 hours of security news (The Hacker News, BleepingComputer, Krebs, SecurityWeek, Dark Reading, The Record, CISA advisories), the **CISA KEV** catalog, AI news, and trending open-source security tools on GitHub.
 2. **Selects** the most important items: it skips anything already posted, merges the same story from different sites, and ranks **actively exploited → major breaches → widely used software** first.
@@ -12,8 +12,8 @@ Every morning at **08:47 JST** this agent:
 Nothing is ever posted unless you set `DRY_RUN=false`. See `samples/2026-12-06/` for a full example day (all three posts and the image card).
 
 ```
- 23:47 UTC ─► draft job ──► GitHub Pages (hosts card.jpg) ──► publish job ──► Facebook / Instagram / LinkedIn
- (08:47 JST)   research       Instagram needs a public          waits for your     each platform independent;
+ 22:07 UTC ─► draft job ──► GitHub Pages (hosts card.jpg) ──► publish job ──► Facebook / Instagram / LinkedIn
+ (07:07 JST)   research       Instagram needs a public          waits for your     each platform independent;
                rank, write    image URL                         Approve click      failures → email
                card, email
 ```
@@ -152,9 +152,9 @@ To post automatically without approval later: set the variable `APPROVAL_MODE` t
 ## Step 10: Enable and run
 1. **Actions** tab → enable workflows if asked.
 2. **Daily cyber post → Run workflow** with **Dry run ✓** → check the run, the email, and `output/` in the repo.
-3. When happy: set variable **`DRY_RUN` = `false`**. From then on it runs every day at 08:47 JST.
+3. When happy: set variable **`DRY_RUN` = `false`**. From then on it runs every morning and the draft is ready by about 08:00 JST.
 
-(GitHub sometimes starts scheduled runs a few minutes late at busy times. 08:47 JST is `47 23 * * *` in UTC, because Japan is UTC+9 and the run happens at 23:47 the previous day in UTC.)
+(GitHub often starts scheduled runs 15–60 minutes late, so the job is scheduled at 07:07 JST: `7 22 * * *` in UTC, because Japan is UTC+9 and 07:07 JST is 22:07 the previous day in UTC. With approval mode on, the post goes out the moment you approve.)
 
 ---
 
