@@ -11,6 +11,15 @@ from .config import Config
 log = logging.getLogger(__name__)
 
 
+META_BLOCKED_MSG = (
+    "Meta has BLOCKED API access for your app (error 200 / subcode 5258005), so Facebook and Instagram "
+    "posts will fail. This is a block on the Meta developer account, not a bad token: sign in at "
+    "https://developers.facebook.com with the account that owns the app, look for a banner, 'Required actions' "
+    "or 'Alert Inbox' item, and confirm your account details (usually your phone number). Do not create a new "
+    "app or token; the current one starts working again once the block is lifted."
+)
+
+
 def _days_left(expires: datetime, now: datetime) -> float:
     return (expires - now).total_seconds() / 86400
 
@@ -27,11 +36,15 @@ def check_meta(cfg: Config, now: datetime, warn_days: int = 7) -> list[str]:
         data = http.request("GET", f"{graph}/debug_token",
                             params={"input_token": token, "access_token": inspector}, retries=3).json().get("data", {})
     except Exception as exc:
+        if "5258005" in str(exc) or "API access blocked" in str(exc):
+            return [META_BLOCKED_MSG]
         # fall back to a simple call; error 190 means the token is dead
         try:
             http.request("GET", f"{graph}/me", params={"fields": "id", "access_token": token}, retries=2)
             return []
         except Exception as exc2:
+            if "5258005" in str(exc2) or "API access blocked" in str(exc2):
+                return [META_BLOCKED_MSG]
             return [f"Meta token looks INVALID: {exc2}"[:400] if "190" in str(exc2) else f"Meta token check failed: {exc}"[:400]]
     warnings: list[str] = []
     if not data.get("is_valid", False):

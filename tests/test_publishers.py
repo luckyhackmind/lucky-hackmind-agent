@@ -138,3 +138,14 @@ def test_publish_step_updates_state_once_and_isolates_failures(tmp_path, monkeyp
     assert json.loads((root / "state" / "curriculum_progress.json").read_text())["next_index"] == 1
     log = json.loads((root / "logs" / "2026-12-06.json").read_text())
     assert {r["platform"] for r in log["results"] if r["ok"]} == {"facebook", "instagram", "linkedin"}
+
+
+def test_health_check_names_meta_app_block(calls, monkeypatch):
+    from datetime import datetime, timezone
+    from agent import token_health
+    from agent.config import load_config
+    monkeypatch.setenv("META_ACCESS_TOKEN", "T")
+    blocked = http.HttpError('HTTP 400: {"error":{"message":"API access blocked.","code":200,"error_subcode":5258005}}', 400)
+    calls.routes += [("GET", "/debug_token", blocked), ("GET", "/me", blocked)]
+    warnings = token_health.check_meta(load_config(ROOT), datetime.now(timezone.utc))
+    assert len(warnings) == 1 and "BLOCKED" in warnings[0] and "phone number" in warnings[0]

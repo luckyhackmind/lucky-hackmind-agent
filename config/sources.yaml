@@ -52,10 +52,7 @@ feeds:
     url: "https://arstechnica.com/ai/feed/"
     category: ai
     weight: 1.0
-  - name: "VentureBeat (AI)"
-    url: "https://venturebeat.com/category/ai/feed/"
-    category: ai
-    weight: 0.9
+  # VentureBeat removed Dec 2026: its feed answers HTTP 429 to GitHub's servers.
   - name: "Hugging Face Blog"
     url: "https://huggingface.co/blog/feed.xml"
     category: ai
