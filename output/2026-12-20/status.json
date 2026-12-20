@@ -1,5 +1,5 @@
 {
   "status": "failed",
   "date": "2026-12-20",
-  "error": "Messages.create() got an unexpected keyword argument 'temperature'"
+  "error": "Claude's draft failed the fact checks: news[0].summary: copies 8+ words in a row from a source; rewrite in your own words; news[2].summary: copies 8+ words in a row from a source; rewrite in your own words"
 }
