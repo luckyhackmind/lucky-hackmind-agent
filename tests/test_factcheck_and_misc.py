@@ -80,3 +80,29 @@ def test_pages_url(monkeypatch):
     cfg = load_config(ROOT)
     monkeypatch.setenv("GITHUB_REPOSITORY", "LuckyHack/lucky-hackmind-agent")
     assert cfg.card_public_url("2026-12-07") == "https://luckyhack.github.io/lucky-hackmind-agent/cards/2026-12-07.jpg"
+
+
+def test_writer_request_matches_claude_5_rules(sample_items, tool, lesson):
+    """No temperature (Claude 5.x rejects it), effort set, thinking blocks skipped."""
+    import json as _json
+    from types import SimpleNamespace as NS
+    ctx = writer.build_context(sample_items[:3], [], tool, lesson, 1, "2026-12-07")
+    good = {
+        "news": [{"ref": f"N{i}", "card_title": "Title", "summary": "Something happened today.",
+                  "why_it_matters": "Update your software."} for i in (1, 2, 3)],
+        "ai": [], "tool": {"card_title": "Kit", "what_it_does": "Sorts logs.", "who_its_for": "Analysts."},
+        "lesson": {"explanation": "Data moves in small pieces."}, "tip": "Use a password manager.",
+        "hashtags": ["#CyberSecurity", "#InfoSec", "#BlueTeam"], "alt_text": "card",
+    }
+    seen = {}
+
+    class FakeMessages:
+        def create(self, **kw):
+            seen.update(kw)
+            return NS(stop_reason="end_turn", content=[NS(type="thinking", thinking="..."),
+                                                       NS(type="text", text=_json.dumps(good))])
+
+    out = writer.generate(load_config(ROOT), ctx, client=NS(messages=FakeMessages()))
+    assert out["tip"] == "Use a password manager."
+    assert "temperature" not in seen and "top_p" not in seen
+    assert seen["output_config"] == {"effort": "medium"} and seen["max_tokens"] >= 8000

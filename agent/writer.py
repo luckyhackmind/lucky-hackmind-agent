@@ -157,14 +157,24 @@ def generate(cfg: Config, ctx: dict[str, Any], client: Any | None = None) -> dic
     attempts = int(cfg.get("writer.max_attempts", 2))
     for attempt in range(1, attempts + 1):
         system, messages = build_messages(cfg, ctx, feedback)
+        # Claude 5.x models: no temperature/top_p/top_k (they return 400), thinking
+        # runs by default and counts toward max_tokens, so leave room for it.
         resp = client.messages.create(
             model=cfg.get("writer.model", "claude-sonnet-5-5"),
-            max_tokens=int(cfg.get("writer.max_tokens", 3000)),
-            temperature=float(cfg.get("writer.temperature", 0.3)),
+            max_tokens=int(cfg.get("writer.max_tokens", 8000)),
             system=system,
             messages=messages,
+            output_config={"effort": cfg.get("writer.effort", "medium")},
         )
-        text = "".join(getattr(b, "text", "") for b in resp.content)
+        stop = getattr(resp, "stop_reason", "")
+        if stop == "refusal":
+            raise WriterError("Claude declined to write today's post (stop_reason=refusal)")
+        # read only text blocks: a reply can start with a thinking block
+        text = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
+        if stop == "max_tokens" and not text.strip().endswith("}"):
+            feedback = ["your reply was cut off; keep every field short and return the complete JSON"]
+            log.warning("attempt %d: reply hit max_tokens", attempt)
+            continue
         try:
             components = parse_json(text)
         except (ValueError, json.JSONDecodeError) as exc:
