@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-20",
+  "dry_run": true,
+  "published_at": "2026-12-20T07:48:03.166308+00:00",
+  "results": [
+    {
+      "platform": "facebook",
+      "ok": true,
+      "post_id": "",
+      "url": "",
+      "error": "dry run",
+      "skipped": true
+    },
+    {
+      "platform": "instagram",
+      "ok": true,
+      "post_id": "",
+      "url": "",
+      "error": "dry run",
+      "skipped": true
+    },
+    {
+      "platform": "linkedin",
+      "ok": true,
+      "post_id": "",
+      "url": "",
+      "error": "dry run",
+      "skipped": true
+    }
+  ],
+  "selection": {
+    "news": [
+      {
+        "title": "Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks",
+        "source": "SecurityWeek",
+        "score": 44.82,
+        "why": [
+          "source weight 1",
+          "exploited signal ['exploited'] (+25)",
+          "widely used software ['cPanel'] (+8)",
+          "recency +1.8"
+        ]
+      },
+      {
+        "title": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
+        "source": "BleepingComputer",
+        "score": 26.09,
+        "why": [
+          "source weight 1.15",
+          "breach signal ['breach'] (+12)",
+          "recency +2.6"
+        ]
+      },
+      {
+        "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
+        "source": "BleepingComputer",
+        "score": 22.14,
+        "why": [
+          "source weight 1.15",
+          "widely used software ['GitHub'] (+8)",
+          "recency +2.6"
+        ]
+      }
+    ],
+    "runner_ups": [
+      {
+        "title": "Russian Jailed in US for Role in ICS Hacking Spree",
+        "source": "SecurityWeek",
+        "score": -13.37
+      }
+    ],
+    "candidates": {
+      "news": 4,
+      "ai": 3,
+      "tools": 115
+    }
+  },
+  "feed_errors": [],
+  "posts": {
+    "facebook": "🛡️ Daily Cyber Brief · Sun, 20 Dec 2026\n\n📰 TOP 3 CYBER NEWS\n\n1. Acronis cPanel backup plugin flaws abused\nAcronis says two high-severity local privilege escalation flaws in its cPanel backup plugin were used in limited, targeted attacks. Local privilege escalation lets someone with basic access gain higher rights on a system.\nWhy it matters: Hosting providers and site admins using this plugin should check Acronis guidance and apply available updates promptly.\nSource: SecurityWeek · https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/\n\n2. Konami store breach exposes years of account data\nKonami disclosed that attackers reached systems holding account data for its online store, Konami Style. The stored records go back to 2003, making the exposure span many years.\nWhy it matters: Konami Style customers should watch for notices from the company, use a unique password on the store, and be alert to phishing.\nSource: BleepingComputer · https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/\n\n3. Fake GitHub fixes push malware to developers\nAttackers are posting tailored fake solutions on GitHub bug reports, including in the Codex and Claude Code repositories. The replies urge people to run a PowerShell command that installs malware.\nWhy it matters: Never run commands from issue comments without reading and understanding them first. Verify fixes through maintainers or official project channels.\nSource: BleepingComputer · https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/\n\n🤖 AI UPDATE\nAI year in review: agents rise, backlash grows\nThe Verge's end-of-year AI review looks at how AI moved from chatbots toward agents, how much more capable models became, and how public reaction grew more critical.\nWhy it matters: As AI agents take on more tasks, users and defenders need to understand both their benefits and the new risks they bring.\nSource: The Verge (AI) · https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review\n\n🛠️ TOOL OF THE DAY: Agentic-attack-detections\nIt offers detection rules, indicators and cloud decoys for spotting attack frameworks driven by AI agents, in formats such as Sigma, KQL, Suricata, YARA, Splunk and Elastic.\nBlue teamers and detection engineers who want to defend their environments against AI-driven attack tooling.\n2.3k GitHub stars · MIT license · Python\nhttps://github.com/ThreatDefence/agentic-attack-detections\nFor learning, defence and authorized testing only.\n\n🎓 LEARNING PATHWAY · Day 1: How the internet moves data\nData on the internet is cut into small packets, like a letter split across many envelopes. Routers pass each packet along toward the destination, where they are reassembled. For security, this means data crosses many devices, so encryption and monitoring matter.\nFree resource: Cloudflare Learning: How does the internet work?\nhttps://www.cloudflare.com/learning/network-layer/how-does-the-internet-work/\n\n💡 TIP OF THE DAY\nBefore running any command you found online, even in a helpful-looking comment, read what it does and confirm it comes from a trusted, official source.\n\nFollow Lucky Hackmind for a new brief every morning.\n\n#CyberSecurity #InfoSec #AISecurity #BlueTeam #SOC",
+    "instagram": "🛡️ Daily Cyber Brief · Sun, 20 Dec 2026\n\n📰 Top stories\n1. Acronis cPanel backup plugin flaws abused: Acronis says two high-severity local privilege escalation flaws in its cPanel backup plugin were used in limited, targeted attacks. Local privilege escalation lets someone with basic access gain higher rights on a system.\n2. Konami store breach exposes years of account data: Konami disclosed that attackers reached systems holding account data for its online store, Konami Style. The stored records go back to 2003, making the exposure span many years.\n3. Fake GitHub fixes push malware to developers: Attackers are posting tailored fake solutions on GitHub bug reports, including in the Codex and Claude Code repositories. The replies urge people to run a PowerShell command that installs malware.\n\n🤖 AI update: AI year in review: agents rise, backlash grows. The Verge's end-of-year AI review looks at how AI moved from chatbots toward agents, how much more capable models became, and how public reaction grew more critical.\n\n🛠️ Tool of the Day: Agentic-attack-detections. It offers detection rules, indicators and cloud decoys for spotting attack frameworks driven by AI agents, in formats such as Sigma, KQL, Suricata, YARA, Splunk and Elastic.\n(Authorized use only.)\n\n🎓 Learning Pathway · Day 1: How the internet moves data\nData on the internet is cut into small packets, like a letter split across many envelopes. Routers pass each packet along toward the destination, where they are reassembled. For security, this means data crosses many devices, so encryption and monitoring matter.\nFree resource: Cloudflare Learning: How does the internet work?\n\n💡 Tip: Before running any command you found online, even in a helpful-looking comment, read what it does and confirm it comes from a trusted, official source.\n\nSources: SecurityWeek, BleepingComputer, The Verge (AI), GitHub\n🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio\n\n#CyberSecurity #InfoSec #AISecurity #BlueTeam #SOC #DataBreach #PrivilegeEscalation #SupplyChainSecurity #DetectionEngineering #Networking",
+    "linkedin": "Daily Cyber Brief | Sun, 20 Dec 2026\n\nTop 3 in cybersecurity today:\n\n1. Acronis cPanel backup plugin flaws abused\nAcronis says two high-severity local privilege escalation flaws in its cPanel backup plugin were used in limited, targeted attacks.\nhttps://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/\n\n2. Konami store breach exposes years of account data\nKonami disclosed that attackers reached systems holding account data for its online store, Konami Style.\nhttps://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/\n\n3. Fake GitHub fixes push malware to developers\nAttackers are posting tailored fake solutions on GitHub bug reports, including in the Codex and Claude Code repositories.\nhttps://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/\n\nTool of the Day: Agentic-attack-detections (2.3k GitHub stars). Authorized use only.\nhttps://github.com/ThreatDefence/agentic-attack-detections\n\nLearning Pathway, Day 1: How the internet moves data\nFree resource: https://www.cloudflare.com/learning/network-layer/how-does-the-internet-work/\n\n#CyberSecurity #InfoSec #AISecurity #BlueTeam #SOC"
+  }
+}
