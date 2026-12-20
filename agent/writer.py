@@ -24,7 +24,7 @@ Language: {language}. Tone: professional, clear, friendly, educational. No hype,
 
 STRICT RULES (an automatic checker rejects drafts that break them):
 1. Use ONLY facts found in the provided items. Never invent facts, CVE IDs, numbers, dates, names, quotes or statistics. If unsure, leave it out.
-2. Summarise in your OWN words. Never copy a sentence or a run of 8+ words from the item text. No quotation marks around source text.
+2. Summarise in your OWN words. Never copy a sentence or a run of 10+ words from the item text (titles included); change both the wording and the sentence structure. No quotation marks around source text.
 3. Do NOT include any URLs or web addresses. Links are added automatically.
 4. Educational and defensive only: no exploit code, no commands, no payloads, no step-by-step attack instructions. Describe risks and defences, not how to attack.
 5. Security tools: describe them as for defenders, learning, or AUTHORIZED testing only.
@@ -154,7 +154,7 @@ def generate(cfg: Config, ctx: dict[str, Any], client: Any | None = None) -> dic
         import anthropic  # imported lazily so tests don't need the package
         client = anthropic.Anthropic(api_key=cfg.secret("ANTHROPIC_API_KEY", required=True))
     feedback: list[str] | None = None
-    attempts = int(cfg.get("writer.max_attempts", 2))
+    attempts = int(cfg.get("writer.max_attempts", 3))
     for attempt in range(1, attempts + 1):
         system, messages = build_messages(cfg, ctx, feedback)
         # Claude 5.x models: no temperature/top_p/top_k (they return 400), thinking

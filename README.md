@@ -189,12 +189,12 @@ To post automatically without approval later: set the variable `APPROVAL_MODE` t
 |---|---|
 | Never invent CVEs | Any CVE in the draft that isn't in the source material → draft rejected |
 | Never invent statistics | Numbers/percentages not found in the sources → rejected |
-| Own words, no copying | 8+ words in a row matching a source → rejected |
+| Own words, no copying | 10+ words in a row matching a source → rejected (Claude is shown the phrase and rewrites, up to 3 attempts) |
 | Always link the source | Links are inserted by code from the research data; the model may not write URLs |
 | Defensive only | Code blocks, shell commands and exploit tooling terms → rejected; tools carry an "authorized use only" note; malware-type repos are excluded from Tool of the Day |
 | Post nothing if quality is low | Fewer than 3 new news items or no tool → skip + email |
 
-If a draft is rejected, Claude gets one rewrite with the exact reasons. If it fails again, nothing is posted and you're emailed.
+If a draft is rejected, Claude gets up to two rewrites with the exact reasons. If it fails again, nothing is posted and you're emailed.
 
 ## Troubleshooting
 

@@ -53,7 +53,7 @@ def _ngrams(text: str, n: int) -> set[tuple[str, ...]]:
 
 
 def check_components(components: dict[str, Any], source_text: str, allowed_numbers: set[str] | None = None,
-                     copy_text: str | None = None, copy_ngram: int = 8) -> list[str]:
+                     copy_text: str | None = None, copy_ngram: int = 10) -> list[str]:
     """Return a list of human-readable problems. Empty list = passed.
 
     source_text: everything the model was given (facts may come from here).
@@ -83,11 +83,15 @@ def check_components(components: dict[str, Any], source_text: str, allowed_numbe
             if CVE_RE.search(text) and any(n in c for c in CVE_RE.findall(text)):
                 continue  # digits that belong to a verified CVE ID
             if n not in src_numbers:
-                problems.append(f"{path}: number '{tok}' does not appear in the sources (possible invented statistic)")
+                problems.append(f"{path}: number '{tok}' does not appear in the sources (possible invented "
+                                "statistic); remove it or use only numbers that appear in the item text")
         if ATTACK_RE.search(text):
             problems.append(f"{path}: looks like attack commands or exploit code, which is not allowed")
-        if src_ngrams and _ngrams(text, copy_ngram) & src_ngrams:
-            problems.append(f"{path}: copies {copy_ngram}+ words in a row from a source; rewrite in your own words")
+        copied = _ngrams(text, copy_ngram) & src_ngrams if src_ngrams else set()
+        if copied:
+            phrase = " ".join(sorted(copied)[0])
+            problems.append(f"{path}: copies {copy_ngram}+ words in a row from a source (\"{phrase}\"); "
+                            "rewrite that part with different wording and sentence structure")
     return problems
 
 

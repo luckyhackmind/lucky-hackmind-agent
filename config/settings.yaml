@@ -59,7 +59,7 @@ writer:
   model: "claude-sonnet-5-5"
   max_tokens: 8000          # includes Claude's thinking, which runs by default on 5.x models
   effort: "medium"          # low | medium | high (more effort = slower, costlier, more careful)
-  max_attempts: 2           # rewrite once if the fact-checker rejects the draft
+  max_attempts: 3           # rewrite up to twice if the fact-checker rejects the draft
 
 apis:
   graph_api_version: "v27.0"    # Meta Graph API, checked Dec 2026
