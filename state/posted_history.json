@@ -42,6 +42,49 @@
       "key": "threatdefence/agentic-attack-detections",
       "url": "https://github.com/ThreatDefence/agentic-attack-detections",
       "title": "ThreatDefence/agentic-attack-detections"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-21",
+      "title": "Mitel Details Eight Exploited MiCollab Flaws as CISA Sounds Alarm",
+      "url": "https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/",
+      "url_norm": "https://securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm",
+      "cves": [],
+      "source": "SecurityWeek"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-21",
+      "title": "Senate approves FISA renewal, sending it to Trump",
+      "url": "https://therecord.media/senate-approves-fisa-renewal-sending-it-to-trump",
+      "url_norm": "https://therecord.media/senate-approves-fisa-renewal-sending-it-to-trump",
+      "cves": [],
+      "source": "The Record"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-21",
+      "title": "Cyber czar nominee in jeopardy as lawmakers adjourn for the year",
+      "url": "https://therecord.media/cyber-czar-nominee-in-jeopardy-as-congress-adjourns",
+      "url_norm": "https://therecord.media/cyber-czar-nominee-in-jeopardy-as-congress-adjourns",
+      "cves": [],
+      "source": "The Record"
+    },
+    {
+      "type": "ai",
+      "date": "2026-12-21",
+      "title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+      "url_norm": "https://theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+      "cves": [],
+      "source": "The Verge (AI)"
+    },
+    {
+      "type": "tool",
+      "date": "2026-12-21",
+      "key": "oldcircle/geo-sleuth",
+      "url": "https://github.com/Oldcircle/geo-sleuth",
+      "title": "Oldcircle/geo-sleuth"
     }
   ]
 }

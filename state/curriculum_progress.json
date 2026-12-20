@@ -1,11 +1,16 @@
 {
-  "next_index": 1,
+  "next_index": 2,
   "cycle": 1,
   "history": [
     {
       "date": "2026-12-20",
       "day": 1,
       "title": "How the internet moves data"
+    },
+    {
+      "date": "2026-12-21",
+      "day": 2,
+      "title": "IP addresses"
     }
   ]
 }
