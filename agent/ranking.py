@@ -90,9 +90,15 @@ def pick_top(items: list[NewsItem], n: int, max_per_source: int = 2) -> list[New
     return picked
 
 
-def score_tool(tool: ToolItem, now: datetime | None = None) -> float:
+def score_tool(tool: ToolItem, now: datetime | None = None, tcfg: dict[str, Any] | None = None) -> float:
     now = now or datetime.now(timezone.utc)
+    tcfg = tcfg or {}
     score = math.log10(max(tool.stars, 1)) * 10
+    topics = {t.lower() for t in tool.topics}
+    if topics & {t.lower() for t in tcfg.get("defensive_topics", [])}:
+        score += 8                      # defensive / blue-team tools first
+    if topics & {t.lower() for t in tcfg.get("offensive_topics", [])}:
+        score -= 6                      # still allowed, but ranked lower
     try:
         created = datetime.fromisoformat(tool.created_at.replace("Z", "+00:00"))
         age_days = (now - created).days
@@ -108,7 +114,7 @@ def score_tool(tool: ToolItem, now: datetime | None = None) -> float:
     return round(score, 2)
 
 
-def rank_tools(tools: list[ToolItem], now: datetime | None = None) -> list[ToolItem]:
+def rank_tools(tools: list[ToolItem], now: datetime | None = None, tcfg: dict[str, Any] | None = None) -> list[ToolItem]:
     for t in tools:
-        t.score = score_tool(t, now)
+        t.score = score_tool(t, now, tcfg)
     return sorted(tools, key=lambda t: -t.score)

@@ -99,7 +99,14 @@ tools_research:
   pushed_within_days: 14
   require_license: true
   # Repos whose name/description contain these are never featured.
-  exclude_keywords: [malware, ransomware, stealer, keylogger, botnet, ddos, crypter, "phishing kit", rootkit, "remote access trojan", cheat, "0day", spyware, "bypass edr", "av evasion", "credential dump"]
+  exclude_keywords: [malware, ransomware, stealer, keylogger, botnet, ddos, crypter, "phishing kit", rootkit, "remote access trojan", cheat, "0day", spyware, "bypass edr", "av evasion", "credential dump",
+                     # unofficial re-uploads of other projects (a common way to spread malware)
+                     "continuation of", "community continuation", "mirror of", "re-upload", "reupload", "backup of", "unofficial fork", "fork of",
+                     # fully autonomous attack agents: not a fit for a beginner-friendly, defensive page
+                     "autonomous penetration", "autonomous pentest", "autonomous hacking", "autonomous red team", "auto-exploit", "auto exploit"]
+  # Ranking nudges: defensive tools first; offensive tools still allowed (framed as authorized testing only).
+  defensive_topics: [blue-team, dfir, siem, detection-engineering, threat-intelligence, threat-hunting, incident-response, forensics, vulnerability-scanner, secrets-detection, devsecops, sast, hardening, security-tools]
+  offensive_topics: [red-team, pentest, penetration-testing, exploit, exploitation, c2, offensive-security, bug-bounty]
 
 ranking:
   # Signals that push an item up. Edit freely.

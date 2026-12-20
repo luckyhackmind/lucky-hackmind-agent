@@ -51,3 +51,22 @@ def test_tool_ranking_prefers_fast_growing_new_repo(tool, now):
     old_big = tool.__class__(**{**tool.to_dict(), "full_name": "a/old", "stars": 5000, "created_at": "2018-01-01T00:00:00Z"})
     new_hot = tool.__class__(**{**tool.to_dict(), "full_name": "a/new", "stars": 3000, "created_at": "2026-11-20T00:00:00Z"})
     assert ranking.rank_tools([old_big, new_hot], now)[0].full_name == "a/new"
+
+
+def test_tool_filter_blocks_unofficial_reuploads_and_autonomous_attack_agents():
+    from agent.research import filter_repos
+    tcfg = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text())["tools_research"]
+    base = {"archived": False, "fork": False, "license": {"spdx_id": "MIT"}, "stargazers_count": 5000, "topics": []}
+    repos = [
+        dict(base, full_name="a/artex", description="AI autonomous penetration testing system. Community continuation of x/artex."),
+        dict(base, full_name="b/mirror", description="Mirror of a removed scanner project"),
+        dict(base, full_name="c/logkit", description="Open-source log triage helper for blue teams"),
+    ]
+    assert [t.full_name for t in filter_repos(repos, tcfg)] == ["c/logkit"]
+
+
+def test_defensive_tools_rank_above_offensive(tool, now):
+    tcfg = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text())["tools_research"]
+    blue = tool.__class__(**{**tool.to_dict(), "full_name": "a/blue", "topics": ["blue-team"], "stars": 3000})
+    red = tool.__class__(**{**tool.to_dict(), "full_name": "a/red", "topics": ["red-team"], "stars": 3000})
+    assert ranking.rank_tools([red, blue], now, tcfg)[0].full_name == "a/blue"

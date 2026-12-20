@@ -83,7 +83,11 @@ def select(cfg: Config, research: ResearchResult, history: hist.History, now: da
 
     tool = None
     if cfg.get("content.include_tool", True):
-        tools = [t for t in ranking.rank_tools(research.tools, now) if not history.has_tool(t)]
+        tcfg = cfg.get("tools_research", {}) or {}
+        # re-apply the exclude list too, so tools saved earlier are filtered with today's rules
+        pool = [t for t in research.tools if not any(k.lower() in f"{t.full_name} {t.description} {' '.join(t.topics)}".lower()
+                                                      for k in tcfg.get("exclude_keywords", []))]
+        tools = [t for t in ranking.rank_tools(pool, now, tcfg) if not history.has_tool(t)]
         tool = tools[0] if tools else None
 
     explain = {

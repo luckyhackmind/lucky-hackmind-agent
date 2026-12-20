@@ -177,7 +177,7 @@ class Formatter:
 
     # ---- LinkedIn -----------------------------------------------------------
     # Shortening steps, least important first. Source links are never removed.
-    LINKEDIN_LEVELS = 9
+    LINKEDIN_LEVELS = 10
 
     def linkedin_body(self, level: int = 0) -> str:
         L: list[str] = [f"Daily Cyber Brief | {nice_date(self.date)}", "",
@@ -186,10 +186,10 @@ class Formatter:
             summary = c["summary"] if level < 5 else first_sentence(c["summary"])
             body = summary if level >= 1 else f"{summary} {c['why_it_matters']}"
             L += ["", f"{i}. {c['card_title']}"]
-            if level < 8:                       # last resort: headline + link only
+            if level < 9:                       # last resort: headline + link only
                 L.append(body)
             L.append(item.url)
-        for item, c in self._ai_pairs():
+        for item, c in (self._ai_pairs() if level < 8 else []):   # level 8: AI item moves to FB/IG only
             L += ["", f"AI update: {c['card_title']}"]
             if level < 2:
                 L.append(first_sentence(c["summary"]))
