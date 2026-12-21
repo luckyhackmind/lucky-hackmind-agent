@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-22",
+  "dry_run": false,
+  "published_at": "2026-12-21T23:11:22.441391+00:00",
+  "results": [
+    {
+      "platform": "facebook",
+      "ok": true,
+      "post_id": "1576995685486305_122107280049582836",
+      "url": "https://www.facebook.com/1576995685486305_122107280049582836",
+      "error": "",
+      "skipped": false
+    },
+    {
+      "platform": "instagram",
+      "ok": true,
+      "post_id": "17961150051303458",
+      "url": "https://www.instagram.com/p/DhOoN3jjGu9/",
+      "error": "",
+      "skipped": false
+    },
+    {
+      "platform": "linkedin",
+      "ok": true,
+      "post_id": "urn:li:share:7540916940203196416",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7540916940203196416/",
+      "error": "",
+      "skipped": false
+    }
+  ],
+  "selection": {
+    "news": [
+      {
+        "title": "Critical Keycloak flaw reportedly exploited to hijack accounts",
+        "source": "BleepingComputer",
+        "score": 38.25,
+        "why": [
+          "source weight 1.15",
+          "exploited signal ['exploited'] (+25)",
+          "recency +1.7"
+        ]
+      },
+      {
+        "title": "⚡ Recap: WeChat 0-Click, Microsoft 365 Spoofing, Redis Hack, AI Passcode Guessing and More",
+        "source": "The Hacker News",
+        "score": 35.51,
+        "why": [
+          "source weight 1",
+          "breach signal ['breach'] (+12)",
+          "widely used software ['Microsoft'] (+8)",
+          "recency +5.5"
+        ]
+      },
+      {
+        "title": "British Tax Agency Data Breach Impacts 8.5 Million",
+        "source": "SecurityWeek",
+        "score": 34.01,
+        "why": [
+          "source weight 1",
+          "breach signal ['breach'] (+12)",
+          "widely used software ['Oracle'] (+8)",
+          "recency +4.0"
+        ]
+      }
+    ],
+    "runner_ups": [
+      {
+        "title": "1Password Breach Illustrates the Dangers of Fake Interviews",
+        "source": "Dark Reading",
+        "score": 29.22
+      },
+      {
+        "title": "Coinbase discloses vendor data breach exposing KYC verification info",
+        "source": "BleepingComputer",
+        "score": 29.1
+      },
+      {
+        "title": "Nestlé data breach exposed information of 1 million accounts",
+        "source": "BleepingComputer",
+        "score": 28.26
+      },
+      {
+        "title": "Rail operator Eurostar discloses data breach involving third-party software provider",
+        "source": "The Record",
+        "score": 27.87
+      },
+      {
+        "title": "European railway operator Eurostar discloses data breach",
+        "source": "BleepingComputer",
+        "score": 27.83
+      }
+    ],
+    "candidates": {
+      "news": 38,
+      "ai": 12,
+      "tools": 117
+    }
+  },
+  "feed_errors": [],
+  "posts": {
+    "facebook": "🛡️ Daily Cyber Brief · Tue, 22 Dec 2026\n\n📰 TOP 3 CYBER NEWS\n\n1. Keycloak auth bypass reportedly used in attacks\nA critical authentication bypass in Keycloak is reportedly being used by attackers to take over accounts, administrator accounts included. The reported attacks work without the password or any multi-factor authentication step.\nWhy it matters: Anyone running Keycloak should check the vendor's security advisories, apply fixes promptly, and review admin account activity for anything unusual.\nSource: BleepingComputer · https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/\n\n2. Weekly recap: an old database bug and new lures\nThe weekly recap covers a 24-year-old database bug that is now public and already being probed. It also mentions risky job interviews, tainted official downloads and a phone risk from a friend request.\nWhy it matters: Patch older systems, verify download sources, and treat unexpected interview tasks or contact requests with caution.\nSource: The Hacker News · https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html\n\n3. UK tax agency breach affects 8.5 million people\nHM Revenue and Customs was breached in 2023 through an Oracle WebLogic vulnerability that the agency knew about but had not patched. The incident affects 8.5 million people.\nWhy it matters: Known flaws left unpatched are a common way in, so organisations should track and fix them quickly, starting with internet-facing systems.\nSource: SecurityWeek · https://www.securityweek.com/british-tax-agency-data-breach-impacts-8-5-million/\n\n🤖 AI UPDATE\nAnthropic shares 250+ AI-made biology hypotheses\nAnthropic released over 250 unproven scientific hypotheses, covering topics from shark genes to autoimmune diseases. They were produced by asking Claude to study available genomic data.\nWhy it matters: It shows AI may speed up how research ideas are generated, though such hypotheses still need careful testing by scientists.\nSource: MIT Technology Review (AI) · https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/\n\n🛠️ TOOL OF THE DAY: Full-Chain-Sentinel-System\nAn agent that helps automate security service work, covering web, Android and iOS app testing, vulnerability monitoring, incident response and network security checks.\nSecurity teams and learners, for authorized testing only. The authors prohibit illegal use.\n1.4k GitHub stars · MIT license · TypeScript\nhttps://github.com/zgsfsec/Full-Chain-Sentinel-System\nFor learning, defence and authorized testing only.\n\n🎓 LEARNING PATHWAY · Day 3: The OSI model\nThe OSI model splits networking into seven layers, from physical cables up to the applications you use. Think of sending a parcel: packing, addressing, trucking and delivery are separate steps. Naming the layer where a problem or attack happens helps you find and fix it faster.\nFree resource: Cloudflare Learning: The OSI model\nhttps://www.cloudflare.com/learning/ddos/glossary/open-systems-interconnection-model-osi/\n\n💡 TIP OF THE DAY\nTurn on multi-factor authentication everywhere, and keep the software behind your login systems updated, because a patched system is much harder to break into.\n\nFollow Lucky Hackmind for a new brief every morning.\n\n#CyberSecurity #InfoSec #Keycloak #PatchManagement #DataBreach",
+    "instagram": "🛡️ Daily Cyber Brief · Tue, 22 Dec 2026\n\n📰 Top stories\n1. Keycloak auth bypass reportedly used in attacks: A critical authentication bypass in Keycloak is reportedly being used by attackers to take over accounts, administrator accounts included. The reported attacks work without the password or any multi-factor authentication step.\n2. Weekly recap: an old database bug and new lures: The weekly recap covers a 24-year-old database bug that is now public and already being probed. It also mentions risky job interviews, tainted official downloads and a phone risk from a friend request.\n3. UK tax agency breach affects 8.5 million people: HM Revenue and Customs was breached in 2023 through an Oracle WebLogic vulnerability that the agency knew about but had not patched. The incident affects 8.5 million people.\n\n🤖 AI update: Anthropic shares 250+ AI-made biology hypotheses. Anthropic released over 250 unproven scientific hypotheses, covering topics from shark genes to autoimmune diseases.\n\n🛠️ Tool of the Day: Full-Chain-Sentinel-System. An agent that helps automate security service work, covering web, Android and iOS app testing, vulnerability monitoring, incident response and network security checks.\n(Authorized use only.)\n\n🎓 Learning Pathway · Day 3: The OSI model\nThe OSI model splits networking into seven layers, from physical cables up to the applications you use. Think of sending a parcel: packing, addressing, trucking and delivery are separate steps. Naming the layer where a problem or attack happens helps you find and fix it faster.\nFree resource: Cloudflare Learning: The OSI model\n\n💡 Tip: Turn on multi-factor authentication everywhere, and keep the software behind your login systems updated, because a patched system is much harder to break into.\n\nSources: BleepingComputer, The Hacker News, SecurityWeek, MIT Technology Review (AI), GitHub\n🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio\n\n#CyberSecurity #InfoSec #Keycloak #PatchManagement #DataBreach #OSIModel #Networking #BlueTeam #AIinScience #SOC",
+    "linkedin": "Daily Cyber Brief | Tue, 22 Dec 2026\n\nTop 3 in cybersecurity today:\n\n1. Keycloak auth bypass reportedly used in attacks\nA critical authentication bypass in Keycloak is reportedly being used by attackers to take over accounts, administrator accounts included.\nhttps://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/\n\n2. Weekly recap: an old database bug and new lures\nThe weekly recap covers a 24-year-old database bug that is now public and already being probed.\nhttps://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html\n\n3. UK tax agency breach affects 8.5 million people\nHM Revenue and Customs was breached in 2023 through an Oracle WebLogic vulnerability that the agency knew about but had not patched.\nhttps://www.securityweek.com/british-tax-agency-data-breach-impacts-8-5-million/\n\nAI update: Anthropic shares 250+ AI-made biology hypotheses\nhttps://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/\n\nTool of the Day: Full-Chain-Sentinel-System (1.4k GitHub stars). Authorized use only.\nhttps://github.com/zgsfsec/Full-Chain-Sentinel-System\n\nLearning Pathway, Day 3: The OSI model\nFree resource: https://www.cloudflare.com/learning/ddos/glossary/open-systems-interconnection-model-osi/\n\n#CyberSecurity #InfoSec #Keycloak #PatchManagement #DataBreach"
+  }
+}

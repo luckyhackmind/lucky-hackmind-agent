@@ -85,6 +85,49 @@
       "key": "oldcircle/geo-sleuth",
       "url": "https://github.com/Oldcircle/geo-sleuth",
       "title": "Oldcircle/geo-sleuth"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-22",
+      "title": "Critical Keycloak flaw reportedly exploited to hijack accounts",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
+      "url_norm": "https://bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts",
+      "cves": [],
+      "source": "BleepingComputer"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-22",
+      "title": "⚡ Recap: WeChat 0-Click, Microsoft 365 Spoofing, Redis Hack, AI Passcode Guessing and More",
+      "url": "https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html",
+      "url_norm": "https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html",
+      "cves": [],
+      "source": "The Hacker News"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-22",
+      "title": "British Tax Agency Data Breach Impacts 8.5 Million",
+      "url": "https://www.securityweek.com/british-tax-agency-data-breach-impacts-8-5-million/",
+      "url_norm": "https://securityweek.com/british-tax-agency-data-breach-impacts-8-5-million",
+      "cves": [],
+      "source": "SecurityWeek"
+    },
+    {
+      "type": "ai",
+      "date": "2026-12-22",
+      "title": "Why biologists sense an AI reckoning ahead",
+      "url": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/",
+      "url_norm": "https://technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead",
+      "cves": [],
+      "source": "MIT Technology Review (AI)"
+    },
+    {
+      "type": "tool",
+      "date": "2026-12-22",
+      "key": "zgsfsec/full-chain-sentinel-system",
+      "url": "https://github.com/zgsfsec/Full-Chain-Sentinel-System",
+      "title": "zgsfsec/Full-Chain-Sentinel-System"
     }
   ]
 }
