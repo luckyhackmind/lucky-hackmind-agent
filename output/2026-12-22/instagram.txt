@@ -1,0 +1,22 @@
+🛡️ Daily Cyber Brief · Tue, 22 Dec 2026
+
+📰 Top stories
+1. Keycloak auth bypass reportedly used in attacks: A critical authentication bypass in Keycloak is reportedly being used by attackers to take over accounts, administrator accounts included. The reported attacks work without the password or any multi-factor authentication step.
+2. Weekly recap: an old database bug and new lures: The weekly recap covers a 24-year-old database bug that is now public and already being probed. It also mentions risky job interviews, tainted official downloads and a phone risk from a friend request.
+3. UK tax agency breach affects 8.5 million people: HM Revenue and Customs was breached in 2023 through an Oracle WebLogic vulnerability that the agency knew about but had not patched. The incident affects 8.5 million people.
+
+🤖 AI update: Anthropic shares 250+ AI-made biology hypotheses. Anthropic released over 250 unproven scientific hypotheses, covering topics from shark genes to autoimmune diseases.
+
+🛠️ Tool of the Day: Full-Chain-Sentinel-System. An agent that helps automate security service work, covering web, Android and iOS app testing, vulnerability monitoring, incident response and network security checks.
+(Authorized use only.)
+
+🎓 Learning Pathway · Day 3: The OSI model
+The OSI model splits networking into seven layers, from physical cables up to the applications you use. Think of sending a parcel: packing, addressing, trucking and delivery are separate steps. Naming the layer where a problem or attack happens helps you find and fix it faster.
+Free resource: Cloudflare Learning: The OSI model
+
+💡 Tip: Turn on multi-factor authentication everywhere, and keep the software behind your login systems updated, because a patched system is much harder to break into.
+
+Sources: BleepingComputer, The Hacker News, SecurityWeek, MIT Technology Review (AI), GitHub
+🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio
+
+#CyberSecurity #InfoSec #Keycloak #PatchManagement #DataBreach #OSIModel #Networking #BlueTeam #AIinScience #SOC

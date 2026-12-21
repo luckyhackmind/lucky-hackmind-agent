@@ -1,0 +1,26 @@
+Daily Cyber Brief | Tue, 22 Dec 2026
+
+Top 3 in cybersecurity today:
+
+1. Keycloak auth bypass reportedly used in attacks
+A critical authentication bypass in Keycloak is reportedly being used by attackers to take over accounts, administrator accounts included.
+https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/
+
+2. Weekly recap: an old database bug and new lures
+The weekly recap covers a 24-year-old database bug that is now public and already being probed.
+https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html
+
+3. UK tax agency breach affects 8.5 million people
+HM Revenue and Customs was breached in 2023 through an Oracle WebLogic vulnerability that the agency knew about but had not patched.
+https://www.securityweek.com/british-tax-agency-data-breach-impacts-8-5-million/
+
+AI update: Anthropic shares 250+ AI-made biology hypotheses
+https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/
+
+Tool of the Day: Full-Chain-Sentinel-System (1.4k GitHub stars). Authorized use only.
+https://github.com/zgsfsec/Full-Chain-Sentinel-System
+
+Learning Pathway, Day 3: The OSI model
+Free resource: https://www.cloudflare.com/learning/ddos/glossary/open-systems-interconnection-model-osi/
+
+#CyberSecurity #InfoSec #Keycloak #PatchManagement #DataBreach
