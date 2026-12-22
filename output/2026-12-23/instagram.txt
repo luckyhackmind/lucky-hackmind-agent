@@ -1,0 +1,22 @@
+🛡️ Daily Cyber Brief · Wed, 23 Dec 2026
+
+📰 Top stories
+1. ServiceNow AI Platform flaw added to CISA KEV list: CISA has listed a ServiceNow AI Platform vulnerability as exploited in the wild. An unauthenticated remote attacker could escape the script sandbox and run arbitrary code on an affected instance.
+2. Apple iOS MobileBackup bug joins CISA KEV catalog: CISA added an Apple iOS and iPadOS SQL injection flaw in MobileBackup to its exploited list. A specially crafted SQLite database handled during backup may lead to arbitrary code execution.
+3. Apple fixes MobileBackup zero-day used in targeted attacks: Apple released security updates for a high-severity zero-day in iOS. Reporting says it was used in extremely sophisticated attacks aimed at specific targets.
+
+🤖 AI update: Google concedes AI search reduces clicks to websites. Google staff acknowledged in a Cloud blog post, since removed, that AI search features are sending far fewer visitors to the publishers and sites supplying the information.
+
+🛠️ Tool of the Day: Safe-anything. A Rust-based reviewer that checks code and AI agent setups using 110 rules, nine languages and 15 lockfile formats, available as an MCP server, Claude Code plugin and GitHub Action.
+(Authorized use only.)
+
+🎓 Learning Pathway · Day 4: TCP/IP
+TCP/IP is the set of rules that lets devices find each other and exchange data. TCP is like a phone call: a three-way handshake (SYN, SYN-ACK, ACK) confirms both sides are ready. UDP skips that, like sending postcards: faster, but with no delivery guarantee.
+Free resource: Cloudflare Learning: What is TCP/IP?
+
+💡 Tip: Turn on automatic updates for your phone and apps. Zero-day fixes only protect you once installed, so restart or accept update prompts promptly instead of postponing them.
+
+Sources: CISA KEV, BleepingComputer, The Verge (AI), GitHub
+🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio
+
+#CyberSecurity #Apple #iOS #ServiceNow #CISA #KEV #ZeroDay #TCPIP #NetworkingBasics #AI

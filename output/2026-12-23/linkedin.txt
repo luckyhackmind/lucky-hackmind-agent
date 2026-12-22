@@ -1,0 +1,26 @@
+Daily Cyber Brief | Wed, 23 Dec 2026
+
+Top 3 in cybersecurity today:
+
+1. ServiceNow AI Platform flaw added to CISA KEV list
+CISA has listed a ServiceNow AI Platform vulnerability as exploited in the wild.
+https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-138442
+
+2. Apple iOS MobileBackup bug joins CISA KEV catalog
+CISA added an Apple iOS and iPadOS SQL injection flaw in MobileBackup to its exploited list.
+https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-145459
+
+3. Apple fixes MobileBackup zero-day used in targeted attacks
+Apple released security updates for a high-severity zero-day in iOS.
+https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/
+
+AI update: Google concedes AI search reduces clicks to websites
+https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites
+
+Tool of the Day: Safe-anything (1.3k GitHub stars). Authorized use only.
+https://github.com/erkamyaman/safe-anything
+
+Learning Pathway, Day 4: TCP/IP
+Free resource: https://www.cloudflare.com/learning/ddos/glossary/tcp-ip/
+
+#CyberSecurity #Apple #iOS #ServiceNow #CISA
