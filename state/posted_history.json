@@ -128,6 +128,54 @@
       "key": "zgsfsec/full-chain-sentinel-system",
       "url": "https://github.com/zgsfsec/Full-Chain-Sentinel-System",
       "title": "zgsfsec/Full-Chain-Sentinel-System"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-23",
+      "title": "CISA adds CVE-2026-138442 (ServiceNow ServiceNow AI Platform) to Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-138442",
+      "url_norm": "https://cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-138442",
+      "cves": [
+        "CVE-2026-138442",
+        "CVE-2026-145459"
+      ],
+      "source": "CISA KEV"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-23",
+      "title": "CISA adds CVE-2026-145459 (Apple iOS and iPadOS) to Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-145459",
+      "url_norm": "https://cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-145459",
+      "cves": [
+        "CVE-2026-145459"
+      ],
+      "source": "CISA KEV"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-23",
+      "title": "Apple patches MobileBackup zero-day flaw exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/",
+      "url_norm": "https://bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks",
+      "cves": [],
+      "source": "BleepingComputer"
+    },
+    {
+      "type": "ai",
+      "date": "2026-12-23",
+      "title": "Google admits AI search is making ‘far fewer people’ visit websites",
+      "url": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
+      "url_norm": "https://theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
+      "cves": [],
+      "source": "The Verge (AI)"
+    },
+    {
+      "type": "tool",
+      "date": "2026-12-23",
+      "key": "erkamyaman/safe-anything",
+      "url": "https://github.com/erkamyaman/safe-anything",
+      "title": "erkamyaman/safe-anything"
     }
   ]
 }

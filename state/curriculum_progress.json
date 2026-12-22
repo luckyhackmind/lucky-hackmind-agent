@@ -1,5 +1,5 @@
 {
-  "next_index": 3,
+  "next_index": 4,
   "cycle": 1,
   "history": [
     {
@@ -16,6 +16,11 @@
       "date": "2026-12-22",
       "day": 3,
       "title": "The OSI model"
+    },
+    {
+      "date": "2026-12-23",
+      "day": 4,
+      "title": "TCP/IP"
     }
   ]
 }

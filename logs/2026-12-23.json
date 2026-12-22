@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-23",
+  "dry_run": false,
+  "published_at": "2026-12-22T23:19:13.843377+00:00",
+  "results": [
+    {
+      "platform": "facebook",
+      "ok": true,
+      "post_id": "1576995685486305_122107730229582836",
+      "url": "https://www.facebook.com/1576995685486305_122107730229582836",
+      "error": "",
+      "skipped": false
+    },
+    {
+      "platform": "instagram",
+      "ok": true,
+      "post_id": "18114654794350030",
+      "url": "https://www.instagram.com/p/DhRN6dKiTuN/",
+      "error": "",
+      "skipped": false
+    },
+    {
+      "platform": "linkedin",
+      "ok": true,
+      "post_id": "urn:li:share:7541281314482823169",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7541281314482823169/",
+      "error": "",
+      "skipped": false
+    }
+  ],
+  "selection": {
+    "news": [
+      {
+        "title": "CISA adds CVE-2026-138442 (ServiceNow ServiceNow AI Platform) to Known Exploited Vulnerabilities",
+        "source": "CISA KEV",
+        "score": 83.95,
+        "why": [
+          "source weight 1.25",
+          "CVE in CISA KEV (+30)",
+          "exploited signal ['exploited'] (+25)",
+          "has CVE ID (+4)",
+          "covered by 4 outlets (+12)",
+          "recency +0.4"
+        ]
+      },
+      {
+        "title": "CISA adds CVE-2026-145459 (Apple iOS and iPadOS) to Known Exploited Vulnerabilities",
+        "source": "CISA KEV",
+        "score": 82.95,
+        "why": [
+          "source weight 1.25",
+          "CVE in CISA KEV (+30)",
+          "exploited signal ['exploited'] (+25)",
+          "widely used software ['Apple', 'iOS'] (+11)",
+          "has CVE ID (+4)",
+          "recency +0.4"
+        ]
+      },
+      {
+        "title": "Apple patches MobileBackup zero-day flaw exploited in attacks",
+        "source": "BleepingComputer",
+        "score": 51.31,
+        "why": [
+          "source weight 1.15",
+          "exploited signal ['exploited', 'zero-day'] (+25)",
+          "widely used software ['Apple', 'iOS'] (+11)",
+          "recency +3.8"
+        ]
+      }
+    ],
+    "runner_ups": [
+      {
+        "title": "Hackers breach Microsoft Cloud Partner environments at Dicker Data",
+        "source": "BleepingComputer",
+        "score": 39.09
+      },
+      {
+        "title": "Insurance giant Sompo warns of breach exposing 27.6 million records",
+        "source": "BleepingComputer",
+        "score": 31.46
+      },
+      {
+        "title": "Alleged ShinyHunters Members Indicted as Murder-for-Hire Details Emerge",
+        "source": "Krebs on Security",
+        "score": 31.15
+      },
+      {
+        "title": "Guitar Center says 4.3 million had payment card info stolen during Black Friday breach",
+        "source": "The Record",
+        "score": 29.73
+      },
+      {
+        "title": "UK Labour Party confirms member data ‘accessed’ in cyber incident",
+        "source": "The Record",
+        "score": 29.33
+      }
+    ],
+    "candidates": {
+      "news": 41,
+      "ai": 6,
+      "tools": 115
+    }
+  },
+  "feed_errors": [],
+  "posts": {
+    "facebook": "🛡️ Daily Cyber Brief · Wed, 23 Dec 2026\n\n📰 TOP 3 CYBER NEWS\n\n1. ServiceNow AI Platform flaw added to CISA KEV list\nCISA has listed a ServiceNow AI Platform vulnerability as exploited in the wild. An unauthenticated remote attacker could escape the script sandbox and run arbitrary code on an affected instance.\nWhy it matters: ServiceNow administrators should apply the vendor's mitigations promptly and follow CISA's guidance, including forensic triage, or stop using the product if fixes are unavailable.\nSource: CISA KEV · https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-138442\n\n2. Apple iOS MobileBackup bug joins CISA KEV catalog\nCISA added an Apple iOS and iPadOS SQL injection flaw in MobileBackup to its exploited list. A specially crafted SQLite database handled during backup may lead to arbitrary code execution.\nWhy it matters: Apple device owners and IT teams should install the latest iOS and iPadOS updates and follow CISA's mitigation guidance.\nSource: CISA KEV · https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-145459\n\n3. Apple fixes MobileBackup zero-day used in targeted attacks\nApple released security updates for a high-severity zero-day in iOS. Reporting says it was used in extremely sophisticated attacks aimed at specific targets.\nWhy it matters: Update iPhones and iPads soon, especially for people who may be high-risk targets such as journalists or executives.\nSource: BleepingComputer · https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/\n\n🤖 AI UPDATE\nGoogle concedes AI search reduces clicks to websites\nGoogle staff acknowledged in a Cloud blog post, since removed, that AI search features are sending far fewer visitors to the publishers and sites supplying the information.\nWhy it matters: Website owners and readers should expect changes in how content is discovered, and check sources directly instead of relying only on AI summaries.\nSource: The Verge (AI) · https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites\n\n🛠️ TOOL OF THE DAY: Safe-anything\nA Rust-based reviewer that checks code and AI agent setups using 110 rules, nine languages and 15 lockfile formats, available as an MCP server, Claude Code plugin and GitHub Action.\nDevelopers and DevSecOps teams who want to find weaknesses in their own projects before attackers do.\n1.3k GitHub stars · MIT license · Rust\nhttps://github.com/erkamyaman/safe-anything\nFor learning, defence and authorized testing only.\n\n🎓 LEARNING PATHWAY · Day 4: TCP/IP\nTCP/IP is the set of rules that lets devices find each other and exchange data. TCP is like a phone call: a three-way handshake (SYN, SYN-ACK, ACK) confirms both sides are ready. UDP skips that, like sending postcards: faster, but with no delivery guarantee.\nFree resource: Cloudflare Learning: What is TCP/IP?\nhttps://www.cloudflare.com/learning/ddos/glossary/tcp-ip/\n\n💡 TIP OF THE DAY\nTurn on automatic updates for your phone and apps. Zero-day fixes only protect you once installed, so restart or accept update prompts promptly instead of postponing them.\n\nFollow Lucky Hackmind for a new brief every morning.\n\n#CyberSecurity #Apple #iOS #ServiceNow #CISA",
+    "instagram": "🛡️ Daily Cyber Brief · Wed, 23 Dec 2026\n\n📰 Top stories\n1. ServiceNow AI Platform flaw added to CISA KEV list: CISA has listed a ServiceNow AI Platform vulnerability as exploited in the wild. An unauthenticated remote attacker could escape the script sandbox and run arbitrary code on an affected instance.\n2. Apple iOS MobileBackup bug joins CISA KEV catalog: CISA added an Apple iOS and iPadOS SQL injection flaw in MobileBackup to its exploited list. A specially crafted SQLite database handled during backup may lead to arbitrary code execution.\n3. Apple fixes MobileBackup zero-day used in targeted attacks: Apple released security updates for a high-severity zero-day in iOS. Reporting says it was used in extremely sophisticated attacks aimed at specific targets.\n\n🤖 AI update: Google concedes AI search reduces clicks to websites. Google staff acknowledged in a Cloud blog post, since removed, that AI search features are sending far fewer visitors to the publishers and sites supplying the information.\n\n🛠️ Tool of the Day: Safe-anything. A Rust-based reviewer that checks code and AI agent setups using 110 rules, nine languages and 15 lockfile formats, available as an MCP server, Claude Code plugin and GitHub Action.\n(Authorized use only.)\n\n🎓 Learning Pathway · Day 4: TCP/IP\nTCP/IP is the set of rules that lets devices find each other and exchange data. TCP is like a phone call: a three-way handshake (SYN, SYN-ACK, ACK) confirms both sides are ready. UDP skips that, like sending postcards: faster, but with no delivery guarantee.\nFree resource: Cloudflare Learning: What is TCP/IP?\n\n💡 Tip: Turn on automatic updates for your phone and apps. Zero-day fixes only protect you once installed, so restart or accept update prompts promptly instead of postponing them.\n\nSources: CISA KEV, BleepingComputer, The Verge (AI), GitHub\n🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio\n\n#CyberSecurity #Apple #iOS #ServiceNow #CISA #KEV #ZeroDay #TCPIP #NetworkingBasics #AI",
+    "linkedin": "Daily Cyber Brief | Wed, 23 Dec 2026\n\nTop 3 in cybersecurity today:\n\n1. ServiceNow AI Platform flaw added to CISA KEV list\nCISA has listed a ServiceNow AI Platform vulnerability as exploited in the wild.\nhttps://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-138442\n\n2. Apple iOS MobileBackup bug joins CISA KEV catalog\nCISA added an Apple iOS and iPadOS SQL injection flaw in MobileBackup to its exploited list.\nhttps://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-145459\n\n3. Apple fixes MobileBackup zero-day used in targeted attacks\nApple released security updates for a high-severity zero-day in iOS.\nhttps://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/\n\nAI update: Google concedes AI search reduces clicks to websites\nhttps://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites\n\nTool of the Day: Safe-anything (1.3k GitHub stars). Authorized use only.\nhttps://github.com/erkamyaman/safe-anything\n\nLearning Pathway, Day 4: TCP/IP\nFree resource: https://www.cloudflare.com/learning/ddos/glossary/tcp-ip/\n\n#CyberSecurity #Apple #iOS #ServiceNow #CISA"
+  }
+}
