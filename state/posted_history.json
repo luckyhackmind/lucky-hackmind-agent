@@ -176,6 +176,57 @@
       "key": "erkamyaman/safe-anything",
       "url": "https://github.com/erkamyaman/safe-anything",
       "title": "erkamyaman/safe-anything"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-24",
+      "title": "CISA adds CVE-2026-156442 (Quantum CatDV) to Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-156442",
+      "url_norm": "https://cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-156442",
+      "cves": [
+        "CVE-2026-156442",
+        "CVE-2026-156441",
+        "CVE-2026-125615",
+        "CVE-2026-144980"
+      ],
+      "source": "CISA KEV"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-24",
+      "title": "CISA adds CVE-2026-125615 (Six Apart Movable Type) to Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-125615",
+      "url_norm": "https://cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-125615",
+      "cves": [
+        "CVE-2026-125615",
+        "CVE-2026-144980"
+      ],
+      "source": "CISA KEV"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-24",
+      "title": "InfraTrust warns of exploited network device flaws, AI-powered attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/",
+      "url_norm": "https://bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks",
+      "cves": [],
+      "source": "BleepingComputer"
+    },
+    {
+      "type": "ai",
+      "date": "2026-12-24",
+      "title": "This $99 phone has a vibe-codable OS",
+      "url": "https://www.theverge.com/gadgets/1061905/violet-phone-vibe-code-ai-apps-os",
+      "url_norm": "https://theverge.com/gadgets/1061905/violet-phone-vibe-code-ai-apps-os",
+      "cves": [],
+      "source": "The Verge (AI)"
+    },
+    {
+      "type": "tool",
+      "date": "2026-12-24",
+      "key": "open-web-security/open-suite",
+      "url": "https://github.com/open-web-security/open-suite",
+      "title": "open-web-security/open-suite"
     }
   ]
 }

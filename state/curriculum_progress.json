@@ -1,5 +1,5 @@
 {
-  "next_index": 4,
+  "next_index": 5,
   "cycle": 1,
   "history": [
     {
@@ -21,6 +21,11 @@
       "date": "2026-12-23",
       "day": 4,
       "title": "TCP/IP"
+    },
+    {
+      "date": "2026-12-24",
+      "day": 5,
+      "title": "DNS"
     }
   ]
 }
