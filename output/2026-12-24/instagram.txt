@@ -1,0 +1,22 @@
+🛡️ Daily Cyber Brief · Thu, 24 Dec 2026
+
+📰 Top stories
+1. CISA flags exploited SQL flaw in Quantum CatDV: CISA added a Quantum CatDV Server SQL injection weakness to its Known Exploited Vulnerabilities catalog. It lets a highly privileged signed-in user affect the confidentiality and integrity of the application over the network.
+2. Movable Type command injection now actively exploited: CISA listed a Six Apart Movable Type flaw in the mt-wizard.cgi component. An unauthenticated remote attacker could run operating system commands on the server through a specially crafted request.
+3. Report: network appliances targeted, AI aids attackers: Eclypsium's December InfraTrust report warns of attacks on network appliances from Fortinet, F5, Cisco and Palo Alto Networks. It also notes threat actors increasingly use AI agents to exploit vulnerabilities.
+
+🤖 AI update: A $99 phone built for vibe-coded software. The Violet Phone from Immortal Protocols costs $99 and runs VioletOS, an open-source system.
+
+🛠️ Tool of the Day: Open-suite. open-suite is a free, open-source web security testing suite with an intercepting proxy, Repeater, Intruder, Collaborator and a built-in ZAP scanner, running on Linux, macOS and Windows.
+(Authorized use only.)
+
+🎓 Learning Pathway · Day 5: DNS
+DNS works like a phone book for the internet: you type a name, and DNS looks up the IP address your device needs. Attackers may spoof or tamper with answers to send people to fake sites, or abuse DNS to hide traffic.
+Free resource: Cloudflare Learning: What is DNS?
+
+💡 Tip: Keep routers and network appliances updated, turn off unneeded remote admin access, and use multi-factor authentication on admin accounts so one flaw does not become a full compromise.
+
+Sources: CISA KEV, BleepingComputer, The Verge (AI), GitHub
+🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio
+
+#CyberSecurity #InfoSec #CISA #KEV #PatchManagement #DNS #NetworkSecurity #AppSec #AI #BlueTeam

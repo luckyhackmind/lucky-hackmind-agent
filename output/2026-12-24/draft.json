@@ -1,0 +1,256 @@
+{
+  "status": "ready",
+  "date": "2026-12-24",
+  "created_at": "2026-12-23T22:38:54.414351+00:00",
+  "day_number": 5,
+  "drafted_at_index": 4,
+  "news": [
+    {
+      "title": "CISA adds CVE-2026-156442 (Quantum CatDV) to Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-156442",
+      "source": "CISA KEV",
+      "published": "2026-12-23T00:00:00+00:00",
+      "summary": "Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability. Quantum CatDV Server contains an improper neutralization of special elements used in an SQL command vulnerability that allows a highly privileged authenticated user to impact application confidentiality and integrity over the network. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are u",
+      "category": "kev",
+      "weight": 1.25,
+      "cves": [
+        "CVE-2026-156442",
+        "CVE-2026-156441",
+        "CVE-2026-125615",
+        "CVE-2026-144980"
+      ],
+      "in_kev": true,
+      "score": 75.95,
+      "also_covered_by": [
+        "CISA Advisories"
+      ]
+    },
+    {
+      "title": "CISA adds CVE-2026-125615 (Six Apart Movable Type) to Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-125615",
+      "source": "CISA KEV",
+      "published": "2026-12-23T00:00:00+00:00",
+      "summary": "Six Apart Movable Type OS Command Injection Vulnerability. Six Apart Movable Type contains an OS command injection vulnerability in mt-wizard.cgi that allows an unauthenticated remote attacker to execute arbitrary operating system commands by sending a specially crafted request. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating ea",
+      "category": "kev",
+      "weight": 1.25,
+      "cves": [
+        "CVE-2026-125615",
+        "CVE-2026-144980"
+      ],
+      "in_kev": true,
+      "score": 71.95,
+      "also_covered_by": []
+    },
+    {
+      "title": "InfraTrust warns of exploited network device flaws, AI-powered attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/",
+      "source": "BleepingComputer",
+      "published": "2026-12-23T15:00:10+00:00",
+      "summary": "Eclypsium's December InfraTrust report warns of attacks targeting network appliances from Fortinet, F5, Cisco, and Palo Alto Networks, as threat actors increasingly use AI agents to exploit vulnerabilities. [...]",
+      "category": "news",
+      "weight": 1.15,
+      "cves": [],
+      "in_kev": false,
+      "score": 55.95,
+      "also_covered_by": []
+    }
+  ],
+  "ai": [
+    {
+      "title": "This $99 phone has a vibe-codable OS",
+      "url": "https://www.theverge.com/gadgets/1061905/violet-phone-vibe-code-ai-apps-os",
+      "source": "The Verge (AI)",
+      "published": "2026-12-23T10:39:56+00:00",
+      "summary": "Using AI to code your own custom apps is slowly taking off, and now there's a phone that lets you vibe-code almost all of its software. The $99 Violet Phone from Immortal Protocols is designed to offer an alternative to established operating systems like iOS, Android, and Linux, and instead ships with an open-source VioletOS […]",
+      "category": "ai",
+      "weight": 1.0,
+      "cves": [],
+      "in_kev": false,
+      "score": 28.01,
+      "also_covered_by": []
+    }
+  ],
+  "tool": {
+    "name": "open-suite",
+    "full_name": "open-web-security/open-suite",
+    "url": "https://github.com/open-web-security/open-suite",
+    "description": "Free and open-source web security testing suite: intercepting proxy, Repeater, Intruder, Collaborator and a built-in ZAP scanner. Linux, macOS and Windows. AGPL-3.0.",
+    "stars": 3318,
+    "license": "AGPL-3.0",
+    "topics": [
+      "application-security",
+      "appsec",
+      "bug-bounty",
+      "burp-alternative",
+      "dast",
+      "http-proxy",
+      "infosec",
+      "intercepting-proxy",
+      "java",
+      "owasp",
+      "penetration-testing",
+      "pentesting",
+      "security",
+      "security-tools",
+      "vulnerability-scanner",
+      "web-application-security",
+      "web-security",
+      "zap"
+    ],
+    "language": "Java",
+    "created_at": "2026-10-19T03:29:08Z",
+    "pushed_at": "2026-12-23T13:55:05Z",
+    "score": 72.21
+  },
+  "lesson": {
+    "day": 5,
+    "index": 4,
+    "module": "Networking Basics",
+    "title": "DNS",
+    "concept": "How DNS turns names into IP addresses and why attackers abuse or spoof DNS.",
+    "resource_name": "Cloudflare Learning: What is DNS?",
+    "resource_url": "https://www.cloudflare.com/learning/dns/what-is-dns/"
+  },
+  "components": {
+    "news": [
+      {
+        "ref": "N1",
+        "card_title": "CISA flags exploited SQL flaw in Quantum CatDV",
+        "summary": "CISA added a Quantum CatDV Server SQL injection weakness to its Known Exploited Vulnerabilities catalog. It lets a highly privileged signed-in user affect the confidentiality and integrity of the application over the network.",
+        "why_it_matters": "Organizations running CatDV Server should apply the vendor's mitigations and follow CISA's directive, or stop using the product if fixes are unavailable."
+      },
+      {
+        "ref": "N2",
+        "card_title": "Movable Type command injection now actively exploited",
+        "summary": "CISA listed a Six Apart Movable Type flaw in the mt-wizard.cgi component. An unauthenticated remote attacker could run operating system commands on the server through a specially crafted request.",
+        "why_it_matters": "Movable Type administrators should apply vendor mitigations promptly, since no login is needed to attack this flaw and it is known to be exploited."
+      },
+      {
+        "ref": "N3",
+        "card_title": "Report: network appliances targeted, AI aids attackers",
+        "summary": "Eclypsium's December InfraTrust report warns of attacks on network appliances from Fortinet, F5, Cisco and Palo Alto Networks. It also notes threat actors increasingly use AI agents to exploit vulnerabilities.",
+        "why_it_matters": "Teams should prioritize patching internet-facing network devices from these vendors, because attackers are speeding up exploitation with automation."
+      }
+    ],
+    "ai": [
+      {
+        "ref": "A1",
+        "card_title": "A $99 phone built for vibe-coded software",
+        "summary": "The Violet Phone from Immortal Protocols costs $99 and runs VioletOS, an open-source system. It is designed so users can use AI to create almost all of its software themselves.",
+        "why_it_matters": "AI-written code is convenient, but anyone using it should review it carefully, since generated software can contain security mistakes."
+      }
+    ],
+    "tool": {
+      "card_title": "open-suite: open web security testing",
+      "what_it_does": "open-suite is a free, open-source web security testing suite with an intercepting proxy, Repeater, Intruder, Collaborator and a built-in ZAP scanner, running on Linux, macOS and Windows.",
+      "who_its_for": "Application security learners and professionals testing web apps they own or have written permission to assess."
+    },
+    "lesson": {
+      "explanation": "DNS works like a phone book for the internet: you type a name, and DNS looks up the IP address your device needs. Attackers may spoof or tamper with answers to send people to fake sites, or abuse DNS to hide traffic."
+    },
+    "tip": "Keep routers and network appliances updated, turn off unneeded remote admin access, and use multi-factor authentication on admin accounts so one flaw does not become a full compromise.",
+    "hashtags": [
+      "#CyberSecurity",
+      "#InfoSec",
+      "#CISA",
+      "#KEV",
+      "#PatchManagement",
+      "#DNS",
+      "#NetworkSecurity",
+      "#AppSec",
+      "#AI",
+      "#BlueTeam"
+    ],
+    "alt_text": "Daily Lucky Hackmind security briefing covering CISA exploited vulnerabilities, network device attacks, a vibe-coded phone, the open-suite testing tool, and a DNS lesson."
+  },
+  "posts": {
+    "date": "2026-12-24",
+    "day_number": 5,
+    "facebook": "🛡️ Daily Cyber Brief · Thu, 24 Dec 2026\n\n📰 TOP 3 CYBER NEWS\n\n1. CISA flags exploited SQL flaw in Quantum CatDV\nCISA added a Quantum CatDV Server SQL injection weakness to its Known Exploited Vulnerabilities catalog. It lets a highly privileged signed-in user affect the confidentiality and integrity of the application over the network.\nWhy it matters: Organizations running CatDV Server should apply the vendor's mitigations and follow CISA's directive, or stop using the product if fixes are unavailable.\nSource: CISA KEV · https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-156442\n\n2. Movable Type command injection now actively exploited\nCISA listed a Six Apart Movable Type flaw in the mt-wizard.cgi component. An unauthenticated remote attacker could run operating system commands on the server through a specially crafted request.\nWhy it matters: Movable Type administrators should apply vendor mitigations promptly, since no login is needed to attack this flaw and it is known to be exploited.\nSource: CISA KEV · https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-125615\n\n3. Report: network appliances targeted, AI aids attackers\nEclypsium's December InfraTrust report warns of attacks on network appliances from Fortinet, F5, Cisco and Palo Alto Networks. It also notes threat actors increasingly use AI agents to exploit vulnerabilities.\nWhy it matters: Teams should prioritize patching internet-facing network devices from these vendors, because attackers are speeding up exploitation with automation.\nSource: BleepingComputer · https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/\n\n🤖 AI UPDATE\nA $99 phone built for vibe-coded software\nThe Violet Phone from Immortal Protocols costs $99 and runs VioletOS, an open-source system. It is designed so users can use AI to create almost all of its software themselves.\nWhy it matters: AI-written code is convenient, but anyone using it should review it carefully, since generated software can contain security mistakes.\nSource: The Verge (AI) · https://www.theverge.com/gadgets/1061905/violet-phone-vibe-code-ai-apps-os\n\n🛠️ TOOL OF THE DAY: Open-suite\nopen-suite is a free, open-source web security testing suite with an intercepting proxy, Repeater, Intruder, Collaborator and a built-in ZAP scanner, running on Linux, macOS and Windows.\nApplication security learners and professionals testing web apps they own or have written permission to assess.\n3.3k GitHub stars · AGPL-3.0 license · Java\nhttps://github.com/open-web-security/open-suite\nFor learning, defence and authorized testing only.\n\n🎓 LEARNING PATHWAY · Day 5: DNS\nDNS works like a phone book for the internet: you type a name, and DNS looks up the IP address your device needs. Attackers may spoof or tamper with answers to send people to fake sites, or abuse DNS to hide traffic.\nFree resource: Cloudflare Learning: What is DNS?\nhttps://www.cloudflare.com/learning/dns/what-is-dns/\n\n💡 TIP OF THE DAY\nKeep routers and network appliances updated, turn off unneeded remote admin access, and use multi-factor authentication on admin accounts so one flaw does not become a full compromise.\n\nFollow Lucky Hackmind for a new brief every morning.\n\n#CyberSecurity #InfoSec #CISA #KEV #PatchManagement",
+    "instagram": "🛡️ Daily Cyber Brief · Thu, 24 Dec 2026\n\n📰 Top stories\n1. CISA flags exploited SQL flaw in Quantum CatDV: CISA added a Quantum CatDV Server SQL injection weakness to its Known Exploited Vulnerabilities catalog. It lets a highly privileged signed-in user affect the confidentiality and integrity of the application over the network.\n2. Movable Type command injection now actively exploited: CISA listed a Six Apart Movable Type flaw in the mt-wizard.cgi component. An unauthenticated remote attacker could run operating system commands on the server through a specially crafted request.\n3. Report: network appliances targeted, AI aids attackers: Eclypsium's December InfraTrust report warns of attacks on network appliances from Fortinet, F5, Cisco and Palo Alto Networks. It also notes threat actors increasingly use AI agents to exploit vulnerabilities.\n\n🤖 AI update: A $99 phone built for vibe-coded software. The Violet Phone from Immortal Protocols costs $99 and runs VioletOS, an open-source system.\n\n🛠️ Tool of the Day: Open-suite. open-suite is a free, open-source web security testing suite with an intercepting proxy, Repeater, Intruder, Collaborator and a built-in ZAP scanner, running on Linux, macOS and Windows.\n(Authorized use only.)\n\n🎓 Learning Pathway · Day 5: DNS\nDNS works like a phone book for the internet: you type a name, and DNS looks up the IP address your device needs. Attackers may spoof or tamper with answers to send people to fake sites, or abuse DNS to hide traffic.\nFree resource: Cloudflare Learning: What is DNS?\n\n💡 Tip: Keep routers and network appliances updated, turn off unneeded remote admin access, and use multi-factor authentication on admin accounts so one flaw does not become a full compromise.\n\nSources: CISA KEV, BleepingComputer, The Verge (AI), GitHub\n🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio\n\n#CyberSecurity #InfoSec #CISA #KEV #PatchManagement #DNS #NetworkSecurity #AppSec #AI #BlueTeam",
+    "linkedin_body": "Daily Cyber Brief | Thu, 24 Dec 2026\n\nTop 3 in cybersecurity today:\n\n1. CISA flags exploited SQL flaw in Quantum CatDV\nCISA added a Quantum CatDV Server SQL injection weakness to its Known Exploited Vulnerabilities catalog.\nhttps://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-156442\n\n2. Movable Type command injection now actively exploited\nCISA listed a Six Apart Movable Type flaw in the mt-wizard.cgi component.\nhttps://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-125615\n\n3. Report: network appliances targeted, AI aids attackers\nEclypsium's December InfraTrust report warns of attacks on network appliances from Fortinet, F5, Cisco and Palo Alto Networks.\nhttps://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/\n\nAI update: A $99 phone built for vibe-coded software\nhttps://www.theverge.com/gadgets/1061905/violet-phone-vibe-code-ai-apps-os\n\nTool of the Day: Open-suite (3.3k GitHub stars). Authorized use only.\nhttps://github.com/open-web-security/open-suite\n\nLearning Pathway, Day 5: DNS\nFree resource: https://www.cloudflare.com/learning/dns/what-is-dns/",
+    "linkedin_hashtags": [
+      "#CyberSecurity",
+      "#InfoSec",
+      "#CISA",
+      "#KEV",
+      "#PatchManagement"
+    ],
+    "alt_text": "Daily Lucky Hackmind security briefing covering CISA exploited vulnerabilities, network device attacks, a vibe-coded phone, the open-suite testing tool, and a DNS lesson.",
+    "warnings": []
+  },
+  "image_url": "https://luckyhackmind.github.io/lucky-hackmind-agent/cards/2026-12-24.jpg",
+  "selection": {
+    "news": [
+      {
+        "title": "CISA adds CVE-2026-156442 (Quantum CatDV) to Known Exploited Vulnerabilities",
+        "source": "CISA KEV",
+        "score": 75.95,
+        "why": [
+          "source weight 1.25",
+          "CVE in CISA KEV (+30)",
+          "exploited signal ['exploited'] (+25)",
+          "has CVE ID (+4)",
+          "covered by 2 outlets (+4)",
+          "recency +0.5"
+        ]
+      },
+      {
+        "title": "CISA adds CVE-2026-125615 (Six Apart Movable Type) to Known Exploited Vulnerabilities",
+        "source": "CISA KEV",
+        "score": 71.95,
+        "why": [
+          "source weight 1.25",
+          "CVE in CISA KEV (+30)",
+          "exploited signal ['exploited'] (+25)",
+          "has CVE ID (+4)",
+          "recency +0.5"
+        ]
+      },
+      {
+        "title": "InfraTrust warns of exploited network device flaws, AI-powered attacks",
+        "source": "BleepingComputer",
+        "score": 55.95,
+        "why": [
+          "source weight 1.15",
+          "exploited signal ['exploited'] (+25)",
+          "widely used software ['Cisco', 'Fortinet', 'Palo Alto'] (+14)",
+          "recency +5.5"
+        ]
+      }
+    ],
+    "runner_ups": [
+      {
+        "title": "ServiceNow warns of AI Platform zero-day exploited in attacks",
+        "source": "BleepingComputer",
+        "score": 40.14
+      },
+      {
+        "title": "CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day",
+        "source": "SecurityWeek",
+        "score": 38.58
+      },
+      {
+        "title": "Critical Trellix Vulnerabilities Linked to Zero-Day Attacks",
+        "source": "SecurityWeek",
+        "score": 37.71
+      },
+      {
+        "title": "Hackers Behind Ivanti Breach Signed In to Microsoft Tenants Using App Secrets They Created",
+        "source": "The Hacker News",
+        "score": 36.16
+      },
+      {
+        "title": "'SyncPress' Campaign Kicks Off WordPress Attackapalooza",
+        "source": "Dark Reading",
+        "score": 35.65
+      }
+    ],
+    "candidates": {
+      "news": 42,
+      "ai": 12,
+      "tools": 116
+    }
+  },
+  "feed_errors": []
+}
