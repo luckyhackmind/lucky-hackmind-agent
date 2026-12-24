@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-25",
+  "dry_run": false,
+  "published_at": "2026-12-24T23:08:22.274774+00:00",
+  "results": [
+    {
+      "platform": "facebook",
+      "ok": true,
+      "post_id": "1576995685486305_122108435367582836",
+      "url": "https://www.facebook.com/1576995685486305_122108435367582836",
+      "error": "",
+      "skipped": false
+    },
+    {
+      "platform": "instagram",
+      "ok": true,
+      "post_id": "18121991003119995",
+      "url": "https://www.instagram.com/p/DhWWQeaD0p_/",
+      "error": "",
+      "skipped": false
+    },
+    {
+      "platform": "linkedin",
+      "ok": true,
+      "post_id": "urn:li:share:7542003349747879936",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7542003349747879936/",
+      "error": "",
+      "skipped": false
+    }
+  ],
+  "selection": {
+    "news": [
+      {
+        "title": "ScyllaDB Cloud Breach Exposes Customer Data and Source Code",
+        "source": "SecurityWeek",
+        "score": 51.54,
+        "why": [
+          "source weight 1",
+          "exploited signal ['exploited', 'zero-day'] (+25)",
+          "breach signal ['breach'] (+12)",
+          "recency +4.5"
+        ]
+      },
+      {
+        "title": "Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw",
+        "source": "The Hacker News",
+        "score": 42.56,
+        "why": [
+          "source weight 1",
+          "exploited signal ['active exploitation'] (+25)",
+          "has CVE ID (+4)",
+          "recency +3.6"
+        ]
+      },
+      {
+        "title": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
+        "source": "BleepingComputer",
+        "score": 41.28,
+        "why": [
+          "source weight 1.15",
+          "exploited signal ['zero-day'] (+25)",
+          "recency +4.8"
+        ]
+      }
+    ],
+    "runner_ups": [
+      {
+        "title": "PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers",
+        "source": "The Hacker News",
+        "score": 40.78
+      },
+      {
+        "title": "Three Movable Type Vulnerabilities Exploited in Attacks",
+        "source": "SecurityWeek",
+        "score": 39.57
+      },
+      {
+        "title": "Singapore healthcare data breach impacts 1.1 million people",
+        "source": "BleepingComputer",
+        "score": 30.79
+      },
+      {
+        "title": "KFC Japan warns of data breach affecting up to 17.45 million customers",
+        "source": "BleepingComputer",
+        "score": 28.6
+      },
+      {
+        "title": "As AI Finds More Flaws, Insurers Debate the Breach Risk",
+        "source": "Dark Reading",
+        "score": 26.6
+      }
+    ],
+    "candidates": {
+      "news": 27,
+      "ai": 5,
+      "tools": 115
+    }
+  },
+  "feed_errors": [],
+  "posts": {
+    "facebook": "🛡️ Daily Cyber Brief · Fri, 25 Dec 2026\n\n📰 TOP 3 CYBER NEWS\n\n1. ScyllaDB breach hits customer data and code\nScyllaDB reported that an attacker used a zero-day flaw to get into its development, CI/CD and production environments. Customer data and source code were exposed as a result.\nWhy it matters: ScyllaDB Cloud customers should follow the vendor's guidance, review access credentials, and watch for unusual activity.\nSource: SecurityWeek · https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/\n\n2. Trellix HX flaws actively exploited\nEuropean cybersecurity agencies warn that attackers are exploiting several critical flaws in Trellix HX appliances. One is an authentication bypass using host header injection, tracked as CVE-2026-107101.\nWhy it matters: Organizations running Trellix HX should apply vendor fixes promptly and check appliances for signs of compromise.\nSource: The Hacker News · https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html\n\n3. PaperCut servers hit by AI-assisted attacks\nPaperCut warns that attackers are using AI tools to chain together several weaknesses in internet-facing NG and MF servers, using zero-day flaws.\nWhy it matters: Admins should limit internet exposure of print servers, follow PaperCut's advisories, and apply updates as soon as they are available.\nSource: BleepingComputer · https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/\n\n🤖 AI UPDATE\nRabbit R1 gets OS3 software overhaul\nRabbit has updated its R1 AI gadget with OS3, which it describes as an agentic operating system. The software had earlier launched on macOS, Windows and Linux.\nWhy it matters: Agentic AI software can act on your behalf, so review the permissions and account access you grant it.\nSource: The Verge (AI) · https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update\n\n🛠️ TOOL OF THE DAY: Idorbite\nidorbite is a static scanner for JS/TS backends that flags request handlers missing the authorization check their sibling handlers have, helping reveal IDOR and broken object-level authorization.\nDevelopers and AppSec teams reviewing their own code, or code they are authorized to test.\n853 GitHub stars · MIT license · TypeScript\nhttps://github.com/zuhairhalawa/idorbite\nFor learning, defence and authorized testing only.\n\n🎓 LEARNING PATHWAY · Day 6: Ports and protocols\nA port is like a numbered door on a building: the computer's address gets traffic to the building, and the port number sends it to the right service, such as web or email. Each open door is something an attacker can try, so expose only the ports you truly need.\nFree resource: Cloudflare Learning: What is a computer port?\nhttps://www.cloudflare.com/learning/network-layer/what-is-a-computer-port/\n\n💡 TIP OF THE DAY\nReview which services are reachable from the internet, close anything you do not need, and keep the rest patched and protected with strong authentication.\n\nFollow Lucky Hackmind for a new brief every morning.\n\n#CyberSecurity #InfoSec #DataBreach #Vulnerability #ZeroDay",
+    "instagram": "🛡️ Daily Cyber Brief · Fri, 25 Dec 2026\n\n📰 Top stories\n1. ScyllaDB breach hits customer data and code: ScyllaDB reported that an attacker used a zero-day flaw to get into its development, CI/CD and production environments. Customer data and source code were exposed as a result.\n2. Trellix HX flaws actively exploited: European cybersecurity agencies warn that attackers are exploiting several critical flaws in Trellix HX appliances. One is an authentication bypass using host header injection, tracked as CVE-2026-107101.\n3. PaperCut servers hit by AI-assisted attacks: PaperCut warns that attackers are using AI tools to chain together several weaknesses in internet-facing NG and MF servers, using zero-day flaws.\n\n🤖 AI update: Rabbit R1 gets OS3 software overhaul. Rabbit has updated its R1 AI gadget with OS3, which it describes as an agentic operating system.\n\n🛠️ Tool of the Day: Idorbite. idorbite is a static scanner for JS/TS backends that flags request handlers missing the authorization check their sibling handlers have, helping reveal IDOR and broken object-level authorization.\n(Authorized use only.)\n\n🎓 Learning Pathway · Day 6: Ports and protocols\nA port is like a numbered door on a building: the computer's address gets traffic to the building, and the port number sends it to the right service, such as web or email. Each open door is something an attacker can try, so expose only the ports you truly need.\nFree resource: Cloudflare Learning: What is a computer port?\n\n💡 Tip: Review which services are reachable from the internet, close anything you do not need, and keep the rest patched and protected with strong authentication.\n\nSources: SecurityWeek, The Hacker News, BleepingComputer, The Verge (AI), GitHub\n🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio\n\n#CyberSecurity #InfoSec #DataBreach #Vulnerability #ZeroDay #AI #AppSec #NetworkSecurity #SOC #BlueTeam",
+    "linkedin": "Daily Cyber Brief | Fri, 25 Dec 2026\n\nTop 3 in cybersecurity today:\n\n1. ScyllaDB breach hits customer data and code\nScyllaDB reported that an attacker used a zero-day flaw to get into its development, CI/CD and production environments.\nhttps://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/\n\n2. Trellix HX flaws actively exploited\nEuropean cybersecurity agencies warn that attackers are exploiting several critical flaws in Trellix HX appliances.\nhttps://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html\n\n3. PaperCut servers hit by AI-assisted attacks\nPaperCut warns that attackers are using AI tools to chain together several weaknesses in internet-facing NG and MF servers, using zero-day flaws.\nhttps://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/\n\nAI update: Rabbit R1 gets OS3 software overhaul\nhttps://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update\n\nTool of the Day: Idorbite (853 GitHub stars). Authorized use only.\nhttps://github.com/zuhairhalawa/idorbite\n\nLearning Pathway, Day 6: Ports and protocols\nFree resource: https://www.cloudflare.com/learning/network-layer/what-is-a-computer-port/\n\n#CyberSecurity #InfoSec #DataBreach #Vulnerability #ZeroDay"
+  }
+}

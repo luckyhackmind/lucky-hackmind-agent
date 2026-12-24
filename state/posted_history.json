@@ -227,6 +227,51 @@
       "key": "open-web-security/open-suite",
       "url": "https://github.com/open-web-security/open-suite",
       "title": "open-web-security/open-suite"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-25",
+      "title": "ScyllaDB Cloud Breach Exposes Customer Data and Source Code",
+      "url": "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/",
+      "url_norm": "https://securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code",
+      "cves": [],
+      "source": "SecurityWeek"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-25",
+      "title": "Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw",
+      "url": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
+      "url_norm": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
+      "cves": [
+        "CVE-2026-107101"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-25",
+      "title": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
+      "url_norm": "https://bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks",
+      "cves": [],
+      "source": "BleepingComputer"
+    },
+    {
+      "type": "ai",
+      "date": "2026-12-25",
+      "title": "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+      "url_norm": "https://theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+      "cves": [],
+      "source": "The Verge (AI)"
+    },
+    {
+      "type": "tool",
+      "date": "2026-12-25",
+      "key": "zuhairhalawa/idorbite",
+      "url": "https://github.com/zuhairhalawa/idorbite",
+      "title": "zuhairhalawa/idorbite"
     }
   ]
 }
