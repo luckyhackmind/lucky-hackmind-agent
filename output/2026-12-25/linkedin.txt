@@ -1,0 +1,26 @@
+Daily Cyber Brief | Fri, 25 Dec 2026
+
+Top 3 in cybersecurity today:
+
+1. ScyllaDB breach hits customer data and code
+ScyllaDB reported that an attacker used a zero-day flaw to get into its development, CI/CD and production environments.
+https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/
+
+2. Trellix HX flaws actively exploited
+European cybersecurity agencies warn that attackers are exploiting several critical flaws in Trellix HX appliances.
+https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html
+
+3. PaperCut servers hit by AI-assisted attacks
+PaperCut warns that attackers are using AI tools to chain together several weaknesses in internet-facing NG and MF servers, using zero-day flaws.
+https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/
+
+AI update: Rabbit R1 gets OS3 software overhaul
+https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update
+
+Tool of the Day: Idorbite (853 GitHub stars). Authorized use only.
+https://github.com/zuhairhalawa/idorbite
+
+Learning Pathway, Day 6: Ports and protocols
+Free resource: https://www.cloudflare.com/learning/network-layer/what-is-a-computer-port/
+
+#CyberSecurity #InfoSec #DataBreach #Vulnerability #ZeroDay

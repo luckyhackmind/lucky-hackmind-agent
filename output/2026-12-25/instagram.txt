@@ -1,0 +1,22 @@
+🛡️ Daily Cyber Brief · Fri, 25 Dec 2026
+
+📰 Top stories
+1. ScyllaDB breach hits customer data and code: ScyllaDB reported that an attacker used a zero-day flaw to get into its development, CI/CD and production environments. Customer data and source code were exposed as a result.
+2. Trellix HX flaws actively exploited: European cybersecurity agencies warn that attackers are exploiting several critical flaws in Trellix HX appliances. One is an authentication bypass using host header injection, tracked as CVE-2026-107101.
+3. PaperCut servers hit by AI-assisted attacks: PaperCut warns that attackers are using AI tools to chain together several weaknesses in internet-facing NG and MF servers, using zero-day flaws.
+
+🤖 AI update: Rabbit R1 gets OS3 software overhaul. Rabbit has updated its R1 AI gadget with OS3, which it describes as an agentic operating system.
+
+🛠️ Tool of the Day: Idorbite. idorbite is a static scanner for JS/TS backends that flags request handlers missing the authorization check their sibling handlers have, helping reveal IDOR and broken object-level authorization.
+(Authorized use only.)
+
+🎓 Learning Pathway · Day 6: Ports and protocols
+A port is like a numbered door on a building: the computer's address gets traffic to the building, and the port number sends it to the right service, such as web or email. Each open door is something an attacker can try, so expose only the ports you truly need.
+Free resource: Cloudflare Learning: What is a computer port?
+
+💡 Tip: Review which services are reachable from the internet, close anything you do not need, and keep the rest patched and protected with strong authentication.
+
+Sources: SecurityWeek, The Hacker News, BleepingComputer, The Verge (AI), GitHub
+🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio
+
+#CyberSecurity #InfoSec #DataBreach #Vulnerability #ZeroDay #AI #AppSec #NetworkSecurity #SOC #BlueTeam
