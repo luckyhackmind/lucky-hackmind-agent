@@ -1,0 +1,246 @@
+{
+  "status": "ready",
+  "date": "2026-12-26",
+  "created_at": "2026-12-25T22:39:13.828123+00:00",
+  "day_number": 7,
+  "drafted_at_index": 6,
+  "news": [
+    {
+      "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
+      "source": "The Hacker News",
+      "published": "2026-12-25T17:19:21+00:00",
+      "summary": "Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss \"a small amount\" of corporate cash and said the bug has been patched, that there was no access to its systems or accounts, and that customer funds were not affected. \"Earlier this morning we detected a deposit processing bug that was exploited",
+      "category": "news",
+      "weight": 1.0,
+      "cves": [],
+      "in_kev": false,
+      "score": 49.22,
+      "also_covered_by": []
+    },
+    {
+      "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+      "source": "BleepingComputer",
+      "published": "2026-12-25T15:21:32+00:00",
+      "summary": "Google security researchers discovered a backdoor planted a year ago in Debian's Anacron packages that could let threat actors with limited access to a Linux system elevate their privileges to root. [...]",
+      "category": "news",
+      "weight": 1.15,
+      "cves": [],
+      "in_kev": false,
+      "score": 31.07,
+      "also_covered_by": []
+    },
+    {
+      "title": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
+      "url": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
+      "source": "The Hacker News",
+      "published": "2026-12-25T06:53:34+00:00",
+      "summary": "A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday. Apple fixed the flaw, tracked as CVE-2026-114015, on Monday in iOS 27.3.1. The advisory that accompanied the fix described only a risk of traffic interception. Research by the",
+      "category": "news",
+      "weight": 1.0,
+      "cves": [
+        "CVE-2026-114015"
+      ],
+      "in_kev": false,
+      "score": 27.75,
+      "also_covered_by": []
+    }
+  ],
+  "ai": [
+    {
+      "title": "Jensen Huang and the dark side of the founder myth",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
+      "source": "The Verge (AI)",
+      "published": "2026-12-25T12:00:00+00:00",
+      "summary": "It was such a transparently bad idea to put Jensen Huang back in charge of Nvidia that I was amused that anyone would advocate for it, and surprised the board actually did it. But Huang himself wanted it - his post about being willing to come back signaled his regret at resigning, and he got […]",
+      "category": "ai",
+      "weight": 1.0,
+      "cves": [],
+      "in_kev": false,
+      "score": 14.45,
+      "also_covered_by": []
+    }
+  ],
+  "tool": {
+    "name": "artex",
+    "full_name": "failsafe-security/artex",
+    "url": "https://github.com/failsafe-security/artex",
+    "description": "Autonomous multi-agent AI pentester that proves real exploits — the leading audited, source-built English edition of ARTEX with OAST, Repeater & browser tools.",
+    "stars": 1411,
+    "license": "AGPL-3.0",
+    "topics": [
+      "ai-penetration-testing",
+      "ai-security",
+      "api-security",
+      "appsec",
+      "autonomous-agent",
+      "cybersecurity",
+      "devsecops",
+      "ethical-hacking",
+      "mcp",
+      "multi-agent",
+      "offensive-security",
+      "owasp",
+      "penetration-testing",
+      "pentesting",
+      "pentesting-tools",
+      "red-teaming",
+      "security",
+      "security-automation",
+      "security-testing",
+      "security-tools"
+    ],
+    "language": "Go",
+    "created_at": "2026-11-10T12:33:18Z",
+    "pushed_at": "2026-12-16T02:49:01Z",
+    "score": 68.5
+  },
+  "lesson": {
+    "day": 7,
+    "index": 6,
+    "module": "Networking Basics",
+    "title": "HTTPS and TLS",
+    "concept": "How HTTPS uses TLS to encrypt web traffic and what the padlock does and does not prove.",
+    "resource_name": "Cloudflare Learning: What is HTTPS?",
+    "resource_url": "https://www.cloudflare.com/learning/ssl/what-is-https/"
+  },
+  "components": {
+    "news": [
+      {
+        "ref": "N1",
+        "card_title": "Coinbase: Deposit Bug Used to Take Company Funds",
+        "summary": "Coinbase says attackers abused a flaw in how it processed deposits and took a small amount of its own corporate money. The company says the bug is fixed, its systems were not accessed, and customers were not affected.",
+        "why_it_matters": "Business logic flaws can drain funds without a break-in; teams handling payments should test and monitor transaction workflows closely."
+      },
+      {
+        "ref": "N2",
+        "card_title": "Year-Old Anacron Backdoor Found in Debian Packages",
+        "summary": "Google researchers found a backdoor placed a year earlier in Debian's Anacron packages. It could let someone with limited access on a Linux machine gain root privileges. Ubuntu and Kali are also reported as affected.",
+        "why_it_matters": "Linux admins should watch distribution advisories, apply updated packages, and review systems running the affected versions for signs of tampering."
+      },
+      {
+        "ref": "N3",
+        "card_title": "iOS AirDrop Certificate Flaw Fixed in iOS 27.3.1",
+        "summary": "Researchers at Calif reported a certificate flaw that let a nearby attacker pose as an iPhone's owner and send a file through AirDrop that opened without a tap. Apple fixed it as CVE-2026-114015.",
+        "why_it_matters": "iPhone users should update to iOS 27.3.1, since Apple's advisory described the risk more narrowly than the researchers did."
+      }
+    ],
+    "ai": [
+      {
+        "ref": "A1",
+        "card_title": "Nvidia Leadership and the Founder Myth",
+        "summary": "An opinion piece questions the idea of returning Jensen Huang to a leadership role at Nvidia, arguing that the board's decision followed his own wish to come back.",
+        "why_it_matters": "It is a reminder that AI industry leadership choices shape company direction, and that commentary like this is opinion, not security news."
+      }
+    ],
+    "tool": {
+      "card_title": "artex: AI-driven pentesting agent",
+      "what_it_does": "Artex is an open-source Go tool that uses several cooperating AI agents to test applications and APIs, aiming to confirm real vulnerabilities with supporting evidence.",
+      "who_its_for": "Security teams and students running authorized tests on systems they own or have written permission to assess."
+    },
+    "lesson": {
+      "explanation": "HTTPS is normal web traffic wrapped in TLS, which scrambles data so eavesdroppers on the network cannot read or alter it, like a sealed envelope. The padlock shows the connection is encrypted and the site's identity was checked, not that the site is honest or safe."
+    },
+    "tip": "Before entering a password, check the web address carefully, not just the padlock. Use a password manager, which will not autofill on lookalike domains.",
+    "hashtags": [
+      "#CyberSecurity",
+      "#InfoSec",
+      "#HTTPS",
+      "#TLS",
+      "#Linux",
+      "#iOS",
+      "#AirDrop",
+      "#Coinbase",
+      "#AIsecurity",
+      "#BlueTeam"
+    ],
+    "alt_text": "Lucky Hackmind daily post: Coinbase deposit bug, Anacron backdoor in Debian, iOS AirDrop flaw, Nvidia leadership, artex pentest tool, and an HTTPS and TLS lesson."
+  },
+  "posts": {
+    "date": "2026-12-26",
+    "day_number": 7,
+    "facebook": "🛡️ Daily Cyber Brief · Sat, 26 Dec 2026\n\n📰 TOP 3 CYBER NEWS\n\n1. Coinbase: Deposit Bug Used to Take Company Funds\nCoinbase says attackers abused a flaw in how it processed deposits and took a small amount of its own corporate money. The company says the bug is fixed, its systems were not accessed, and customers were not affected.\nWhy it matters: Business logic flaws can drain funds without a break-in; teams handling payments should test and monitor transaction workflows closely.\nSource: The Hacker News · https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html\n\n2. Year-Old Anacron Backdoor Found in Debian Packages\nGoogle researchers found a backdoor placed a year earlier in Debian's Anacron packages. It could let someone with limited access on a Linux machine gain root privileges. Ubuntu and Kali are also reported as affected.\nWhy it matters: Linux admins should watch distribution advisories, apply updated packages, and review systems running the affected versions for signs of tampering.\nSource: BleepingComputer · https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/\n\n3. iOS AirDrop Certificate Flaw Fixed in iOS 27.3.1\nResearchers at Calif reported a certificate flaw that let a nearby attacker pose as an iPhone's owner and send a file through AirDrop that opened without a tap. Apple fixed it as CVE-2026-114015.\nWhy it matters: iPhone users should update to iOS 27.3.1, since Apple's advisory described the risk more narrowly than the researchers did.\nSource: The Hacker News · https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html\n\n🤖 AI UPDATE\nNvidia Leadership and the Founder Myth\nAn opinion piece questions the idea of returning Jensen Huang to a leadership role at Nvidia, arguing that the board's decision followed his own wish to come back.\nWhy it matters: It is a reminder that AI industry leadership choices shape company direction, and that commentary like this is opinion, not security news.\nSource: The Verge (AI) · https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth\n\n🛠️ TOOL OF THE DAY: Artex\nArtex is an open-source Go tool that uses several cooperating AI agents to test applications and APIs, aiming to confirm real vulnerabilities with supporting evidence.\nSecurity teams and students running authorized tests on systems they own or have written permission to assess.\n1.4k GitHub stars · AGPL-3.0 license · Go\nhttps://github.com/failsafe-security/artex\nFor learning, defence and authorized testing only.\n\n🎓 LEARNING PATHWAY · Day 7: HTTPS and TLS\nHTTPS is normal web traffic wrapped in TLS, which scrambles data so eavesdroppers on the network cannot read or alter it, like a sealed envelope. The padlock shows the connection is encrypted and the site's identity was checked, not that the site is honest or safe.\nFree resource: Cloudflare Learning: What is HTTPS?\nhttps://www.cloudflare.com/learning/ssl/what-is-https/\n\n💡 TIP OF THE DAY\nBefore entering a password, check the web address carefully, not just the padlock. Use a password manager, which will not autofill on lookalike domains.\n\nFollow Lucky Hackmind for a new brief every morning.\n\n#CyberSecurity #InfoSec #HTTPS #TLS #Linux",
+    "instagram": "🛡️ Daily Cyber Brief · Sat, 26 Dec 2026\n\n📰 Top stories\n1. Coinbase: Deposit Bug Used to Take Company Funds: Coinbase says attackers abused a flaw in how it processed deposits and took a small amount of its own corporate money. The company says the bug is fixed, its systems were not accessed, and customers were not affected.\n2. Year-Old Anacron Backdoor Found in Debian Packages: Google researchers found a backdoor placed a year earlier in Debian's Anacron packages. It could let someone with limited access on a Linux machine gain root privileges. Ubuntu and Kali are also reported as affected.\n3. iOS AirDrop Certificate Flaw Fixed in iOS 27.3.1: Researchers at Calif reported a certificate flaw that let a nearby attacker pose as an iPhone's owner and send a file through AirDrop that opened without a tap. Apple fixed it as CVE-2026-114015.\n\n🤖 AI update: Nvidia Leadership and the Founder Myth. An opinion piece questions the idea of returning Jensen Huang to a leadership role at Nvidia, arguing that the board's decision followed his own wish to come back.\n\n🛠️ Tool of the Day: Artex. Artex is an open-source Go tool that uses several cooperating AI agents to test applications and APIs, aiming to confirm real vulnerabilities with supporting evidence.\n(Authorized use only.)\n\n🎓 Learning Pathway · Day 7: HTTPS and TLS\nHTTPS is normal web traffic wrapped in TLS, which scrambles data so eavesdroppers on the network cannot read or alter it, like a sealed envelope. The padlock shows the connection is encrypted and the site's identity was checked, not that the site is honest or safe.\nFree resource: Cloudflare Learning: What is HTTPS?\n\n💡 Tip: Before entering a password, check the web address carefully, not just the padlock. Use a password manager, which will not autofill on lookalike domains.\n\nSources: The Hacker News, BleepingComputer, The Verge (AI), GitHub\n🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio\n\n#CyberSecurity #InfoSec #HTTPS #TLS #Linux #iOS #AirDrop #Coinbase #AIsecurity #BlueTeam",
+    "linkedin_body": "Daily Cyber Brief | Sat, 26 Dec 2026\n\nTop 3 in cybersecurity today:\n\n1. Coinbase: Deposit Bug Used to Take Company Funds\nCoinbase says attackers abused a flaw in how it processed deposits and took a small amount of its own corporate money.\nhttps://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html\n\n2. Year-Old Anacron Backdoor Found in Debian Packages\nGoogle researchers found a backdoor placed a year earlier in Debian's Anacron packages.\nhttps://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/\n\n3. iOS AirDrop Certificate Flaw Fixed in iOS 27.3.1\nResearchers at Calif reported a certificate flaw that let a nearby attacker pose as an iPhone's owner and send a file through AirDrop that opened without a tap.\nhttps://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html\n\nAI update: Nvidia Leadership and the Founder Myth\nhttps://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth\n\nTool of the Day: Artex (1.4k GitHub stars). Authorized use only.\nhttps://github.com/failsafe-security/artex\n\nLearning Pathway, Day 7: HTTPS and TLS\nFree resource: https://www.cloudflare.com/learning/ssl/what-is-https/",
+    "linkedin_hashtags": [
+      "#CyberSecurity",
+      "#InfoSec",
+      "#HTTPS",
+      "#TLS",
+      "#Linux"
+    ],
+    "alt_text": "Lucky Hackmind daily post: Coinbase deposit bug, Anacron backdoor in Debian, iOS AirDrop flaw, Nvidia leadership, artex pentest tool, and an HTTPS and TLS lesson.",
+    "warnings": []
+  },
+  "image_url": "https://luckyhackmind.github.io/lucky-hackmind-agent/cards/2026-12-26.jpg",
+  "selection": {
+    "news": [
+      {
+        "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
+        "source": "The Hacker News",
+        "score": 49.22,
+        "why": [
+          "source weight 1",
+          "exploited signal ['exploited'] (+25)",
+          "widely used software ['Exchange'] (+8)",
+          "recency +6.2"
+        ]
+      },
+      {
+        "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
+        "source": "BleepingComputer",
+        "score": 31.07,
+        "why": [
+          "source weight 1.15",
+          "widely used software ['Google', 'Linux', 'Ubuntu'] (+14)",
+          "recency +5.6"
+        ]
+      },
+      {
+        "title": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
+        "source": "The Hacker News",
+        "score": 27.75,
+        "why": [
+          "source weight 1",
+          "widely used software ['Apple', 'iOS'] (+11)",
+          "has CVE ID (+4)",
+          "recency +2.7"
+        ]
+      }
+    ],
+    "runner_ups": [
+      {
+        "title": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
+        "source": "The Hacker News",
+        "score": 26.37
+      },
+      {
+        "title": "In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw",
+        "source": "SecurityWeek",
+        "score": 25.64
+      },
+      {
+        "title": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites",
+        "source": "The Hacker News",
+        "score": 24.61
+      },
+      {
+        "title": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
+        "source": "The Hacker News",
+        "score": 23.75
+      },
+      {
+        "title": "Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords",
+        "source": "The Hacker News",
+        "score": 21.79
+      }
+    ],
+    "candidates": {
+      "news": 11,
+      "ai": 1,
+      "tools": 117
+    }
+  },
+  "feed_errors": []
+}

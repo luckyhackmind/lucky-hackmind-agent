@@ -1,0 +1,26 @@
+Daily Cyber Brief | Sat, 26 Dec 2026
+
+Top 3 in cybersecurity today:
+
+1. Coinbase: Deposit Bug Used to Take Company Funds
+Coinbase says attackers abused a flaw in how it processed deposits and took a small amount of its own corporate money.
+https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html
+
+2. Year-Old Anacron Backdoor Found in Debian Packages
+Google researchers found a backdoor placed a year earlier in Debian's Anacron packages.
+https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/
+
+3. iOS AirDrop Certificate Flaw Fixed in iOS 27.3.1
+Researchers at Calif reported a certificate flaw that let a nearby attacker pose as an iPhone's owner and send a file through AirDrop that opened without a tap.
+https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html
+
+AI update: Nvidia Leadership and the Founder Myth
+https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth
+
+Tool of the Day: Artex (1.4k GitHub stars). Authorized use only.
+https://github.com/failsafe-security/artex
+
+Learning Pathway, Day 7: HTTPS and TLS
+Free resource: https://www.cloudflare.com/learning/ssl/what-is-https/
+
+#CyberSecurity #InfoSec #HTTPS #TLS #Linux

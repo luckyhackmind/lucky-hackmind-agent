@@ -1,0 +1,22 @@
+🛡️ Daily Cyber Brief · Sat, 26 Dec 2026
+
+📰 Top stories
+1. Coinbase: Deposit Bug Used to Take Company Funds: Coinbase says attackers abused a flaw in how it processed deposits and took a small amount of its own corporate money. The company says the bug is fixed, its systems were not accessed, and customers were not affected.
+2. Year-Old Anacron Backdoor Found in Debian Packages: Google researchers found a backdoor placed a year earlier in Debian's Anacron packages. It could let someone with limited access on a Linux machine gain root privileges. Ubuntu and Kali are also reported as affected.
+3. iOS AirDrop Certificate Flaw Fixed in iOS 27.3.1: Researchers at Calif reported a certificate flaw that let a nearby attacker pose as an iPhone's owner and send a file through AirDrop that opened without a tap. Apple fixed it as CVE-2026-114015.
+
+🤖 AI update: Nvidia Leadership and the Founder Myth. An opinion piece questions the idea of returning Jensen Huang to a leadership role at Nvidia, arguing that the board's decision followed his own wish to come back.
+
+🛠️ Tool of the Day: Artex. Artex is an open-source Go tool that uses several cooperating AI agents to test applications and APIs, aiming to confirm real vulnerabilities with supporting evidence.
+(Authorized use only.)
+
+🎓 Learning Pathway · Day 7: HTTPS and TLS
+HTTPS is normal web traffic wrapped in TLS, which scrambles data so eavesdroppers on the network cannot read or alter it, like a sealed envelope. The padlock shows the connection is encrypted and the site's identity was checked, not that the site is honest or safe.
+Free resource: Cloudflare Learning: What is HTTPS?
+
+💡 Tip: Before entering a password, check the web address carefully, not just the padlock. Use a password manager, which will not autofill on lookalike domains.
+
+Sources: The Hacker News, BleepingComputer, The Verge (AI), GitHub
+🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio
+
+#CyberSecurity #InfoSec #HTTPS #TLS #Linux #iOS #AirDrop #Coinbase #AIsecurity #BlueTeam
