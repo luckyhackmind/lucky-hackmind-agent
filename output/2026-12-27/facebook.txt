@@ -1,0 +1,37 @@
+🛡️ Daily Cyber Brief · Sun, 27 Dec 2026
+
+📰 TOP 3 CYBER NEWS
+
+1. Coinbase confirms holiday platform exploit
+Coinbase says attackers abused a vulnerability in its platform on Christmas Day to take corporate funds. Reports point to more than $86 million in suspicious cryptocurrency withdrawals.
+Why it matters: Crypto users should watch official Coinbase updates, enable strong account protection, and stay alert to phishing messages that exploit the news.
+Source: BleepingComputer · https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/
+
+2. Nexi breach exposes card data from payments
+Italian payments group Nexi detected unauthorized access on December 10, 2026. Attackers took payment transaction data, including card details, from a limited number of customers.
+Why it matters: Affected cardholders should check statements for odd charges and follow guidance from their bank or card issuer.
+Source: The Hacker News · https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html
+
+3. Kali Linux 2026.4 adds five tools and GNOME 51
+Kali Linux 2026.4 is the final release of the year. It adds five new tools, the GNOME 51 desktop, security updates and better NetHunter support for smartwatches.
+Why it matters: Students and defenders using Kali for authorized testing and learning should update to get the latest fixes and tooling.
+Source: BleepingComputer · https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/
+
+🛠️ TOOL OF THE DAY: Artex
+artex is an open-source, Go-based multi-agent AI system that tests applications and APIs for vulnerabilities and aims to confirm findings with evidence.
+Security teams and students running authorized penetration tests or learning AI-assisted application security.
+1.4k GitHub stars · AGPL-3.0 license · Go
+https://github.com/failsafe-security/artex
+For learning, defence and authorized testing only.
+
+🎓 LEARNING PATHWAY · Day 7: HTTPS and TLS
+HTTPS is normal web traffic wrapped in TLS, which scrambles data so eavesdroppers on the network cannot read it, like a sealed envelope. The padlock shows the connection is encrypted and the site identity was verified, but it does not prove the site is trustworthy or safe.
+Free resource: Cloudflare Learning: What is HTTPS?
+https://www.cloudflare.com/learning/ssl/what-is-https/
+
+💡 TIP OF THE DAY
+Do not trust a site just because it shows a padlock. Check the domain name carefully, use a password manager, and enable multi-factor authentication on important accounts.
+
+Follow Lucky Hackmind for a new brief every morning.
+
+#CyberSecurity #InfoSec #Coinbase #DataBreach #KaliLinux

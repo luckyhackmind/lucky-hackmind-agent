@@ -1,0 +1,20 @@
+🛡️ Daily Cyber Brief · Sun, 27 Dec 2026
+
+📰 Top stories
+1. Coinbase confirms holiday platform exploit: Coinbase says attackers abused a vulnerability in its platform on Christmas Day to take corporate funds. Reports point to more than $86 million in suspicious cryptocurrency withdrawals.
+2. Nexi breach exposes card data from payments: Italian payments group Nexi detected unauthorized access on December 10, 2026. Attackers took payment transaction data, including card details, from a limited number of customers.
+3. Kali Linux 2026.4 adds five tools and GNOME 51: Kali Linux 2026.4 is the final release of the year. It adds five new tools, the GNOME 51 desktop, security updates and better NetHunter support for smartwatches.
+
+🛠️ Tool of the Day: Artex. artex is an open-source, Go-based multi-agent AI system that tests applications and APIs for vulnerabilities and aims to confirm findings with evidence.
+(Authorized use only.)
+
+🎓 Learning Pathway · Day 7: HTTPS and TLS
+HTTPS is normal web traffic wrapped in TLS, which scrambles data so eavesdroppers on the network cannot read it, like a sealed envelope. The padlock shows the connection is encrypted and the site identity was verified, but it does not prove the site is trustworthy or safe.
+Free resource: Cloudflare Learning: What is HTTPS?
+
+💡 Tip: Do not trust a site just because it shows a padlock. Check the domain name carefully, use a password manager, and enable multi-factor authentication on important accounts.
+
+Sources: BleepingComputer, The Hacker News, GitHub
+🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio
+
+#CyberSecurity #InfoSec #Coinbase #DataBreach #KaliLinux #HTTPS #TLS #AISecurity #PenetrationTesting #NetworkSecurity

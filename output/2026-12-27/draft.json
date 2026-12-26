@@ -1,0 +1,212 @@
+{
+  "status": "ready",
+  "date": "2026-12-27",
+  "created_at": "2026-12-26T22:32:17.240980+00:00",
+  "day_number": 7,
+  "drafted_at_index": 6,
+  "news": [
+    {
+      "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+      "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+      "source": "BleepingComputer",
+      "published": "2026-12-26T15:32:34+00:00",
+      "summary": "Cryptocurrency exchange Coinbase has confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate funds, following reports of over $86 million in suspicious cryptocurrency withdrawals. [...]",
+      "category": "news",
+      "weight": 1.15,
+      "cves": [],
+      "in_kev": false,
+      "score": 50.17,
+      "also_covered_by": []
+    },
+    {
+      "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
+      "url": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
+      "source": "The Hacker News",
+      "published": "2026-12-26T08:47:44+00:00",
+      "summary": "Italian payments group Nexi has disclosed that it detected unauthorized access to its systems, allowing the attackers to harvest sensitive payment transaction data from a \"limited number\" of customers. The incident, which it detected on December 10, 2026, allowed unknown attackers to steal certain payment transaction data, including card details. In a small number of cases, the breach also led",
+      "category": "news",
+      "weight": 1.0,
+      "cves": [],
+      "in_kev": false,
+      "score": 25.42,
+      "also_covered_by": []
+    },
+    {
+      "title": "Kali Linux 2026.4 released with 5 new tools, GNOME 51",
+      "url": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/",
+      "source": "BleepingComputer",
+      "published": "2026-12-26T14:31:40+00:00",
+      "summary": "Kali Linux released version 2026.4, its final update of the year, introducing five new hacking tools, the GNOME 51 desktop environment, numerous security updates, and improved Kali NetHunter support for smartwatches. [...]",
+      "category": "news",
+      "weight": 1.15,
+      "cves": [],
+      "in_kev": false,
+      "score": 24.83,
+      "also_covered_by": []
+    }
+  ],
+  "ai": [],
+  "tool": {
+    "name": "artex",
+    "full_name": "failsafe-security/artex",
+    "url": "https://github.com/failsafe-security/artex",
+    "description": "Autonomous multi-agent AI pentester that proves real exploits — the leading audited, source-built English edition of ARTEX with OAST, Repeater & browser tools.",
+    "stars": 1422,
+    "license": "AGPL-3.0",
+    "topics": [
+      "ai-penetration-testing",
+      "ai-security",
+      "api-security",
+      "appsec",
+      "autonomous-agent",
+      "cybersecurity",
+      "devsecops",
+      "ethical-hacking",
+      "mcp",
+      "multi-agent",
+      "offensive-security",
+      "owasp",
+      "penetration-testing",
+      "pentesting",
+      "pentesting-tools",
+      "red-teaming",
+      "security",
+      "security-automation",
+      "security-testing",
+      "security-tools"
+    ],
+    "language": "Go",
+    "created_at": "2026-11-10T12:33:18Z",
+    "pushed_at": "2026-12-16T02:49:01Z",
+    "score": 68.53
+  },
+  "lesson": {
+    "day": 7,
+    "index": 6,
+    "module": "Networking Basics",
+    "title": "HTTPS and TLS",
+    "concept": "How HTTPS uses TLS to encrypt web traffic and what the padlock does and does not prove.",
+    "resource_name": "Cloudflare Learning: What is HTTPS?",
+    "resource_url": "https://www.cloudflare.com/learning/ssl/what-is-https/"
+  },
+  "components": {
+    "news": [
+      {
+        "ref": "N1",
+        "card_title": "Coinbase confirms holiday platform exploit",
+        "summary": "Coinbase says attackers abused a vulnerability in its platform on Christmas Day to take corporate funds. Reports point to more than $86 million in suspicious cryptocurrency withdrawals.",
+        "why_it_matters": "Crypto users should watch official Coinbase updates, enable strong account protection, and stay alert to phishing messages that exploit the news."
+      },
+      {
+        "ref": "N2",
+        "card_title": "Nexi breach exposes card data from payments",
+        "summary": "Italian payments group Nexi detected unauthorized access on December 10, 2026. Attackers took payment transaction data, including card details, from a limited number of customers.",
+        "why_it_matters": "Affected cardholders should check statements for odd charges and follow guidance from their bank or card issuer."
+      },
+      {
+        "ref": "N3",
+        "card_title": "Kali Linux 2026.4 adds five tools and GNOME 51",
+        "summary": "Kali Linux 2026.4 is the final release of the year. It adds five new tools, the GNOME 51 desktop, security updates and better NetHunter support for smartwatches.",
+        "why_it_matters": "Students and defenders using Kali for authorized testing and learning should update to get the latest fixes and tooling."
+      }
+    ],
+    "ai": [],
+    "tool": {
+      "card_title": "artex: AI-driven pentesting agent",
+      "what_it_does": "artex is an open-source, Go-based multi-agent AI system that tests applications and APIs for vulnerabilities and aims to confirm findings with evidence.",
+      "who_its_for": "Security teams and students running authorized penetration tests or learning AI-assisted application security."
+    },
+    "lesson": {
+      "explanation": "HTTPS is normal web traffic wrapped in TLS, which scrambles data so eavesdroppers on the network cannot read it, like a sealed envelope. The padlock shows the connection is encrypted and the site identity was verified, but it does not prove the site is trustworthy or safe."
+    },
+    "tip": "Do not trust a site just because it shows a padlock. Check the domain name carefully, use a password manager, and enable multi-factor authentication on important accounts.",
+    "hashtags": [
+      "#CyberSecurity",
+      "#InfoSec",
+      "#Coinbase",
+      "#DataBreach",
+      "#KaliLinux",
+      "#HTTPS",
+      "#TLS",
+      "#AISecurity",
+      "#PenetrationTesting",
+      "#NetworkSecurity"
+    ],
+    "alt_text": "Daily Lucky Hackmind security digest covering the Coinbase exploit, the Nexi card data breach, Kali Linux 2026.4, the artex AI pentesting tool, and a lesson on HTTPS and TLS."
+  },
+  "posts": {
+    "date": "2026-12-27",
+    "day_number": 7,
+    "facebook": "🛡️ Daily Cyber Brief · Sun, 27 Dec 2026\n\n📰 TOP 3 CYBER NEWS\n\n1. Coinbase confirms holiday platform exploit\nCoinbase says attackers abused a vulnerability in its platform on Christmas Day to take corporate funds. Reports point to more than $86 million in suspicious cryptocurrency withdrawals.\nWhy it matters: Crypto users should watch official Coinbase updates, enable strong account protection, and stay alert to phishing messages that exploit the news.\nSource: BleepingComputer · https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/\n\n2. Nexi breach exposes card data from payments\nItalian payments group Nexi detected unauthorized access on December 10, 2026. Attackers took payment transaction data, including card details, from a limited number of customers.\nWhy it matters: Affected cardholders should check statements for odd charges and follow guidance from their bank or card issuer.\nSource: The Hacker News · https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html\n\n3. Kali Linux 2026.4 adds five tools and GNOME 51\nKali Linux 2026.4 is the final release of the year. It adds five new tools, the GNOME 51 desktop, security updates and better NetHunter support for smartwatches.\nWhy it matters: Students and defenders using Kali for authorized testing and learning should update to get the latest fixes and tooling.\nSource: BleepingComputer · https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/\n\n🛠️ TOOL OF THE DAY: Artex\nartex is an open-source, Go-based multi-agent AI system that tests applications and APIs for vulnerabilities and aims to confirm findings with evidence.\nSecurity teams and students running authorized penetration tests or learning AI-assisted application security.\n1.4k GitHub stars · AGPL-3.0 license · Go\nhttps://github.com/failsafe-security/artex\nFor learning, defence and authorized testing only.\n\n🎓 LEARNING PATHWAY · Day 7: HTTPS and TLS\nHTTPS is normal web traffic wrapped in TLS, which scrambles data so eavesdroppers on the network cannot read it, like a sealed envelope. The padlock shows the connection is encrypted and the site identity was verified, but it does not prove the site is trustworthy or safe.\nFree resource: Cloudflare Learning: What is HTTPS?\nhttps://www.cloudflare.com/learning/ssl/what-is-https/\n\n💡 TIP OF THE DAY\nDo not trust a site just because it shows a padlock. Check the domain name carefully, use a password manager, and enable multi-factor authentication on important accounts.\n\nFollow Lucky Hackmind for a new brief every morning.\n\n#CyberSecurity #InfoSec #Coinbase #DataBreach #KaliLinux",
+    "instagram": "🛡️ Daily Cyber Brief · Sun, 27 Dec 2026\n\n📰 Top stories\n1. Coinbase confirms holiday platform exploit: Coinbase says attackers abused a vulnerability in its platform on Christmas Day to take corporate funds. Reports point to more than $86 million in suspicious cryptocurrency withdrawals.\n2. Nexi breach exposes card data from payments: Italian payments group Nexi detected unauthorized access on December 10, 2026. Attackers took payment transaction data, including card details, from a limited number of customers.\n3. Kali Linux 2026.4 adds five tools and GNOME 51: Kali Linux 2026.4 is the final release of the year. It adds five new tools, the GNOME 51 desktop, security updates and better NetHunter support for smartwatches.\n\n🛠️ Tool of the Day: Artex. artex is an open-source, Go-based multi-agent AI system that tests applications and APIs for vulnerabilities and aims to confirm findings with evidence.\n(Authorized use only.)\n\n🎓 Learning Pathway · Day 7: HTTPS and TLS\nHTTPS is normal web traffic wrapped in TLS, which scrambles data so eavesdroppers on the network cannot read it, like a sealed envelope. The padlock shows the connection is encrypted and the site identity was verified, but it does not prove the site is trustworthy or safe.\nFree resource: Cloudflare Learning: What is HTTPS?\n\n💡 Tip: Do not trust a site just because it shows a padlock. Check the domain name carefully, use a password manager, and enable multi-factor authentication on important accounts.\n\nSources: BleepingComputer, The Hacker News, GitHub\n🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio\n\n#CyberSecurity #InfoSec #Coinbase #DataBreach #KaliLinux #HTTPS #TLS #AISecurity #PenetrationTesting #NetworkSecurity",
+    "linkedin_body": "Daily Cyber Brief | Sun, 27 Dec 2026\n\nTop 3 in cybersecurity today:\n\n1. Coinbase confirms holiday platform exploit\nCoinbase says attackers abused a vulnerability in its platform on Christmas Day to take corporate funds.\nhttps://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/\n\n2. Nexi breach exposes card data from payments\nItalian payments group Nexi detected unauthorized access on December 10, 2026.\nhttps://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html\n\n3. Kali Linux 2026.4 adds five tools and GNOME 51\nKali Linux 2026.4 is the final release of the year.\nhttps://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/\n\nTool of the Day: Artex (1.4k GitHub stars). Authorized use only.\nhttps://github.com/failsafe-security/artex\n\nLearning Pathway, Day 7: HTTPS and TLS\nFree resource: Cloudflare Learning: What is HTTPS? https://www.cloudflare.com/learning/ssl/what-is-https/\n\nTip: Do not trust a site just because it shows a padlock. Check the domain name carefully, use a password manager, and enable multi-factor authentication on important accounts.",
+    "linkedin_hashtags": [
+      "#CyberSecurity",
+      "#InfoSec",
+      "#Coinbase",
+      "#DataBreach",
+      "#KaliLinux"
+    ],
+    "alt_text": "Daily Lucky Hackmind security digest covering the Coinbase exploit, the Nexi card data breach, Kali Linux 2026.4, the artex AI pentesting tool, and a lesson on HTTPS and TLS.",
+    "warnings": []
+  },
+  "image_url": "https://luckyhackmind.github.io/lucky-hackmind-agent/cards/2026-12-27.jpg",
+  "selection": {
+    "news": [
+      {
+        "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+        "source": "BleepingComputer",
+        "score": 50.17,
+        "why": [
+          "source weight 1.15",
+          "exploited signal ['exploited'] (+25)",
+          "widely used software ['Exchange'] (+8)",
+          "recency +5.7"
+        ]
+      },
+      {
+        "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
+        "source": "The Hacker News",
+        "score": 25.42,
+        "why": [
+          "source weight 1",
+          "breach signal ['breach'] (+12)",
+          "recency +3.4"
+        ]
+      },
+      {
+        "title": "Kali Linux 2026.4 released with 5 new tools, GNOME 51",
+        "source": "BleepingComputer",
+        "score": 24.83,
+        "why": [
+          "source weight 1.15",
+          "widely used software ['Linux'] (+8)",
+          "recency +5.3"
+        ]
+      }
+    ],
+    "runner_ups": [
+      {
+        "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+        "source": "BleepingComputer",
+        "score": 17.6
+      },
+      {
+        "title": "[VIRTUAL EVENT] Know Your Attack Surface: Getting Ahead of Cyber Threats",
+        "source": "Dark Reading",
+        "score": 17.5
+      },
+      {
+        "title": "WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data",
+        "source": "The Hacker News",
+        "score": 12.74
+      }
+    ],
+    "candidates": {
+      "news": 6,
+      "ai": 0,
+      "tools": 115
+    }
+  },
+  "feed_errors": []
+}
