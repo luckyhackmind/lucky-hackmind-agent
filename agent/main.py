@@ -29,7 +29,7 @@ from .formatting import PostBundle, build_posts, text_len
 from .image_maker import card_from_components, render_card
 from .models import Lesson, NewsItem, PublishResult, ToolItem
 from .publishers import facebook, instagram, linkedin
-from .research import ResearchResult, run_research
+from .research import ResearchResult, run_research, tool_text_excluded
 from .token_health import run_health
 
 log = logging.getLogger("agent")
@@ -85,8 +85,8 @@ def select(cfg: Config, research: ResearchResult, history: hist.History, now: da
     if cfg.get("content.include_tool", True):
         tcfg = cfg.get("tools_research", {}) or {}
         # re-apply the exclude list too, so tools saved earlier are filtered with today's rules
-        pool = [t for t in research.tools if not any(k.lower() in f"{t.full_name} {t.description} {' '.join(t.topics)}".lower()
-                                                      for k in tcfg.get("exclude_keywords", []))]
+        pool = [t for t in research.tools
+                if not tool_text_excluded(f"{t.full_name} {t.description} {' '.join(t.topics)}", tcfg)]
         tools = [t for t in ranking.rank_tools(pool, now, tcfg) if not history.has_tool(t)]
         tool = tools[0] if tools else None
 

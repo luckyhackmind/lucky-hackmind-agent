@@ -70,3 +70,17 @@ def test_defensive_tools_rank_above_offensive(tool, now):
     blue = tool.__class__(**{**tool.to_dict(), "full_name": "a/blue", "topics": ["blue-team"], "stars": 3000})
     red = tool.__class__(**{**tool.to_dict(), "full_name": "a/red", "topics": ["red-team"], "stars": 3000})
     assert ranking.rank_tools([red, blue], now, tcfg)[0].full_name == "a/blue"
+
+
+def test_new_wordings_of_autonomous_attack_tools_are_blocked():
+    from agent.research import filter_repos
+    tcfg = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text())["tools_research"]
+    base = {"archived": False, "fork": False, "license": {"spdx_id": "AGPL-3.0"}, "stargazers_count": 1400}
+    repos = [
+        dict(base, full_name="failsafe-security/artex", topics=["autonomous-agent", "penetration-testing"],
+             description="Autonomous multi-agent AI pentester that proves real exploits, English edition of ARTEX."),
+        dict(base, full_name="x/agent-redteam", topics=["llm", "red-team"], description="LLM agent that hacks web apps for you"),
+        dict(base, full_name="y/agentic-detections", topics=["blue-team", "detection-engineering"],
+             description="Detection rules for attacks driven by AI agent frameworks (Sigma, KQL, YARA)"),
+    ]
+    assert [t.full_name for t in filter_repos(repos, tcfg)] == ["y/agentic-detections"]

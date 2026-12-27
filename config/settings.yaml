@@ -104,7 +104,12 @@ tools_research:
                      # unofficial re-uploads of other projects (a common way to spread malware)
                      "continuation of", "community continuation", "mirror of", "re-upload", "reupload", "backup of", "unofficial fork", "fork of",
                      # fully autonomous attack agents: not a fit for a beginner-friendly, defensive page
-                     "autonomous penetration", "autonomous pentest", "autonomous hacking", "autonomous red team", "auto-exploit", "auto exploit"]
+                     "autonomous penetration", "autonomous pentest", "autonomous hacking", "autonomous red team", "auto-exploit", "auto exploit",
+                     "artex", "edition of", "proves real exploits"]
+  # A tool is also blocked when it matches one word from EVERY group of a combo,
+  # e.g. "autonomous multi-agent AI pentester" = (autonomous) + (pentest).
+  exclude_combos:
+    - [[autonomous, agentic, multi-agent, "ai agent", "ai-powered", "ai pentester", "llm"], [pentest, penetration, exploit, red-team, "red team", redteam, offensive, hacking, hacker]]
   # Ranking nudges: defensive tools first; offensive tools still allowed (framed as authorized testing only).
   defensive_topics: [blue-team, dfir, siem, detection-engineering, threat-intelligence, threat-hunting, incident-response, forensics, vulnerability-scanner, secrets-detection, devsecops, sast, hardening, security-tools]
   offensive_topics: [red-team, pentest, penetration-testing, exploit, exploitation, c2, offensive-security, bug-bounty]

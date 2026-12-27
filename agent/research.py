@@ -181,9 +181,26 @@ def fetch_kev(cfg: dict[str, Any], since: datetime) -> tuple[set[str], list[News
 # --------------------------------------------------------------------------
 # GitHub security tools
 # --------------------------------------------------------------------------
-def _tool_excluded(repo: dict[str, Any], exclude: list[str]) -> bool:
-    hay = f"{repo.get('full_name', '')} {repo.get('description') or ''} {' '.join(repo.get('topics') or [])}".lower()
-    return any(k.lower() in hay for k in exclude)
+def tool_text_excluded(hay: str, tcfg: dict[str, Any]) -> bool:
+    """True if a tool must never be featured.
+
+    exclude_keywords: any one of them blocks the tool.
+    exclude_combos:   each combo is a list of word groups; the tool is blocked when
+                      every group has a match (e.g. "autonomous" + "pentest"), so a
+                      new wording of the same thing is still caught.
+    """
+    hay = hay.lower()
+    if any(k.lower() in hay for k in tcfg.get("exclude_keywords", [])):
+        return True
+    for combo in tcfg.get("exclude_combos", []):
+        if all(any(w.lower() in hay for w in group) for group in combo):
+            return True
+    return False
+
+
+def _tool_excluded(repo: dict[str, Any], tcfg: dict[str, Any]) -> bool:
+    hay = f"{repo.get('full_name', '')} {repo.get('description') or ''} {' '.join(repo.get('topics') or [])}"
+    return tool_text_excluded(hay, tcfg)
 
 
 def repo_to_tool(repo: dict[str, Any]) -> ToolItem:
@@ -212,7 +229,7 @@ def filter_repos(repos: list[dict[str, Any]], tcfg: dict[str, Any]) -> list[Tool
         seen.add(fn)
         if repo.get("archived") or repo.get("fork") or not (repo.get("description") or "").strip():
             continue
-        if _tool_excluded(repo, tcfg.get("exclude_keywords", [])):
+        if _tool_excluded(repo, tcfg):
             continue
         tool = repo_to_tool(repo)
         if tcfg.get("require_license", True) and tool.license in ("", "NOASSERTION"):
