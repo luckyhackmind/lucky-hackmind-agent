@@ -1,0 +1,180 @@
+{
+  "status": "ready",
+  "date": "2026-12-28",
+  "created_at": "2026-12-27T22:35:51.730447+00:00",
+  "day_number": 8,
+  "drafted_at_index": 7,
+  "news": [
+    {
+      "title": "Vodafone data breach exposes banking details of some UK customers",
+      "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+      "source": "BleepingComputer",
+      "published": "2026-12-27T16:40:59+00:00",
+      "summary": "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information. [...]",
+      "category": "news",
+      "weight": 1.15,
+      "cves": [],
+      "in_kev": false,
+      "score": 29.53,
+      "also_covered_by": []
+    },
+    {
+      "title": "Rogers warns of data breach impacting internet and TV customers",
+      "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
+      "source": "BleepingComputer",
+      "published": "2026-12-27T15:37:46+00:00",
+      "summary": "Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information. [...]",
+      "category": "news",
+      "weight": 1.15,
+      "cves": [],
+      "in_kev": false,
+      "score": 29.18,
+      "also_covered_by": []
+    },
+    {
+      "title": "[VIRTUAL EVENT] Know Your Attack Surface: Getting Ahead of Cyber Threats",
+      "url": "https://www.darkreading.com/events/virtual-event-know-your-attack-surface-getting-ahead-of-cyber-threats",
+      "source": "Dark Reading",
+      "published": "2027-02-09T16:00:00+00:00",
+      "summary": "",
+      "category": "news",
+      "weight": 0.95,
+      "cves": [],
+      "in_kev": false,
+      "score": 17.5,
+      "also_covered_by": []
+    }
+  ],
+  "ai": [],
+  "tool": {
+    "name": "PacketTriage",
+    "full_name": "devzeroo/PacketTriage",
+    "url": "https://github.com/devzeroo/PacketTriage",
+    "description": "See what is wrong with your network, from a PCAP. More than 300 signatures for troubleshooting and DFIR, root cause, investigation graph, world map of the traffic, asset inventory, incident timeline, topology and before/after comparison. Runs entirely in your browser.",
+    "stars": 614,
+    "license": "AGPL-3.0",
+    "topics": [
+      "dfir",
+      "dfir-platform",
+      "dfir-tools",
+      "network-analysis",
+      "networking",
+      "timeline-analysis"
+    ],
+    "language": "JavaScript",
+    "created_at": "2026-12-23T17:13:21Z",
+    "pushed_at": "2026-12-27T17:11:16Z",
+    "score": 70.88
+  },
+  "lesson": {
+    "day": 8,
+    "index": 7,
+    "module": "Networking Basics",
+    "title": "Firewalls",
+    "concept": "What firewalls do, allow/deny rules, and the idea of default-deny.",
+    "resource_name": "Cloudflare Learning: What is a firewall?",
+    "resource_url": "https://www.cloudflare.com/learning/security/what-is-a-firewall/"
+  },
+  "components": {
+    "news": [
+      {
+        "ref": "N1",
+        "card_title": "Vodafone confirms breach hitting UK customers",
+        "summary": "Vodafone says a data breach affected fewer than 25,000 UK customers. The exposed data may include personal details, bank account information and partial payment card details.",
+        "why_it_matters": "Affected customers should watch bank statements and be wary of unexpected calls or messages that mention their account."
+      },
+      {
+        "ref": "N2",
+        "card_title": "Rogers warns customers after internal system breach",
+        "summary": "Canadian telecom company Rogers Communications has told customers that attackers got into an internal system holding customer information. The notice relates to internet and TV customers.",
+        "why_it_matters": "Rogers customers should read the company's notice and stay alert to phishing that uses their account details."
+      },
+      {
+        "ref": "N3",
+        "card_title": "Virtual event: understanding your attack surface",
+        "summary": "Dark Reading lists an upcoming virtual event about attack surfaces and getting ahead of cyber threats. The listing gives no further details.",
+        "why_it_matters": "Knowing which systems are exposed to the internet is a useful first step for defenders of any size."
+      }
+    ],
+    "ai": [],
+    "tool": {
+      "card_title": "PacketTriage: browser-based PCAP triage",
+      "what_it_does": "PacketTriage analyzes a packet capture in your browser, using over 300 signatures to flag network problems and show timelines, asset inventories, topology and investigation graphs.",
+      "who_its_for": "Network troubleshooters, DFIR learners and SOC analysts reviewing captures they are authorized to analyze."
+    },
+    "lesson": {
+      "explanation": "A firewall is a gatekeeper that checks network traffic against allow or deny rules. Think of a building's security desk with a guest list. Default-deny means anything not clearly permitted is blocked, which keeps mistakes and surprises to a minimum."
+    },
+    "tip": "Review your accounts after any breach notice: change reused passwords, turn on multi-factor authentication, and treat unexpected calls or texts about your bank or provider with suspicion.",
+    "hashtags": [
+      "#CyberSecurity",
+      "#DataBreach",
+      "#Telecom",
+      "#Firewall",
+      "#NetworkSecurity",
+      "#DFIR",
+      "#PCAP",
+      "#BlueTeam",
+      "#InfoSec",
+      "#SOC"
+    ],
+    "alt_text": "Daily Lucky Hackmind security roundup covering telecom data breaches at Vodafone and Rogers, the PacketTriage PCAP analysis tool, and a lesson on firewalls."
+  },
+  "posts": {
+    "date": "2026-12-28",
+    "day_number": 8,
+    "facebook": "🛡️ Daily Cyber Brief · Mon, 28 Dec 2026\n\n📰 TOP 3 CYBER NEWS\n\n1. Vodafone confirms breach hitting UK customers\nVodafone says a data breach affected fewer than 25,000 UK customers. The exposed data may include personal details, bank account information and partial payment card details.\nWhy it matters: Affected customers should watch bank statements and be wary of unexpected calls or messages that mention their account.\nSource: BleepingComputer · https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/\n\n2. Rogers warns customers after internal system breach\nCanadian telecom company Rogers Communications has told customers that attackers got into an internal system holding customer information. The notice relates to internet and TV customers.\nWhy it matters: Rogers customers should read the company's notice and stay alert to phishing that uses their account details.\nSource: BleepingComputer · https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/\n\n3. Virtual event: understanding your attack surface\nDark Reading lists an upcoming virtual event about attack surfaces and getting ahead of cyber threats. The listing gives no further details.\nWhy it matters: Knowing which systems are exposed to the internet is a useful first step for defenders of any size.\nSource: Dark Reading · https://www.darkreading.com/events/virtual-event-know-your-attack-surface-getting-ahead-of-cyber-threats\n\n🛠️ TOOL OF THE DAY: PacketTriage\nPacketTriage analyzes a packet capture in your browser, using over 300 signatures to flag network problems and show timelines, asset inventories, topology and investigation graphs.\nNetwork troubleshooters, DFIR learners and SOC analysts reviewing captures they are authorized to analyze.\n614 GitHub stars · AGPL-3.0 license · JavaScript\nhttps://github.com/devzeroo/PacketTriage\nFor learning, defence and authorized testing only.\n\n🎓 LEARNING PATHWAY · Day 8: Firewalls\nA firewall is a gatekeeper that checks network traffic against allow or deny rules. Think of a building's security desk with a guest list. Default-deny means anything not clearly permitted is blocked, which keeps mistakes and surprises to a minimum.\nFree resource: Cloudflare Learning: What is a firewall?\nhttps://www.cloudflare.com/learning/security/what-is-a-firewall/\n\n💡 TIP OF THE DAY\nReview your accounts after any breach notice: change reused passwords, turn on multi-factor authentication, and treat unexpected calls or texts about your bank or provider with suspicion.\n\nFollow Lucky Hackmind for a new brief every morning.\n\n#CyberSecurity #DataBreach #Telecom #Firewall #NetworkSecurity",
+    "instagram": "🛡️ Daily Cyber Brief · Mon, 28 Dec 2026\n\n📰 Top stories\n1. Vodafone confirms breach hitting UK customers: Vodafone says a data breach affected fewer than 25,000 UK customers. The exposed data may include personal details, bank account information and partial payment card details.\n2. Rogers warns customers after internal system breach: Canadian telecom company Rogers Communications has told customers that attackers got into an internal system holding customer information. The notice relates to internet and TV customers.\n3. Virtual event: understanding your attack surface: Dark Reading lists an upcoming virtual event about attack surfaces and getting ahead of cyber threats. The listing gives no further details.\n\n🛠️ Tool of the Day: PacketTriage. PacketTriage analyzes a packet capture in your browser, using over 300 signatures to flag network problems and show timelines, asset inventories, topology and investigation graphs.\n(Authorized use only.)\n\n🎓 Learning Pathway · Day 8: Firewalls\nA firewall is a gatekeeper that checks network traffic against allow or deny rules. Think of a building's security desk with a guest list. Default-deny means anything not clearly permitted is blocked, which keeps mistakes and surprises to a minimum.\nFree resource: Cloudflare Learning: What is a firewall?\n\n💡 Tip: Review your accounts after any breach notice: change reused passwords, turn on multi-factor authentication, and treat unexpected calls or texts about your bank or provider with suspicion.\n\nSources: BleepingComputer, Dark Reading, GitHub\n🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio\n\n#CyberSecurity #DataBreach #Telecom #Firewall #NetworkSecurity #DFIR #PCAP #BlueTeam #InfoSec #SOC",
+    "linkedin_body": "Daily Cyber Brief | Mon, 28 Dec 2026\n\nTop 3 in cybersecurity today:\n\n1. Vodafone confirms breach hitting UK customers\nVodafone says a data breach affected fewer than 25,000 UK customers.\nhttps://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/\n\n2. Rogers warns customers after internal system breach\nCanadian telecom company Rogers Communications has told customers that attackers got into an internal system holding customer information.\nhttps://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/\n\n3. Virtual event: understanding your attack surface\nDark Reading lists an upcoming virtual event about attack surfaces and getting ahead of cyber threats.\nhttps://www.darkreading.com/events/virtual-event-know-your-attack-surface-getting-ahead-of-cyber-threats\n\nTool of the Day: PacketTriage (614 GitHub stars). Authorized use only.\nhttps://github.com/devzeroo/PacketTriage\n\nLearning Pathway, Day 8: Firewalls\nFree resource: https://www.cloudflare.com/learning/security/what-is-a-firewall/\n\nTip: Review your accounts after any breach notice: change reused passwords, turn on multi-factor authentication, and treat unexpected calls or texts about your bank or provider with suspicion.",
+    "linkedin_hashtags": [
+      "#CyberSecurity",
+      "#DataBreach",
+      "#Telecom",
+      "#Firewall",
+      "#NetworkSecurity"
+    ],
+    "alt_text": "Daily Lucky Hackmind security roundup covering telecom data breaches at Vodafone and Rogers, the PacketTriage PCAP analysis tool, and a lesson on firewalls.",
+    "warnings": []
+  },
+  "image_url": "https://luckyhackmind.github.io/lucky-hackmind-agent/cards/2026-12-28.jpg",
+  "selection": {
+    "news": [
+      {
+        "title": "Vodafone data breach exposes banking details of some UK customers",
+        "source": "BleepingComputer",
+        "score": 29.53,
+        "why": [
+          "source weight 1.15",
+          "breach signal ['breach'] (+12)",
+          "recency +6.0"
+        ]
+      },
+      {
+        "title": "Rogers warns of data breach impacting internet and TV customers",
+        "source": "BleepingComputer",
+        "score": 29.18,
+        "why": [
+          "source weight 1.15",
+          "breach signal ['breach'] (+12)",
+          "recency +5.7"
+        ]
+      },
+      {
+        "title": "[VIRTUAL EVENT] Know Your Attack Surface: Getting Ahead of Cyber Threats",
+        "source": "Dark Reading",
+        "score": 17.5,
+        "why": [
+          "source weight 0.95",
+          "recency +8.0"
+        ]
+      }
+    ],
+    "runner_ups": [],
+    "candidates": {
+      "news": 3,
+      "ai": 0,
+      "tools": 93
+    }
+  },
+  "feed_errors": []
+}

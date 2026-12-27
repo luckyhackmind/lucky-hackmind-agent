@@ -1,0 +1,25 @@
+Daily Cyber Brief | Mon, 28 Dec 2026
+
+Top 3 in cybersecurity today:
+
+1. Vodafone confirms breach hitting UK customers
+Vodafone says a data breach affected fewer than 25,000 UK customers.
+https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/
+
+2. Rogers warns customers after internal system breach
+Canadian telecom company Rogers Communications has told customers that attackers got into an internal system holding customer information.
+https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/
+
+3. Virtual event: understanding your attack surface
+Dark Reading lists an upcoming virtual event about attack surfaces and getting ahead of cyber threats.
+https://www.darkreading.com/events/virtual-event-know-your-attack-surface-getting-ahead-of-cyber-threats
+
+Tool of the Day: PacketTriage (614 GitHub stars). Authorized use only.
+https://github.com/devzeroo/PacketTriage
+
+Learning Pathway, Day 8: Firewalls
+Free resource: https://www.cloudflare.com/learning/security/what-is-a-firewall/
+
+Tip: Review your accounts after any breach notice: change reused passwords, turn on multi-factor authentication, and treat unexpected calls or texts about your bank or provider with suspicion.
+
+#CyberSecurity #DataBreach #Telecom #Firewall #NetworkSecurity

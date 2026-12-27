@@ -1,0 +1,20 @@
+🛡️ Daily Cyber Brief · Mon, 28 Dec 2026
+
+📰 Top stories
+1. Vodafone confirms breach hitting UK customers: Vodafone says a data breach affected fewer than 25,000 UK customers. The exposed data may include personal details, bank account information and partial payment card details.
+2. Rogers warns customers after internal system breach: Canadian telecom company Rogers Communications has told customers that attackers got into an internal system holding customer information. The notice relates to internet and TV customers.
+3. Virtual event: understanding your attack surface: Dark Reading lists an upcoming virtual event about attack surfaces and getting ahead of cyber threats. The listing gives no further details.
+
+🛠️ Tool of the Day: PacketTriage. PacketTriage analyzes a packet capture in your browser, using over 300 signatures to flag network problems and show timelines, asset inventories, topology and investigation graphs.
+(Authorized use only.)
+
+🎓 Learning Pathway · Day 8: Firewalls
+A firewall is a gatekeeper that checks network traffic against allow or deny rules. Think of a building's security desk with a guest list. Default-deny means anything not clearly permitted is blocked, which keeps mistakes and surprises to a minimum.
+Free resource: Cloudflare Learning: What is a firewall?
+
+💡 Tip: Review your accounts after any breach notice: change reused passwords, turn on multi-factor authentication, and treat unexpected calls or texts about your bank or provider with suspicion.
+
+Sources: BleepingComputer, Dark Reading, GitHub
+🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio
+
+#CyberSecurity #DataBreach #Telecom #Firewall #NetworkSecurity #DFIR #PCAP #BlueTeam #InfoSec #SOC
