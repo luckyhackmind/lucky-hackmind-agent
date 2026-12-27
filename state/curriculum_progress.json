@@ -1,5 +1,5 @@
 {
-  "next_index": 6,
+  "next_index": 7,
   "cycle": 1,
   "history": [
     {
@@ -31,6 +31,11 @@
       "date": "2026-12-25",
       "day": 6,
       "title": "Ports and protocols"
+    },
+    {
+      "date": "2026-12-27",
+      "day": 7,
+      "title": "HTTPS and TLS"
     }
   ]
 }

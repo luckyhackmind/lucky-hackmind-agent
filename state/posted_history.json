@@ -272,6 +272,40 @@
       "key": "zuhairhalawa/idorbite",
       "url": "https://github.com/zuhairhalawa/idorbite",
       "title": "zuhairhalawa/idorbite"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-27",
+      "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+      "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+      "url_norm": "https://bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals",
+      "cves": [],
+      "source": "BleepingComputer"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-27",
+      "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
+      "url": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
+      "url_norm": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
+      "cves": [],
+      "source": "The Hacker News"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-27",
+      "title": "Kali Linux 2026.4 released with 5 new tools, GNOME 51",
+      "url": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/",
+      "url_norm": "https://bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51",
+      "cves": [],
+      "source": "BleepingComputer"
+    },
+    {
+      "type": "tool",
+      "date": "2026-12-27",
+      "key": "failsafe-security/artex",
+      "url": "https://github.com/failsafe-security/artex",
+      "title": "failsafe-security/artex"
     }
   ]
 }
