@@ -1,0 +1,64 @@
+# One-off video post (Reel on Facebook + Instagram, video on LinkedIn).
+#
+# Start it from Actions -> "Post a video" -> Run workflow, with the folder name
+# under output/videos/ (it must contain video.mp4 and post.json).
+# The publish job waits in the "publish-approval" environment until you approve.
+# Platforms that already have the video (published.json) are skipped on re-runs.
+
+name: Post a video
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Folder under output/videos/"
+        required: true
+        default: "2026-12-29-firewall-explainer"
+      dry_run:
+        description: "Dry run (check only, never post)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+env:
+  DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: publish-approval
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Publish the video
+        run: python -m agent.main video --slug "${{ inputs.slug }}"
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          LINKEDIN_PERSON_URN: ${{ secrets.LINKEDIN_PERSON_URN }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+
+      - name: Commit the publish log
+        if: always()
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output/videos || true
+          git diff --cached --quiet || git commit -m "video published: ${{ inputs.slug }}"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

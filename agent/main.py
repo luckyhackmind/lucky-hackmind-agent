@@ -385,6 +385,65 @@ def cmd_health(cfg: Config, args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_video(cfg: Config, args: argparse.Namespace) -> int:
+    """Publish a one-off video from output/videos/<slug>/ (video.mp4 + post.json).
+
+    Platforms already posted (published.json) are skipped, so a re-run never
+    posts the same video twice. Daily history and lesson progress are untouched.
+    """
+    folder = cfg.output_dir / "videos" / args.slug
+    video, meta_path = folder / "video.mp4", folder / "post.json"
+    if not video.exists() or not meta_path.exists():
+        log.error("need %s and %s", video, meta_path)
+        return 1
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    log_path = folder / "published.json"
+    prior = json.loads(log_path.read_text(encoding="utf-8")) if log_path.exists() else {}
+    done = {r["platform"] for r in prior.get("results", []) if r.get("ok") and not r.get("skipped")}
+    platforms = [p for p in ("facebook", "instagram", "linkedin") if cfg.platform_enabled(p)]
+    now = datetime.now(timezone.utc)
+    results: list[PublishResult] = []
+    if cfg.dry_run:
+        log.info("DRY_RUN=true: not publishing the video in %s", folder)
+        results = [PublishResult(p, True, skipped=True, error="dry run") for p in platforms]
+    else:
+        graph_v = cfg.get("apis.graph_api_version", "v27.0")
+        meta_token = cfg.secret("META_ACCESS_TOKEN")
+        for p in platforms:
+            if p in done:
+                log.info("%s already has this video; skipping", p)
+                continue
+            if p == "facebook":
+                results.append(facebook.publish_reel(
+                    graph_version=graph_v, page_id=cfg.secret("META_PAGE_ID") or "", video_path=video,
+                    description=meta["facebook"], title=meta.get("title", ""), user_token=meta_token,
+                    page_token=cfg.secret("META_PAGE_ACCESS_TOKEN")))
+            elif p == "instagram":
+                results.append(instagram.publish_reel(
+                    graph_version=graph_v, ig_user_id=cfg.secret("META_IG_USER_ID") or "", token=meta_token,
+                    caption=meta["instagram"], video_path=video, thumb_offset_ms=meta.get("cover_ms")))
+            elif p == "linkedin":
+                results.append(linkedin.publish_video(
+                    token=cfg.secret("LINKEDIN_ACCESS_TOKEN"), person_urn=cfg.secret("LINKEDIN_PERSON_URN"),
+                    version=cfg.get("apis.linkedin_version", "202611"), body=meta["linkedin"],
+                    hashtags=meta.get("linkedin_hashtags", []), video_path=video, title=meta.get("title", "")))
+    merged = [r for r in prior.get("results", []) if r.get("platform") in done] + [r.to_dict() for r in results]
+    write_json(log_path, {"slug": args.slug, "dry_run": cfg.dry_run, "published_at": now.isoformat(), "results": merged})
+    for r in results:
+        log.info("%-9s ok=%s %s %s", r.platform, r.ok, r.url or r.post_id, r.error)
+    failed = [r for r in results if not r.ok]
+    live_ok = [r for r in results if r.ok and not r.skipped]
+    if failed:
+        notify.send_email(
+            f"[{brand(cfg)}] Video posting problem on {', '.join(r.platform for r in failed)}",
+            "\n".join(f"{r.platform}: FAILED\n  {r.error}\n" for r in failed) +
+            "\n" + "\n".join(f"{r.platform}: ok {r.url}" for r in live_ok) + f"\n\n{notify.run_link()}")
+    elif live_ok:
+        notify.send_email(f"[{brand(cfg)}] Video posted",
+                          "\n".join(f"{r.platform}: {r.url or r.post_id}" for r in live_ok))
+    return 0 if (not failed or live_ok) else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)-7s %(name)s: %(message)s")
     p = argparse.ArgumentParser(prog="agent")
@@ -397,6 +456,8 @@ def main(argv: list[str] | None = None) -> int:
             sp.add_argument("--fixture", help="use saved research JSON instead of live research (testing)")
             sp.add_argument("--components", help="use a saved components JSON instead of calling Claude (testing); "
                                                   "it still goes through the fact checker")
+    vp = sub.add_parser("video", help="publish a one-off video from output/videos/<slug>/")
+    vp.add_argument("--slug", required=True)
     args = p.parse_args(argv)
     cfg = load_config()
     log.info("mode: %s, approval: %s", "DRY RUN" if cfg.dry_run else "LIVE", cfg.approval_mode)
@@ -406,6 +467,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_publish(cfg, args)
     if args.cmd == "health":
         return cmd_health(cfg, args)
+    if args.cmd == "video":
+        return cmd_video(cfg, args)
     rc = cmd_draft(cfg, args)
     if rc:
         return rc
