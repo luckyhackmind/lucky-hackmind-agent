@@ -2,19 +2,19 @@ Daily Cyber Brief | Tue, 29 Dec 2026
 
 Top 3 in cybersecurity today:
 
-1. PaperCut zero-days exploited in AI-assisted attacks
-Attackers are reportedly using AI assistance to exploit previously unknown flaws in PaperCut NG/MF print management software.
-https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/
+1. SonicWall SMA1000 flaw added to CISA KEV list
+CISA added a SonicWall SMA1000 management console flaw to its list of exploited vulnerabilities.
+https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152654
 
-2. Mistral AI breach: customers told to rotate credentials
-Mistral AI told customers that attackers got into their Vibe sandboxes in early November.
-https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/
+2. Rocket Terminal Emulator flaw now actively exploited
+CISA listed a missing authentication issue in Rocket Terminal Emulator Web Edition.
+https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155261
 
-3. French law firm confirms ransomware-linked cyberattack
-A prominent French law firm, whose clients have included Pavel Durov and Nicolas Sarkozy, confirmed a cyberattack over the weekend after a ransomware group claimed responsibility.
-https://therecord.media/france-cyberattack-ransomware-anubis
+3. Weekly recap: attackers often enter via trusted tools
+The Hacker News weekly recap highlights incidents where the entry point was an unexpected tool, such as a code-checking utility for web pages or a developer build-monitoring tool, alongside email theft aimed at bank details.
+https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html
 
-AI update: AI chip export bill to become law without signature
+AI update: AI chip export bill to become law unsigned
 https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act
 
 Tool of the Day: Shirudo (3.0k GitHub stars). Authorized use only.
@@ -23,4 +23,4 @@ https://github.com/shirudo-dev/shirudo
 Learning Pathway, Day 9: VPNs
 Free resource: https://www.cloudflare.com/learning/access-management/what-is-a-vpn/
 
-#CyberSecurity #InfoSec #ZeroDay #PatchManagement #Ransomware
+#CyberSecurity #InfoSec #CISA #KEV #VulnerabilityManagement

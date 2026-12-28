@@ -1,17 +1,17 @@
 {
   "title": "Daily Cyber Brief · Tuesday, 29 December",
-  "facebook": "🎬 Today's cyber brief in one short video · Tuesday, 29 December\n\n📰 Top stories\n1. PaperCut zero-days exploited in AI-assisted attacks\n2. Mistral AI breach: customers told to rotate credentials\n3. French law firm confirms ransomware-linked cyberattack\n\n🎓 Learning Pathway Day 9: VPNs\n\n🛠️ Tool of the Day: shirudo (authorized use only)\n\n💡 Keep internet-facing software, such as VPNs and print servers, patched promptly, and turn on multi-factor authentication so a stolen password alone cannot open the door.\n\n🔗 Sources\n• SecurityWeek: https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/\n• BleepingComputer: https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/\n• The Record: https://therecord.media/france-cyberattack-ransomware-anubis\n• shirudo: https://github.com/shirudo-dev/shirudo\n• Cloudflare Learning: What is a VPN?: https://www.cloudflare.com/learning/access-management/what-is-a-vpn/\n\nFollow Lucky Hackmind for a new cyber lesson every day.\n\n#CyberSecurity #InfoSec #ZeroDay #PatchManagement #Ransomware",
-  "instagram": "🎬 Today's cyber brief in one short video · Tuesday, 29 December\n\n📰 Top stories\n1. PaperCut zero-days exploited in AI-assisted attacks\n2. Mistral AI breach: customers told to rotate credentials\n3. French law firm confirms ransomware-linked cyberattack\n\n🎓 Learning Pathway Day 9: VPNs\n\n🛠️ Tool of the Day: shirudo (authorized use only)\n\n💡 Keep internet-facing software, such as VPNs and print servers, patched promptly, and turn on multi-factor authentication so a stolen password alone cannot open the door.\n\nSources: BleepingComputer, SecurityWeek, The Record, shirudo\n🔗 Source links are in today's post on our Facebook page (Lucky Hackmind)\n\nFollow Lucky Hackmind for a new cyber lesson every day.\n\n#CyberSecurity #InfoSec #ZeroDay #PatchManagement #Ransomware #AISecurity #DataBreach #eBPF #VPN #BlueTeam",
-  "linkedin": "Today's cyber brief in one short video (Tuesday, 29 December).\n\nTop stories:\n1. PaperCut zero-days exploited in AI-assisted attacks\n2. Mistral AI breach: customers told to rotate credentials\n3. French law firm confirms ransomware-linked cyberattack\n\n🎓 Learning Pathway Day 9: VPNs\n\n🛠️ Tool of the Day: shirudo (authorized use only)\n\n💡 Keep internet-facing software, such as VPNs and print servers, patched promptly, and turn on multi-factor authentication so a stolen password alone cannot open the door.\n\nSources:\n• SecurityWeek: https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/\n• BleepingComputer: https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/\n• The Record: https://therecord.media/france-cyberattack-ransomware-anubis\n• shirudo: https://github.com/shirudo-dev/shirudo\n• Cloudflare Learning: What is a VPN?: https://www.cloudflare.com/learning/access-management/what-is-a-vpn/\n\nFollow along for a new lesson every day.",
+  "facebook": "🎬 Today's cyber brief in one short video · Tuesday, 29 December\n\n📰 Top stories\n1. SonicWall SMA1000 flaw added to CISA KEV list\n2. Rocket Terminal Emulator flaw now actively exploited\n3. Weekly recap: attackers often enter via trusted tools\n\n🎓 Learning Pathway Day 9: VPNs\n\n🛠️ Tool of the Day: shirudo (authorized use only)\n\n💡 Keep remote-access gear such as VPNs and admin consoles patched, restrict management interfaces to trusted networks, and enable multi-factor authentication wherever possible.\n\n🔗 Sources\n• CISA KEV: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152654\n• CISA KEV: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155261\n• The Hacker News: https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html\n• shirudo: https://github.com/shirudo-dev/shirudo\n• Cloudflare Learning: What is a VPN?: https://www.cloudflare.com/learning/access-management/what-is-a-vpn/\n\nFollow Lucky Hackmind for a new cyber lesson every day.\n\n#CyberSecurity #InfoSec #CISA #KEV #VulnerabilityManagement",
+  "instagram": "🎬 Today's cyber brief in one short video · Tuesday, 29 December\n\n📰 Top stories\n1. SonicWall SMA1000 flaw added to CISA KEV list\n2. Rocket Terminal Emulator flaw now actively exploited\n3. Weekly recap: attackers often enter via trusted tools\n\n🎓 Learning Pathway Day 9: VPNs\n\n🛠️ Tool of the Day: shirudo (authorized use only)\n\n💡 Keep remote-access gear such as VPNs and admin consoles patched, restrict management interfaces to trusted networks, and enable multi-factor authentication wherever possible.\n\nSources: CISA KEV, The Hacker News, shirudo\n🔗 Source links are in today's post on our Facebook page (Lucky Hackmind)\n\nFollow Lucky Hackmind for a new cyber lesson every day.\n\n#CyberSecurity #InfoSec #CISA #KEV #VulnerabilityManagement #SonicWall #VPN #AI #eBPF #BlueTeam",
+  "linkedin": "Today's cyber brief in one short video (Tuesday, 29 December).\n\nTop stories:\n1. SonicWall SMA1000 flaw added to CISA KEV list\n2. Rocket Terminal Emulator flaw now actively exploited\n3. Weekly recap: attackers often enter via trusted tools\n\n🎓 Learning Pathway Day 9: VPNs\n\n🛠️ Tool of the Day: shirudo (authorized use only)\n\n💡 Keep remote-access gear such as VPNs and admin consoles patched, restrict management interfaces to trusted networks, and enable multi-factor authentication wherever possible.\n\nSources:\n• CISA KEV: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152654\n• CISA KEV: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155261\n• The Hacker News: https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html\n• shirudo: https://github.com/shirudo-dev/shirudo\n• Cloudflare Learning: What is a VPN?: https://www.cloudflare.com/learning/access-management/what-is-a-vpn/\n\nFollow along for a new lesson every day.",
   "linkedin_hashtags": [
     "#CyberSecurity",
     "#InfoSec",
-    "#ZeroDay",
-    "#PatchManagement",
-    "#Ransomware"
+    "#CISA",
+    "#KEV",
+    "#VulnerabilityManagement"
   ],
   "cover_ms": 1500,
-  "duration": 62.33,
+  "duration": 66.2,
   "level": 2,
   "scenes": [
     {
@@ -21,23 +21,23 @@
     },
     {
       "kind": "news",
-      "voice": "First, PaperCut zero-days exploited in AI-assisted attacks.",
-      "seconds": 5.03
+      "voice": "First, SonicWall SMA1000 flaw added to CISA KEV list.",
+      "seconds": 6.0
     },
     {
       "kind": "news",
-      "voice": "Second, Mistral AI breach: customers told to rotate credentials.",
-      "seconds": 5.47
+      "voice": "Second, Rocket Terminal Emulator flaw now actively exploited.",
+      "seconds": 6.0
     },
     {
       "kind": "news",
-      "voice": "Third, French law firm confirms ransomware-linked cyberattack.",
-      "seconds": 4.57
+      "voice": "Third, Weekly recap: attackers often enter via trusted tools.",
+      "seconds": 6.0
     },
     {
       "kind": "lesson",
-      "voice": "Today's lesson: VPNs. A VPN creates an encrypted tunnel between your device and another network, like a sealed pipe through a public road. It hides traffic from local snoops, but it does not stop malware, phishing or tracking by sites you log into.",
-      "seconds": 16.67
+      "voice": "Today's lesson: VPNs. A VPN creates an encrypted tunnel between your device and another network, like a sealed pipe through a public street. It protects traffic from snooping on untrusted networks, but it does not stop malware, phishing or make you anonymous.",
+      "seconds": 17.23
     },
     {
       "kind": "tool",
@@ -46,8 +46,8 @@
     },
     {
       "kind": "tip",
-      "voice": "Today's tip. Keep internet-facing software, such as VPNs and print servers, patched promptly, and turn on multi-factor authentication so a stolen password alone cannot open the door.",
-      "seconds": 13.23
+      "voice": "Today's tip. Keep remote-access gear such as VPNs and admin consoles patched, restrict management interfaces to trusted networks, and enable multi-factor authentication wherever possible.",
+      "seconds": 13.6
     },
     {
       "kind": "outro",

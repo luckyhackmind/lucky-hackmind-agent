@@ -1,22 +1,22 @@
 🛡️ Daily Cyber Brief · Tue, 29 Dec 2026
 
 📰 Top stories
-1. PaperCut zero-days exploited in AI-assisted attacks: Attackers are reportedly using AI assistance to exploit previously unknown flaws in PaperCut NG/MF print management software. The vendor advises taking servers off the internet until patches arrive on December 28.
-2. Mistral AI breach: customers told to rotate credentials: Mistral AI told customers that attackers got into their Vibe sandboxes in early November. The company is asking affected users to change their credentials.
-3. French law firm confirms ransomware-linked cyberattack: A prominent French law firm, whose clients have included Pavel Durov and Nicolas Sarkozy, confirmed a cyberattack over the weekend after a ransomware group claimed responsibility.
+1. SonicWall SMA1000 flaw added to CISA KEV list: CISA added a SonicWall SMA1000 management console flaw to its list of exploited vulnerabilities. An unauthenticated remote attacker who can reach the management interface could read configuration and change security settings.
+2. Rocket Terminal Emulator flaw now actively exploited: CISA listed a missing authentication issue in Rocket Terminal Emulator Web Edition. An unauthenticated remote attacker could use the application as a relay to open network connections to systems it can reach, including normally unreachable ones.
+3. Weekly recap: attackers often enter via trusted tools: The Hacker News weekly recap highlights incidents where the entry point was an unexpected tool, such as a code-checking utility for web pages or a developer build-monitoring tool, alongside email theft aimed at bank details.
 
-🤖 AI update: AI chip export bill to become law without signature. President Trump says he will not sign a bill restricting China's access to advanced AI chips, but will let it become law.
+🤖 AI update: AI chip export bill to become law unsigned. President Trump said he will not sign a bill restricting China's access to advanced AI chips, but he will let it become law.
 
-🛠️ Tool of the Day: Shirudo. Shirudo is an open-source security platform written in C that uses eBPF to observe and protect Linux systems at the kernel level, with live-patching and LSM topics.
+🛠️ Tool of the Day: Shirudo. Shirudo is an open-source, C-based security platform that uses eBPF in the Linux kernel, with topics covering observability, LSM hooks and live patching.
 (Authorized use only.)
 
 🎓 Learning Pathway · Day 9: VPNs
-A VPN creates an encrypted tunnel between your device and another network, like a sealed pipe through a public road. It hides traffic from local snoops, but it does not stop malware, phishing or tracking by sites you log into. Companies use VPNs so remote staff can reach internal systems safely.
+A VPN creates an encrypted tunnel between your device and another network, like a sealed pipe through a public street. It protects traffic from snooping on untrusted networks, but it does not stop malware, phishing or make you anonymous. Companies use VPNs so staff can reach internal systems remotely.
 Free resource: Cloudflare Learning: What is a VPN?
 
-💡 Tip: Keep internet-facing software, such as VPNs and print servers, patched promptly, and turn on multi-factor authentication so a stolen password alone cannot open the door.
+💡 Tip: Keep remote-access gear such as VPNs and admin consoles patched, restrict management interfaces to trusted networks, and enable multi-factor authentication wherever possible.
 
-Sources: SecurityWeek, BleepingComputer, The Record, The Verge (AI), GitHub
+Sources: CISA KEV, The Hacker News, The Verge (AI), GitHub
 🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio
 
-#CyberSecurity #InfoSec #ZeroDay #PatchManagement #Ransomware #AISecurity #DataBreach #eBPF #VPN #BlueTeam
+#CyberSecurity #InfoSec #CISA #KEV #VulnerabilityManagement #SonicWall #VPN #AI #eBPF #BlueTeam

@@ -1,47 +1,55 @@
 {
   "status": "ready",
   "date": "2026-12-29",
-  "created_at": "2026-12-28T17:40:55.509478+00:00",
+  "created_at": "2026-12-28T22:42:15.539494+00:00",
   "day_number": 9,
   "drafted_at_index": 8,
   "news": [
     {
-      "title": "PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks",
-      "url": "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/",
-      "source": "SecurityWeek",
-      "published": "2026-12-28T07:27:09+00:00",
-      "summary": "PaperCut recommends disconnecting servers from the internet until patches are released on December 28. The post PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks appeared first on SecurityWeek .",
+      "title": "CISA adds CVE-2026-152654 (SonicWall SMA1000 Appliances) to Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152654",
+      "source": "CISA KEV",
+      "published": "2026-12-28T00:00:00+00:00",
+      "summary": "SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability. SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability. A remote unauthenticated attacker with access to the management interface can read appliance configuration and modify security-relevant settings; when SSH is reachable, exploitation may enable takeover of the underlying operating system. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Tri",
+      "category": "kev",
+      "weight": 1.25,
+      "cves": [
+        "CVE-2026-152654",
+        "CVE-2026-139968",
+        "CVE-2026-155261"
+      ],
+      "in_kev": true,
+      "score": 83.93,
+      "also_covered_by": [
+        "CISA Advisories"
+      ]
+    },
+    {
+      "title": "CISA adds CVE-2026-155261 (Rocket Software Rocket Terminal Emulator) to Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155261",
+      "source": "CISA KEV",
+      "published": "2026-12-28T00:00:00+00:00",
+      "summary": "Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability. Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) contains a missing authentication for critical function vulnerability that could allow a remote, unauthenticated attacker to use the vulnerable application as a proxy to establish TCP connections via WebSocket to any address accessible by the application, including otherwise unreachable networks and hosts. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requiremen",
+      "category": "kev",
+      "weight": 1.25,
+      "cves": [
+        "CVE-2026-155261"
+      ],
+      "in_kev": true,
+      "score": 71.93,
+      "also_covered_by": []
+    },
+    {
+      "title": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More",
+      "url": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
+      "source": "The Hacker News",
+      "published": "2026-12-28T17:00:39+00:00",
+      "summary": "Cover up the first half of a few stories this week and try to guess how the attackers got in. Someone's been digging through the board's emails for bank details. Would you have guessed a bug in the tool that checks the code on web pages? Or that a break-in that reached customers' databases started with a tool developers use to keep an eye on software builds? It works the other way around, too.",
       "category": "news",
       "weight": 1.0,
       "cves": [],
       "in_kev": false,
-      "score": 39.59,
-      "also_covered_by": []
-    },
-    {
-      "title": "Mistral AI discloses breach, asks users to rotate credentials",
-      "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
-      "source": "BleepingComputer",
-      "published": "2026-12-28T15:45:22+00:00",
-      "summary": "Paris-based artificial intelligence (AI) company Mistral AI notified customers of a security breach after attackers accessed their Vibe sandboxes in early November. [...]",
-      "category": "news",
-      "weight": 1.15,
-      "cves": [],
-      "in_kev": false,
-      "score": 30.86,
-      "also_covered_by": []
-    },
-    {
-      "title": "French law firm whose clients include Telegram’s Durov confirms cyberattack",
-      "url": "https://therecord.media/france-cyberattack-ransomware-anubis",
-      "source": "The Record",
-      "published": "2026-12-28T14:45:00+00:00",
-      "summary": "A prominent French law firm whose clients have included Telegram founder Pavel Durov and former French President Nicolas Sarkozy confirmed over the weekend that it was hit by a cyberattack after a ransomware group claimed responsibility for the incident.",
-      "category": "news",
-      "weight": 1.1,
-      "cves": [],
-      "in_kev": false,
-      "score": 30.02,
+      "score": 53.1,
       "also_covered_by": []
     }
   ],
@@ -56,7 +64,7 @@
       "weight": 1.0,
       "cves": [],
       "in_kev": false,
-      "score": 17.18,
+      "score": 15.51,
       "also_covered_by": []
     }
   ],
@@ -93,133 +101,140 @@
     "news": [
       {
         "ref": "N1",
-        "card_title": "PaperCut zero-days exploited in AI-assisted attacks",
-        "summary": "Attackers are reportedly using AI assistance to exploit previously unknown flaws in PaperCut NG/MF print management software. The vendor advises taking servers off the internet until patches arrive on December 28.",
-        "why_it_matters": "PaperCut administrators should isolate exposed servers, apply the vendor's patches as soon as they are available, and review systems for signs of compromise."
+        "card_title": "SonicWall SMA1000 flaw added to CISA KEV list",
+        "summary": "CISA added a SonicWall SMA1000 management console flaw to its list of exploited vulnerabilities. An unauthenticated remote attacker who can reach the management interface could read configuration and change security settings.",
+        "why_it_matters": "Organizations running SMA1000 should follow vendor mitigation guidance and keep the management interface away from untrusted networks."
       },
       {
         "ref": "N2",
-        "card_title": "Mistral AI breach: customers told to rotate credentials",
-        "summary": "Mistral AI told customers that attackers got into their Vibe sandboxes in early November. The company is asking affected users to change their credentials.",
-        "why_it_matters": "Mistral customers should rotate any keys or passwords used in those sandboxes and check their logs for unusual activity."
+        "card_title": "Rocket Terminal Emulator flaw now actively exploited",
+        "summary": "CISA listed a missing authentication issue in Rocket Terminal Emulator Web Edition. An unauthenticated remote attacker could use the application as a relay to open network connections to systems it can reach, including normally unreachable ones.",
+        "why_it_matters": "Teams using RTE Web should apply vendor mitigations promptly and review which internal networks the application can reach."
       },
       {
         "ref": "N3",
-        "card_title": "French law firm confirms ransomware-linked cyberattack",
-        "summary": "A prominent French law firm, whose clients have included Pavel Durov and Nicolas Sarkozy, confirmed a cyberattack over the weekend after a ransomware group claimed responsibility.",
-        "why_it_matters": "Firms holding sensitive client data are attractive targets; they should keep offline backups, limit access, and rehearse incident response plans."
+        "card_title": "Weekly recap: attackers often enter via trusted tools",
+        "summary": "The Hacker News weekly recap highlights incidents where the entry point was an unexpected tool, such as a code-checking utility for web pages or a developer build-monitoring tool, alongside email theft aimed at bank details.",
+        "why_it_matters": "Security and developer tools are part of your attack surface, so keep them patched, monitored and tightly access-controlled."
       }
     ],
     "ai": [
       {
         "ref": "A1",
-        "card_title": "AI chip export bill to become law without signature",
-        "summary": "President Trump says he will not sign a bill restricting China's access to advanced AI chips, but will let it become law. He called the legislation misguided.",
-        "why_it_matters": "Chipmakers, cloud providers and AI companies should watch how the new rules affect supply chains and compliance duties."
+        "card_title": "AI chip export bill to become law unsigned",
+        "summary": "President Trump said he will not sign a bill restricting China's access to advanced AI chips, but he will let it become law. He criticized the measure and its possible effect on relations with China.",
+        "why_it_matters": "Companies that build or buy AI hardware may face tighter export rules, so supply and compliance planning could be affected."
       }
     ],
     "tool": {
       "card_title": "shirudo: eBPF security platform",
-      "what_it_does": "Shirudo is an open-source security platform written in C that uses eBPF to observe and protect Linux systems at the kernel level, with live-patching and LSM topics.",
-      "who_its_for": "Defenders and learners exploring kernel-level observability, in labs or on systems they are authorized to test."
+      "what_it_does": "Shirudo is an open-source, C-based security platform that uses eBPF in the Linux kernel, with topics covering observability, LSM hooks and live patching.",
+      "who_its_for": "Defenders and learners exploring kernel-level monitoring in lab or authorized environments."
     },
     "lesson": {
-      "explanation": "A VPN creates an encrypted tunnel between your device and another network, like a sealed pipe through a public road. It hides traffic from local snoops, but it does not stop malware, phishing or tracking by sites you log into. Companies use VPNs so remote staff can reach internal systems safely."
+      "explanation": "A VPN creates an encrypted tunnel between your device and another network, like a sealed pipe through a public street. It protects traffic from snooping on untrusted networks, but it does not stop malware, phishing or make you anonymous. Companies use VPNs so staff can reach internal systems remotely."
     },
-    "tip": "Keep internet-facing software, such as VPNs and print servers, patched promptly, and turn on multi-factor authentication so a stolen password alone cannot open the door.",
+    "tip": "Keep remote-access gear such as VPNs and admin consoles patched, restrict management interfaces to trusted networks, and enable multi-factor authentication wherever possible.",
     "hashtags": [
       "#CyberSecurity",
       "#InfoSec",
-      "#ZeroDay",
-      "#PatchManagement",
-      "#Ransomware",
-      "#AISecurity",
-      "#DataBreach",
-      "#eBPF",
+      "#CISA",
+      "#KEV",
+      "#VulnerabilityManagement",
+      "#SonicWall",
       "#VPN",
+      "#AI",
+      "#eBPF",
       "#BlueTeam"
     ],
-    "alt_text": "Daily Lucky Hackmind cybersecurity card summarizing PaperCut zero-day attacks, a Mistral AI breach, a French law firm ransomware incident, AI chip export news, the shirudo tool, and a VPN lesson."
+    "alt_text": "Daily cybersecurity briefing card covering CISA exploited vulnerabilities in SonicWall and Rocket software, a weekly recap, AI chip export news, the shirudo eBPF tool, and a VPN lesson."
   },
   "posts": {
     "date": "2026-12-29",
     "day_number": 9,
-    "facebook": "🛡️ Daily Cyber Brief · Tue, 29 Dec 2026\n\n📰 TOP 3 CYBER NEWS\n\n1. PaperCut zero-days exploited in AI-assisted attacks\nAttackers are reportedly using AI assistance to exploit previously unknown flaws in PaperCut NG/MF print management software. The vendor advises taking servers off the internet until patches arrive on December 28.\nWhy it matters: PaperCut administrators should isolate exposed servers, apply the vendor's patches as soon as they are available, and review systems for signs of compromise.\nSource: SecurityWeek · https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/\n\n2. Mistral AI breach: customers told to rotate credentials\nMistral AI told customers that attackers got into their Vibe sandboxes in early November. The company is asking affected users to change their credentials.\nWhy it matters: Mistral customers should rotate any keys or passwords used in those sandboxes and check their logs for unusual activity.\nSource: BleepingComputer · https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/\n\n3. French law firm confirms ransomware-linked cyberattack\nA prominent French law firm, whose clients have included Pavel Durov and Nicolas Sarkozy, confirmed a cyberattack over the weekend after a ransomware group claimed responsibility.\nWhy it matters: Firms holding sensitive client data are attractive targets; they should keep offline backups, limit access, and rehearse incident response plans.\nSource: The Record · https://therecord.media/france-cyberattack-ransomware-anubis\n\n🤖 AI UPDATE\nAI chip export bill to become law without signature\nPresident Trump says he will not sign a bill restricting China's access to advanced AI chips, but will let it become law. He called the legislation misguided.\nWhy it matters: Chipmakers, cloud providers and AI companies should watch how the new rules affect supply chains and compliance duties.\nSource: The Verge (AI) · https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act\n\n🛠️ TOOL OF THE DAY: Shirudo\nShirudo is an open-source security platform written in C that uses eBPF to observe and protect Linux systems at the kernel level, with live-patching and LSM topics.\nDefenders and learners exploring kernel-level observability, in labs or on systems they are authorized to test.\n3.0k GitHub stars · BSD-2-Clause license · C\nhttps://github.com/shirudo-dev/shirudo\nFor learning, defence and authorized testing only.\n\n🎓 LEARNING PATHWAY · Day 9: VPNs\nA VPN creates an encrypted tunnel between your device and another network, like a sealed pipe through a public road. It hides traffic from local snoops, but it does not stop malware, phishing or tracking by sites you log into. Companies use VPNs so remote staff can reach internal systems safely.\nFree resource: Cloudflare Learning: What is a VPN?\nhttps://www.cloudflare.com/learning/access-management/what-is-a-vpn/\n\n💡 TIP OF THE DAY\nKeep internet-facing software, such as VPNs and print servers, patched promptly, and turn on multi-factor authentication so a stolen password alone cannot open the door.\n\nFollow Lucky Hackmind for a new brief every morning.\n\n#CyberSecurity #InfoSec #ZeroDay #PatchManagement #Ransomware",
-    "instagram": "🛡️ Daily Cyber Brief · Tue, 29 Dec 2026\n\n📰 Top stories\n1. PaperCut zero-days exploited in AI-assisted attacks: Attackers are reportedly using AI assistance to exploit previously unknown flaws in PaperCut NG/MF print management software. The vendor advises taking servers off the internet until patches arrive on December 28.\n2. Mistral AI breach: customers told to rotate credentials: Mistral AI told customers that attackers got into their Vibe sandboxes in early November. The company is asking affected users to change their credentials.\n3. French law firm confirms ransomware-linked cyberattack: A prominent French law firm, whose clients have included Pavel Durov and Nicolas Sarkozy, confirmed a cyberattack over the weekend after a ransomware group claimed responsibility.\n\n🤖 AI update: AI chip export bill to become law without signature. President Trump says he will not sign a bill restricting China's access to advanced AI chips, but will let it become law.\n\n🛠️ Tool of the Day: Shirudo. Shirudo is an open-source security platform written in C that uses eBPF to observe and protect Linux systems at the kernel level, with live-patching and LSM topics.\n(Authorized use only.)\n\n🎓 Learning Pathway · Day 9: VPNs\nA VPN creates an encrypted tunnel between your device and another network, like a sealed pipe through a public road. It hides traffic from local snoops, but it does not stop malware, phishing or tracking by sites you log into. Companies use VPNs so remote staff can reach internal systems safely.\nFree resource: Cloudflare Learning: What is a VPN?\n\n💡 Tip: Keep internet-facing software, such as VPNs and print servers, patched promptly, and turn on multi-factor authentication so a stolen password alone cannot open the door.\n\nSources: SecurityWeek, BleepingComputer, The Record, The Verge (AI), GitHub\n🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio\n\n#CyberSecurity #InfoSec #ZeroDay #PatchManagement #Ransomware #AISecurity #DataBreach #eBPF #VPN #BlueTeam",
-    "linkedin_body": "Daily Cyber Brief | Tue, 29 Dec 2026\n\nTop 3 in cybersecurity today:\n\n1. PaperCut zero-days exploited in AI-assisted attacks\nAttackers are reportedly using AI assistance to exploit previously unknown flaws in PaperCut NG/MF print management software.\nhttps://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/\n\n2. Mistral AI breach: customers told to rotate credentials\nMistral AI told customers that attackers got into their Vibe sandboxes in early November.\nhttps://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/\n\n3. French law firm confirms ransomware-linked cyberattack\nA prominent French law firm, whose clients have included Pavel Durov and Nicolas Sarkozy, confirmed a cyberattack over the weekend after a ransomware group claimed responsibility.\nhttps://therecord.media/france-cyberattack-ransomware-anubis\n\nAI update: AI chip export bill to become law without signature\nhttps://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act\n\nTool of the Day: Shirudo (3.0k GitHub stars). Authorized use only.\nhttps://github.com/shirudo-dev/shirudo\n\nLearning Pathway, Day 9: VPNs\nFree resource: https://www.cloudflare.com/learning/access-management/what-is-a-vpn/",
+    "facebook": "🛡️ Daily Cyber Brief · Tue, 29 Dec 2026\n\n📰 TOP 3 CYBER NEWS\n\n1. SonicWall SMA1000 flaw added to CISA KEV list\nCISA added a SonicWall SMA1000 management console flaw to its list of exploited vulnerabilities. An unauthenticated remote attacker who can reach the management interface could read configuration and change security settings.\nWhy it matters: Organizations running SMA1000 should follow vendor mitigation guidance and keep the management interface away from untrusted networks.\nSource: CISA KEV · https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152654\n\n2. Rocket Terminal Emulator flaw now actively exploited\nCISA listed a missing authentication issue in Rocket Terminal Emulator Web Edition. An unauthenticated remote attacker could use the application as a relay to open network connections to systems it can reach, including normally unreachable ones.\nWhy it matters: Teams using RTE Web should apply vendor mitigations promptly and review which internal networks the application can reach.\nSource: CISA KEV · https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155261\n\n3. Weekly recap: attackers often enter via trusted tools\nThe Hacker News weekly recap highlights incidents where the entry point was an unexpected tool, such as a code-checking utility for web pages or a developer build-monitoring tool, alongside email theft aimed at bank details.\nWhy it matters: Security and developer tools are part of your attack surface, so keep them patched, monitored and tightly access-controlled.\nSource: The Hacker News · https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html\n\n🤖 AI UPDATE\nAI chip export bill to become law unsigned\nPresident Trump said he will not sign a bill restricting China's access to advanced AI chips, but he will let it become law. He criticized the measure and its possible effect on relations with China.\nWhy it matters: Companies that build or buy AI hardware may face tighter export rules, so supply and compliance planning could be affected.\nSource: The Verge (AI) · https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act\n\n🛠️ TOOL OF THE DAY: Shirudo\nShirudo is an open-source, C-based security platform that uses eBPF in the Linux kernel, with topics covering observability, LSM hooks and live patching.\nDefenders and learners exploring kernel-level monitoring in lab or authorized environments.\n3.0k GitHub stars · BSD-2-Clause license · C\nhttps://github.com/shirudo-dev/shirudo\nFor learning, defence and authorized testing only.\n\n🎓 LEARNING PATHWAY · Day 9: VPNs\nA VPN creates an encrypted tunnel between your device and another network, like a sealed pipe through a public street. It protects traffic from snooping on untrusted networks, but it does not stop malware, phishing or make you anonymous. Companies use VPNs so staff can reach internal systems remotely.\nFree resource: Cloudflare Learning: What is a VPN?\nhttps://www.cloudflare.com/learning/access-management/what-is-a-vpn/\n\n💡 TIP OF THE DAY\nKeep remote-access gear such as VPNs and admin consoles patched, restrict management interfaces to trusted networks, and enable multi-factor authentication wherever possible.\n\nFollow Lucky Hackmind for a new brief every morning.\n\n#CyberSecurity #InfoSec #CISA #KEV #VulnerabilityManagement",
+    "instagram": "🛡️ Daily Cyber Brief · Tue, 29 Dec 2026\n\n📰 Top stories\n1. SonicWall SMA1000 flaw added to CISA KEV list: CISA added a SonicWall SMA1000 management console flaw to its list of exploited vulnerabilities. An unauthenticated remote attacker who can reach the management interface could read configuration and change security settings.\n2. Rocket Terminal Emulator flaw now actively exploited: CISA listed a missing authentication issue in Rocket Terminal Emulator Web Edition. An unauthenticated remote attacker could use the application as a relay to open network connections to systems it can reach, including normally unreachable ones.\n3. Weekly recap: attackers often enter via trusted tools: The Hacker News weekly recap highlights incidents where the entry point was an unexpected tool, such as a code-checking utility for web pages or a developer build-monitoring tool, alongside email theft aimed at bank details.\n\n🤖 AI update: AI chip export bill to become law unsigned. President Trump said he will not sign a bill restricting China's access to advanced AI chips, but he will let it become law.\n\n🛠️ Tool of the Day: Shirudo. Shirudo is an open-source, C-based security platform that uses eBPF in the Linux kernel, with topics covering observability, LSM hooks and live patching.\n(Authorized use only.)\n\n🎓 Learning Pathway · Day 9: VPNs\nA VPN creates an encrypted tunnel between your device and another network, like a sealed pipe through a public street. It protects traffic from snooping on untrusted networks, but it does not stop malware, phishing or make you anonymous. Companies use VPNs so staff can reach internal systems remotely.\nFree resource: Cloudflare Learning: What is a VPN?\n\n💡 Tip: Keep remote-access gear such as VPNs and admin consoles patched, restrict management interfaces to trusted networks, and enable multi-factor authentication wherever possible.\n\nSources: CISA KEV, The Hacker News, The Verge (AI), GitHub\n🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio\n\n#CyberSecurity #InfoSec #CISA #KEV #VulnerabilityManagement #SonicWall #VPN #AI #eBPF #BlueTeam",
+    "linkedin_body": "Daily Cyber Brief | Tue, 29 Dec 2026\n\nTop 3 in cybersecurity today:\n\n1. SonicWall SMA1000 flaw added to CISA KEV list\nCISA added a SonicWall SMA1000 management console flaw to its list of exploited vulnerabilities.\nhttps://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152654\n\n2. Rocket Terminal Emulator flaw now actively exploited\nCISA listed a missing authentication issue in Rocket Terminal Emulator Web Edition.\nhttps://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155261\n\n3. Weekly recap: attackers often enter via trusted tools\nThe Hacker News weekly recap highlights incidents where the entry point was an unexpected tool, such as a code-checking utility for web pages or a developer build-monitoring tool, alongside email theft aimed at bank details.\nhttps://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html\n\nAI update: AI chip export bill to become law unsigned\nhttps://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act\n\nTool of the Day: Shirudo (3.0k GitHub stars). Authorized use only.\nhttps://github.com/shirudo-dev/shirudo\n\nLearning Pathway, Day 9: VPNs\nFree resource: https://www.cloudflare.com/learning/access-management/what-is-a-vpn/",
     "linkedin_hashtags": [
       "#CyberSecurity",
       "#InfoSec",
-      "#ZeroDay",
-      "#PatchManagement",
-      "#Ransomware"
+      "#CISA",
+      "#KEV",
+      "#VulnerabilityManagement"
     ],
-    "alt_text": "Daily Lucky Hackmind cybersecurity card summarizing PaperCut zero-day attacks, a Mistral AI breach, a French law firm ransomware incident, AI chip export news, the shirudo tool, and a VPN lesson.",
+    "alt_text": "Daily cybersecurity briefing card covering CISA exploited vulnerabilities in SonicWall and Rocket software, a weekly recap, AI chip export news, the shirudo eBPF tool, and a VPN lesson.",
     "warnings": []
   },
   "image_url": "https://luckyhackmind.github.io/lucky-hackmind-agent/cards/2026-12-29.jpg",
   "selection": {
     "news": [
       {
-        "title": "PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks",
-        "source": "SecurityWeek",
-        "score": 39.59,
+        "title": "CISA adds CVE-2026-152654 (SonicWall SMA1000 Appliances) to Known Exploited Vulnerabilities",
+        "source": "CISA KEV",
+        "score": 83.93,
+        "why": [
+          "source weight 1.25",
+          "CVE in CISA KEV (+30)",
+          "exploited signal ['exploited'] (+25)",
+          "widely used software ['SonicWall'] (+8)",
+          "has CVE ID (+4)",
+          "covered by 2 outlets (+4)",
+          "recency +0.4"
+        ]
+      },
+      {
+        "title": "CISA adds CVE-2026-155261 (Rocket Software Rocket Terminal Emulator) to Known Exploited Vulnerabilities",
+        "source": "CISA KEV",
+        "score": 71.93,
+        "why": [
+          "source weight 1.25",
+          "CVE in CISA KEV (+30)",
+          "exploited signal ['exploited'] (+25)",
+          "has CVE ID (+4)",
+          "recency +0.4"
+        ]
+      },
+      {
+        "title": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More",
+        "source": "The Hacker News",
+        "score": 53.1,
         "why": [
           "source weight 1",
-          "exploited signal ['exploited'] (+25)",
-          "recency +4.6"
-        ]
-      },
-      {
-        "title": "Mistral AI discloses breach, asks users to rotate credentials",
-        "source": "BleepingComputer",
-        "score": 30.86,
-        "why": [
-          "source weight 1.15",
+          "exploited signal ['0-day'] (+25)",
           "breach signal ['breach'] (+12)",
-          "recency +7.4"
-        ]
-      },
-      {
-        "title": "French law firm whose clients include Telegram’s Durov confirms cyberattack",
-        "source": "The Record",
-        "score": 30.02,
-        "why": [
-          "source weight 1.1",
-          "breach signal ['ransomware'] (+12)",
-          "recency +7.0"
+          "recency +6.1"
         ]
       }
     ],
     "runner_ups": [
       {
-        "title": "Anthropic removes Claude app system scanner after privacy backlash",
+        "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
         "source": "BleepingComputer",
-        "score": 29.74
+        "score": 43.6
       },
       {
-        "title": "Microsoft to disable Exchange Online basic auth by default in January",
+        "title": "PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks",
+        "source": "SecurityWeek",
+        "score": 37.92
+      },
+      {
+        "title": "Blackboard confirms security breach behind global LMS outage",
         "source": "BleepingComputer",
-        "score": 29.49
+        "score": 31.14
       },
       {
-        "title": "CryRaster Hides 64 MB Windows Installer for CryBound RAT in npm Package's SVG Logo",
-        "source": "The Hacker News",
-        "score": 28.47
+        "title": "Cyberattack disrupts access to hundreds of scientific journals",
+        "source": "The Record",
+        "score": 29.76
       },
       {
-        "title": "Mistral AI Discloses Security Breach Affecting Vibe Users",
-        "source": "SecurityWeek",
-        "score": 28.19
-      },
-      {
-        "title": "Blackboard Breach Triggers Global Learning Platform Outage",
-        "source": "SecurityWeek",
-        "score": 27.13
+        "title": "Mistral AI discloses breach, asks users to rotate credentials",
+        "source": "BleepingComputer",
+        "score": 29.18
       }
     ],
     "candidates": {
-      "news": 26,
+      "news": 35,
       "ai": 5,
       "tools": 93
     }
@@ -228,6 +243,6 @@
   "video": {
     "status": "ready",
     "url": "https://luckyhackmind.github.io/lucky-hackmind-agent/videos/2026-12-29.mp4",
-    "duration": 62.33
+    "duration": 66.2
   }
 }
