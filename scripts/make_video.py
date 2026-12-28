@@ -6,8 +6,12 @@ or is general, well-known firewall basics.
 
     python scripts/make_video.py              # full render -> output/videos/<slug>/video.mp4
     python scripts/make_video.py --stills     # a few PNG frames only, to check the layout
+    python scripts/make_video.py --voice      # with an AI voice-over (Kokoro, open-source, Apache-2.0)
 
 Needs: ffmpeg on PATH, pip install cairocffi numpy
+Voice-over also needs: pip install kokoro-onnx soundfile, and the model files
+kokoro-v1.0.onnx + voices-v1.0.bin from github.com/thewh1teagle/kokoro-onnx releases
+(set KOKORO_DIR to their folder). The script lines are in scripts/voiceover_firewall.json.
 """
 from __future__ import annotations
 
@@ -204,7 +208,7 @@ def s_hook(ctx, t, d):
     bricks(ctx, W / 2 - 110, 1060, 220, 100, c)
     pulse = 0.5 + 0.5 * math.sin(t * 4)
     e = appear(t, 1.7)
-    pill(ctx, "Explained in 45 seconds", X0, 1380, LIME, e * (0.75 + 0.25 * pulse), 40)
+    pill(ctx, "Explained in about a minute", X0, 1380, LIME, e * (0.75 + 0.25 * pulse), 40)
 
 
 def s_gatekeeper(ctx, t, d):
@@ -376,18 +380,20 @@ SCENES = [(s_hook, 4.5), (s_gatekeeper, 7.6), (s_analogy, 6.6), (s_default_deny,
 TOTAL = sum(d for _, d in SCENES)
 
 
-def draw_frame(ctx, bg, scene, t, d, t_global):
+def draw_frame(ctx, bg, scene, t, d, t_global, d_anim=None):
     ctx.set_source_surface(bg); ctx.paint()
     # dip-to-background transitions inside each scene file
     a = min(clamp(t / FADE), clamp((d - t) / FADE)) if scene is not s_hook else min(1.0, clamp((d - t) / FADE))
     chrome(ctx, t_global, TOTAL, 1.0)
     ctx.push_group()
-    scene(ctx, t, d)
+    # with a voice-over a scene can run longer than designed: stretch its animation to fit
+    k = (d_anim / d) if d_anim else 1.0
+    scene(ctx, t * k, d_anim or d)
     ctx.pop_group_to_source()
     ctx.paint_with_alpha(a)
 
 
-def encode_scene(idx, scene, d, t0, bg):
+def encode_scene(idx, scene, d, t0, bg, d_anim=None):
     final = OUT / f"scene{idx}.mp4"
     tmp = OUT / f"scene{idx}.part.mp4"
     n = round(d * FPS)
@@ -401,7 +407,7 @@ def encode_scene(idx, scene, d, t0, bg):
     ctx = cairo.Context(surf)
     for f in range(n):
         t = f / FPS
-        draw_frame(ctx, bg, scene, t, d, t0 + t)
+        draw_frame(ctx, bg, scene, t, d, t0 + t, d_anim)
         surf.flush()
         proc.stdin.write(bytes(surf.get_data()))
     proc.stdin.close()
@@ -454,12 +460,57 @@ def make_music(path, seconds, sr=48000):
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm.tobytes())
 
 
+VO_LEAD, VO_TAIL = 0.45, 0.65    # seconds of quiet before/after each line inside its scene
+
+
+def make_voice(lines, outdir, voice="af_heart", speed=1.08):
+    """Speak each scene's line with Kokoro; returns a list of (samples, sample_rate)."""
+    import soundfile as sf
+    from kokoro_onnx import Kokoro
+    kdir = Path(os.environ.get("KOKORO_DIR", "/tmp/kokoro"))
+    k = Kokoro(str(kdir / "kokoro-v1.0.onnx"), str(kdir / "voices-v1.0.bin"))
+    clips = []
+    for i, text in enumerate(lines):
+        samples, sr = k.create(text, voice=voice, speed=speed, lang="en-us")
+        sf.write(str(outdir / f"vo{i}.wav"), samples, sr)
+        clips.append((np.asarray(samples, dtype=np.float32), sr))
+    return clips
+
+
+def voice_track(clips, starts, total, path):
+    sr = clips[0][1]
+    out = np.zeros(int(total * sr) + sr, dtype=np.float32)
+    for (x, _), st in zip(clips, starts):
+        i = int(st * sr)
+        out[i:i + len(x)] += x[: len(out) - i]
+    out *= 0.9 / max(1e-9, np.abs(out).max())
+    pcm = (out[: int(total * sr)] * 32767).astype(np.int16)
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm.tobytes())
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--stills", action="store_true")
+    ap.add_argument("--voice", action="store_true", help="add the AI voice-over")
+    ap.add_argument("--voice-name", default="af_heart")
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     bg = make_background()
+
+    scenes = [(fn, d, None) for fn, d in SCENES]       # (scene, real duration, designed duration)
+    clips = None
+    if args.voice and not args.stills:
+        import json as _json
+        lines = _json.loads((ROOT / "scripts" / "voiceover_firewall.json").read_text(encoding="utf-8"))
+        assert len(lines) == len(SCENES), "one voice-over line per scene"
+        clips = make_voice(lines, OUT, args.voice_name)
+        scenes = []
+        for (fn, d), (x, sr) in zip(SCENES, clips):
+            need = round((VO_LEAD + len(x) / sr + VO_TAIL) * FPS) / FPS
+            scenes.append((fn, max(d, need), d))
+    global TOTAL
+    TOTAL = sum(d for _, d, _ in scenes)
 
     if args.stills:
         surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
@@ -473,10 +524,11 @@ def main():
         print("stills in", OUT)
         return
 
-    files, t0 = [], 0.0
-    for i, (scene, d) in enumerate(SCENES):
-        files.append(encode_scene(i, scene, d, t0, bg)); t0 += d
-        print(f"scene {i} done", flush=True)
+    files, t0, starts = [], 0.0, []
+    for i, (scene, d, d_anim) in enumerate(scenes):
+        starts.append(t0 + VO_LEAD)
+        files.append(encode_scene(i, scene, d, t0, bg, d_anim)); t0 += d
+        print(f"scene {i} done ({d:.2f}s)", flush=True)
     lst = OUT / "scenes.txt"
     lst.write_text("".join(f"file '{f.name}'\n" for f in files))
     silent = OUT / "silent.mp4"
@@ -485,11 +537,23 @@ def main():
     music = OUT / "music.wav"
     make_music(music, TOTAL)
     tmp = OUT / "video.part.mp4"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(music),
-                    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
-                    "-ar", "48000", "-ac", "2", "-shortest", "-movflags", "+faststart", str(tmp)], check=True)
+    voice = OUT / "voice.wav"
+    if clips:
+        voice_track(clips, starts, TOTAL, voice)
+        # music ducks under the voice (sidechain), then one loudness pass for phones
+        fc = ("[1:a]volume=0.6[m];[2:a]aresample=48000,aformat=channel_layouts=stereo,asplit[v1][v2];"
+              "[m][v1]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=450[md];"
+              "[md][v2]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(music), "-i", str(voice),
+                        "-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac",
+                        "-b:a", "160k", "-ar", "48000", "-ac", "2", "-shortest", "-movflags", "+faststart",
+                        str(tmp)], check=True)
+    else:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(music),
+                        "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
+                        "-ar", "48000", "-ac", "2", "-shortest", "-movflags", "+faststart", str(tmp)], check=True)
     os.replace(tmp, OUT / "video.mp4")
-    for f in files + [lst, silent, music]:
+    for f in files + [lst, silent, music, voice] + sorted(OUT.glob("vo*.wav")):
         f.unlink(missing_ok=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "3.0", "-i", str(OUT / "video.mp4"),
                     "-frames:v", "1", "-q:v", "3", str(OUT / "cover.jpg")], check=True)

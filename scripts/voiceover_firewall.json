@@ -1,0 +1,7 @@
+["What is a firewall? Here it is, explained in about a minute.",
+ "A firewall is a gatekeeper for your network. It checks traffic against allow or deny rules. Safe traffic gets through. The rest is stopped.",
+ "Think of a building's security desk with a guest list. People on the list get in. Anyone not on the list is stopped. A firewall does the same for network traffic.",
+ "The key idea is default-deny. Allow only what you need, like web browsing and email, and block everything else. That keeps mistakes and surprises to a minimum.",
+ "This week, Vodafone and Rogers reported customer data breaches. If you get a breach notice, change reused passwords, turn on multi-factor authentication, and be wary of unexpected calls or texts about your account.",
+ "Want to see what's really on a network? PacketTriage analyzes a packet capture right in your browser and flags problems. Only analyze traffic you're authorized to.",
+ "Learn more for free with Cloudflare's guide, What is a firewall? And follow Lucky Hackmind for a new cyber lesson every day."]
