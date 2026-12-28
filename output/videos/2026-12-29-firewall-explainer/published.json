@@ -1,7 +1,7 @@
 {
   "slug": "2026-12-29-firewall-explainer",
   "dry_run": false,
-  "published_at": "2026-12-28T17:26:26.006537+00:00",
+  "published_at": "2026-12-28T18:03:39.184317+00:00",
   "results": [
     {
       "platform": "facebook",
@@ -12,18 +12,18 @@
       "skipped": false
     },
     {
-      "platform": "instagram",
-      "ok": false,
-      "post_id": "",
-      "url": "",
-      "error": "POST https://rupload.facebook.com/ig-api-upload/v27.0/17914858173389217 -> HTTP 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
-      "skipped": false
-    },
-    {
       "platform": "linkedin",
       "ok": true,
       "post_id": "urn:li:ugcPost:7543367170777399296",
       "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543367170777399296/",
+      "error": "",
+      "skipped": false
+    },
+    {
+      "platform": "instagram",
+      "ok": true,
+      "post_id": "18137861881759374",
+      "url": "https://www.instagram.com/reel/DhgGjwbh_oX/",
       "error": "",
       "skipped": false
     }
