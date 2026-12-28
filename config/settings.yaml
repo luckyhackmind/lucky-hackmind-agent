@@ -81,6 +81,18 @@ image:
     text: "#EAF0FA"
     muted: "#8EA0BF"
 
+video:
+  # A short vertical video (Reel) with an AI voice-over, made every day from the
+  # same checked content as the image post. Your morning approval covers both.
+  enabled: true
+  voice: "af_heart"       # Kokoro voice (open-source). Male option: "am_michael"
+  speed: 1.08
+  max_seconds: 85         # Reels allow up to 90 s; narration is shortened to fit
+  not_before: "18:00"     # posted in the evening (your time) so it doesn't compete
+                          # with the morning image post; set "00:00" to post right
+                          # after the image post instead
+  attach_to_email: true   # put the video in the draft email so you can watch it first
+
 hosting:
   # Public base URL where card images are served (Instagram must download them).
   # Leave "" to use GitHub Pages automatically: https://<owner>.github.io/<repo>

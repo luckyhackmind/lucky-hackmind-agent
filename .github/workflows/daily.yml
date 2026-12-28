@@ -5,8 +5,10 @@
 # job is scheduled at 07:07 JST = 22:07 UTC on the PREVIOUS day (Japan is UTC+9,
 # no daylight saving). With approval mode on, the post goes out when you approve.
 #
-# Flow:  draft  ->  deploy image to GitHub Pages  ->  publish (waits for your
-#        approval when the APPROVAL_MODE repository variable is "true")
+# Flow:  draft (post + image + video)  ->  deploy image and video to GitHub Pages
+#        ->  publish (waits for your approval when APPROVAL_MODE is "true").
+#        The video Reel is posted in the evening by daily-video.yml, only if
+#        you approved the morning post.
 #
 # Safety: nothing is posted unless the DRY_RUN repository variable is "false".
 
@@ -49,6 +51,21 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      # ---- daily video (Reel with AI voice-over) ----
+      - name: Video tools (ffmpeg, fonts, voice engine)
+        continue-on-error: true      # no video today is fine; the image post still goes out
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg libcairo2 fontconfig
+          mkdir -p ~/.local/share/fonts && cp assets/fonts/*.otf assets/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f
+          pip install -r requirements-video.txt
+
+      - name: Cache the voice model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/kokoro
+          key: kokoro-v1.0
+
       - name: Token health check
         continue-on-error: true
         run: python -m agent.main health
@@ -85,11 +102,22 @@ jobs:
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
 
-      - name: Upload docs/ (image cards) for GitHub Pages
+      - name: Build the Pages site (image cards + videos)
+        if: steps.draft.outputs.status == 'ready'
+        run: |
+          rm -rf _site && cp -r docs _site && mkdir -p _site/videos
+          D="${{ steps.draft.outputs.date }}"
+          if [ -f "output/$D/video.mp4" ]; then cp "output/$D/video.mp4" "_site/videos/$D.mp4"; fi
+          for f in output/videos/*/video.mp4; do
+            [ -f "$f" ] && cp "$f" "_site/videos/$(basename "$(dirname "$f")").mp4"
+          done
+          ls -la _site/videos
+
+      - name: Upload the site for GitHub Pages
         if: steps.draft.outputs.status == 'ready'
         uses: actions/upload-pages-artifact@v4
         with:
-          path: docs
+          path: _site
 
   deploy-pages:
     needs: draft
@@ -124,6 +152,22 @@ jobs:
 
       - name: Publish
         run: python -m agent.main publish --date "${{ needs.draft.outputs.date }}"
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          LINKEDIN_PERSON_URN: ${{ secrets.LINKEDIN_PERSON_URN }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+
+      # Approved late (after video.not_before)? Then the video goes out now.
+      # Otherwise the evening workflow (daily-video.yml) posts it.
+      - name: Post the video now if its time has come
+        continue-on-error: true
+        run: python -m agent.main video-daily --date "${{ needs.draft.outputs.date }}" --if-due
         env:
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}

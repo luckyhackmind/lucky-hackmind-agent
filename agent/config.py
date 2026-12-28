@@ -121,6 +121,12 @@ class Config:
         return f"{base}/{served}/{date_str}.jpg" if base else ""
 
 
+    def video_public_url(self, name: str) -> str:
+        """Videos are served from GitHub Pages at <base>/videos/<name>.mp4 (not kept in git)."""
+        base = self.pages_base_url()
+        return f"{base}/videos/{name}.mp4" if base else ""
+
+
 class MissingSecret(RuntimeError):
     def __init__(self, name: str):
         super().__init__(f"Missing required secret/environment variable: {name}")

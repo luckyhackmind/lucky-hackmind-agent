@@ -12,3 +12,8 @@ venv/
 
 # local scratch
 .DS_Store
+
+# daily videos are served from GitHub Pages, not stored in git
+output/20*/video.mp4
+output/20*/_video_work/
+output/20*/video.part.mp4

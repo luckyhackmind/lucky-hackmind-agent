@@ -164,6 +164,7 @@ def cmd_draft(cfg: Config, args: argparse.Namespace) -> int:
         shutil.copyfile(card_path, cfg.cards_dir / f"{date}.jpg")
 
         # ---- SAVE ----------------------------------------------------------
+        draft_video: dict[str, Any] = {"status": "off"}
         draft = {
             "status": "ready",
             "date": date,
@@ -179,7 +180,11 @@ def cmd_draft(cfg: Config, args: argparse.Namespace) -> int:
             "image_url": cfg.card_public_url(date),
             "selection": explain,
             "feed_errors": research.feed_errors,
+            "video": draft_video,
         }
+        # ---- VIDEO (optional; a failure here never stops the image post) ---
+        if cfg.get("video.enabled", False):
+            draft["video"] = make_daily_video(cfg, draft, out)
         write_json(out / "draft.json", draft)
         write_json(out / "status.json", {"status": "ready", "date": date})
         (out / "facebook.txt").write_text(posts.facebook + "\n", encoding="utf-8")
@@ -199,7 +204,7 @@ def cmd_draft(cfg: Config, args: argparse.Namespace) -> int:
             log.warning("only %d lessons left in the curriculum", remaining)
 
         if cfg.approval_mode and not args.no_email:
-            send_draft_email(cfg, draft, posts, card_path)
+            send_draft_email(cfg, draft, posts, card_path, out)
         set_github_output(status="ready", date=date)
         return 0
     except Exception as exc:
@@ -240,18 +245,48 @@ def preview_markdown(draft: dict[str, Any], posts: PostBundle) -> str:
     return "\n".join(lines)
 
 
-def send_draft_email(cfg: Config, draft: dict[str, Any], posts: PostBundle, card: Path) -> None:
+def make_daily_video(cfg: Config, draft: dict[str, Any], out: Path) -> dict[str, Any]:
+    from . import video_maker
+    try:
+        result = video_maker.render_video(
+            draft, out, brand=brand(cfg), theme=cfg.get("image.theme"),
+            voice=cfg.get("video.voice", "af_heart"), speed=float(cfg.get("video.speed", 1.08)),
+            max_seconds=float(cfg.get("video.max_seconds", 85)))
+        captions = video_maker.build_captions(draft, brand(cfg),
+                                              int(cfg.get("platforms.instagram.max_hashtags", 10)))
+        url = cfg.video_public_url(draft["date"])
+        video_maker.save_video_post(out, captions, result, url)
+        return {"status": "ready", "url": url, "duration": result.duration}
+    except Exception as exc:
+        log.exception("video failed (the image post is not affected)")
+        return {"status": "failed", "error": str(exc)[:500]}
+
+
+def send_draft_email(cfg: Config, draft: dict[str, Any], posts: PostBundle, card: Path,
+                     out: Path | None = None) -> None:
     link = notify.run_link()
     mode = "DRY RUN (nothing will be posted)" if cfg.dry_run else "LIVE"
+    video = draft.get("video") or {}
+    attachments = [card]
+    video_note = ""
+    if video.get("status") == "ready" and out is not None:
+        vfile = out / "video.mp4"
+        when = cfg.get("video.not_before", "18:00")
+        video_note = (f"VIDEO: a {video.get('duration', 0):.0f}-second Reel with voice-over is attached. "
+                      f"Approving also posts it (after {when} your time).\n\n")
+        if cfg.get("video.attach_to_email", True) and vfile.exists() and vfile.stat().st_size < 20_000_000:
+            attachments.append(vfile)
+    elif video.get("status") == "failed":
+        video_note = f"VIDEO: could not be made today, so only the image post will go out.\n({video.get('error', '')})\n\n"
     body = (
-        f"Today's draft is ready for review. Mode: {mode}\n\n"
+        f"Today's draft is ready for review. Mode: {mode}\n\n" + video_note
         + ("To publish it: open the link below, then click 'Review deployments' > Approve.\n"
            f"{link}\n\nTo skip today: click Reject (or just ignore it).\n\n" if link else "")
         + "=" * 60 + "\nFACEBOOK\n" + "=" * 60 + f"\n{posts.facebook}\n\n"
         + "=" * 60 + "\nINSTAGRAM\n" + "=" * 60 + f"\n{posts.instagram}\n\n"
         + "=" * 60 + "\nLINKEDIN\n" + "=" * 60 + f"\n{posts.linkedin}\n"
     )
-    notify.send_email(f"[{brand(cfg)}] Draft for {draft['date']}: please review", body, attachments=[card])
+    notify.send_email(f"[{brand(cfg)}] Draft for {draft['date']}: please review", body, attachments=attachments)
 
 
 # --------------------------------------------------------------------------
@@ -421,7 +456,8 @@ def cmd_video(cfg: Config, args: argparse.Namespace) -> int:
             elif p == "instagram":
                 results.append(instagram.publish_reel(
                     graph_version=graph_v, ig_user_id=cfg.secret("META_IG_USER_ID") or "", token=meta_token,
-                    caption=meta["instagram"], video_path=video, thumb_offset_ms=meta.get("cover_ms")))
+                    caption=meta["instagram"], video_path=video, thumb_offset_ms=meta.get("cover_ms"),
+                    video_url=cfg.video_public_url(args.slug)))
             elif p == "linkedin":
                 results.append(linkedin.publish_video(
                     token=cfg.secret("LINKEDIN_ACCESS_TOKEN"), person_urn=cfg.secret("LINKEDIN_PERSON_URN"),
@@ -444,6 +480,104 @@ def cmd_video(cfg: Config, args: argparse.Namespace) -> int:
     return 0 if (not failed or live_ok) else 1
 
 
+def video_due(cfg: Config, now: datetime) -> bool:
+    hh, mm = (int(x) for x in str(cfg.get("video.not_before", "18:00")).split(":"))
+    local = now.astimezone(ZoneInfo(cfg.get("schedule.timezone", "Asia/Tokyo")))
+    return (local.hour, local.minute) >= (hh, mm)
+
+
+def morning_post_published(cfg: Config, date: str) -> bool:
+    """The video goes out only if you approved the day's post and it was published."""
+    p = cfg.logs_dir / f"{date}.json"
+    if not p.exists():
+        return False
+    data = json.loads(p.read_text(encoding="utf-8"))
+    return any(r.get("ok") and not r.get("skipped") for r in data.get("results", []))
+
+
+def fetch_video(url: str, dest: Path) -> bool:
+    import requests
+    try:
+        with requests.get(url, stream=True, timeout=120) as r:
+            if r.status_code != 200:
+                return False
+            tmp = dest.with_suffix(".part")
+            with open(tmp, "wb") as fh:
+                for chunk in r.iter_content(1 << 20):
+                    fh.write(chunk)
+            tmp.replace(dest)
+        return dest.stat().st_size > 10_000
+    except requests.RequestException:
+        return False
+
+
+def cmd_video_daily(cfg: Config, args: argparse.Namespace) -> int:
+    """Post the day's video Reel (evening run, or right after a late approval)."""
+    now = datetime.now(timezone.utc)
+    date = args.date or local_date(cfg, now)
+    out = cfg.output_dir / date
+    meta_path = out / "video_post.json"
+    if not cfg.get("video.enabled", False) or not meta_path.exists():
+        log.info("no video for %s", date)
+        return 0
+    if args.if_due and not video_due(cfg, now):
+        log.info("video for %s waits until %s", date, cfg.get("video.not_before"))
+        return 0
+    if not cfg.dry_run and not morning_post_published(cfg, date):
+        log.info("the %s post was not approved/published; the video is not posted either", date)
+        return 0
+    draft = json.loads((out / "draft.json").read_text(encoding="utf-8"))
+    age_h = (now - datetime.fromisoformat(draft["created_at"])).total_seconds() / 3600
+    if age_h > float(cfg.get("content.max_draft_age_hours", 30)):
+        log.warning("video for %s is %.0fh old; not posting stale news", date, age_h)
+        return 0
+    log_path = cfg.logs_dir / f"{date}-video.json"
+    prior = json.loads(log_path.read_text(encoding="utf-8")) if log_path.exists() else {}
+    done = {r["platform"] for r in prior.get("results", []) if r.get("ok") and not r.get("skipped")}
+    platforms = [p for p in ("facebook", "instagram", "linkedin") if cfg.platform_enabled(p) and p not in done]
+    if not platforms:
+        log.info("video for %s already posted everywhere", date)
+        return 0
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    video = out / "video.mp4"
+    url = meta.get("video_url") or cfg.video_public_url(date)
+    results: list[PublishResult] = []
+    if cfg.dry_run:
+        results = [PublishResult(p, True, skipped=True, error="dry run") for p in platforms]
+    elif not video.exists() and not fetch_video(url, video):
+        results = [PublishResult(p, False, error=f"video file not found at {url}") for p in platforms]
+    else:
+        graph_v = cfg.get("apis.graph_api_version", "v27.0")
+        meta_token = cfg.secret("META_ACCESS_TOKEN")
+        for p in platforms:
+            if p == "facebook":
+                results.append(facebook.publish_reel(
+                    graph_version=graph_v, page_id=cfg.secret("META_PAGE_ID") or "", video_path=video,
+                    description=meta["facebook"], title=meta.get("title", ""), user_token=meta_token,
+                    page_token=cfg.secret("META_PAGE_ACCESS_TOKEN")))
+            elif p == "instagram":
+                results.append(instagram.publish_reel(
+                    graph_version=graph_v, ig_user_id=cfg.secret("META_IG_USER_ID") or "", token=meta_token,
+                    caption=meta["instagram"], video_path=video, video_url=url, thumb_offset_ms=meta.get("cover_ms")))
+            elif p == "linkedin":
+                results.append(linkedin.publish_video(
+                    token=cfg.secret("LINKEDIN_ACCESS_TOKEN"), person_urn=cfg.secret("LINKEDIN_PERSON_URN"),
+                    version=cfg.get("apis.linkedin_version", "202611"), body=meta["linkedin"],
+                    hashtags=meta.get("linkedin_hashtags", []), video_path=video, title=meta.get("title", "")))
+    merged = [r for r in prior.get("results", []) if r.get("platform") in done] + [r.to_dict() for r in results]
+    write_json(log_path, {"date": date, "dry_run": cfg.dry_run, "published_at": now.isoformat(), "results": merged})
+    for r in results:
+        log.info("video %-9s ok=%s %s %s", r.platform, r.ok, r.url or r.post_id, r.error)
+    failed = [r for r in results if not r.ok]
+    live_ok = [r for r in results if r.ok and not r.skipped]
+    if failed:
+        notify.send_email(
+            f"[{brand(cfg)}] Video posting problem on {', '.join(r.platform for r in failed)} ({date})",
+            "\n".join(f"{r.platform}: FAILED\n  {r.error}\n" for r in failed) +
+            "\n" + "\n".join(f"{r.platform}: ok {r.url}" for r in live_ok) + f"\n\n{notify.run_link()}")
+    return 0 if (not failed or live_ok) else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)-7s %(name)s: %(message)s")
     p = argparse.ArgumentParser(prog="agent")
@@ -458,6 +592,9 @@ def main(argv: list[str] | None = None) -> int:
                                                   "it still goes through the fact checker")
     vp = sub.add_parser("video", help="publish a one-off video from output/videos/<slug>/")
     vp.add_argument("--slug", required=True)
+    dv = sub.add_parser("video-daily", help="post the day's video Reel")
+    dv.add_argument("--date", help="YYYY-MM-DD (default: today in your timezone)")
+    dv.add_argument("--if-due", action="store_true", help="only after video.not_before (your time)")
     args = p.parse_args(argv)
     cfg = load_config()
     log.info("mode: %s, approval: %s", "DRY RUN" if cfg.dry_run else "LIVE", cfg.approval_mode)
@@ -469,6 +606,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_health(cfg, args)
     if args.cmd == "video":
         return cmd_video(cfg, args)
+    if args.cmd == "video-daily":
+        return cmd_video_daily(cfg, args)
     rc = cmd_draft(cfg, args)
     if rc:
         return rc

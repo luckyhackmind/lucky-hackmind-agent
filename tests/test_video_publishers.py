@@ -140,6 +140,7 @@ def test_video_command_skips_platforms_already_posted(monkeypatch, tmp_path):
         def get(self, k, d=None): return d
         def secret(self, k): return "x"
         def platform_enabled(self, p): return True
+        def video_public_url(self, name): return ""
 
     seen = []
     monkeypatch.setattr(m.facebook, "publish_reel", lambda **k: seen.append("facebook"))
@@ -150,3 +151,47 @@ def test_video_command_skips_platforms_already_posted(monkeypatch, tmp_path):
     assert seen == ["instagram", "linkedin"]
     log = json.loads((folder / "published.json").read_text())
     assert [r["platform"] for r in log["results"]] == ["facebook", "instagram", "linkedin"]
+
+
+def test_instagram_reel_prefers_public_url(monkeypatch, video):
+    calls = []
+
+    def fake(method, url, **kw):
+        calls.append((method, url, kw))
+        if url.endswith("/IG/media"):
+            return Resp({"id": "C2"})
+        if url.endswith("/C2"):
+            return Resp({"status_code": "FINISHED"})
+        if url.endswith("/media_publish"):
+            return Resp({"id": "M2"})
+        return Resp({"permalink": "p"})
+
+    monkeypatch.setattr(http, "request", fake)
+    r = instagram.publish_reel(graph_version="v27.0", ig_user_id="IG", token="tok", caption="c",
+                               video_path=video, video_url="https://example.github.io/r/videos/x.mp4")
+    assert r.ok
+    assert calls[0][2]["data"]["video_url"].endswith("/x.mp4") and "upload_type" not in calls[0][2]["data"]
+    assert not any("rupload" in c[1] for c in calls)
+
+
+def test_instagram_falls_back_to_direct_upload(monkeypatch, video):
+    calls = []
+
+    def fake(method, url, **kw):
+        calls.append(url)
+        if url.endswith("/IG/media"):
+            return Resp({"id": "BAD" if "video_url" in kw["data"] else "C3"})
+        if url.endswith("/BAD"):
+            return Resp({"status_code": "ERROR"})
+        if "rupload" in url:
+            return Resp({"success": True})
+        if url.endswith("/C3"):
+            return Resp({"status_code": "FINISHED"})
+        if url.endswith("/media_publish"):
+            return Resp({"id": "M3"})
+        return Resp({})
+
+    monkeypatch.setattr(http, "request", fake)
+    r = instagram.publish_reel(graph_version="v27.0", ig_user_id="IG", token="tok", caption="c",
+                               video_path=video, video_url="https://e/x.mp4")
+    assert r.ok and r.post_id == "M3" and any("rupload" in u for u in calls)

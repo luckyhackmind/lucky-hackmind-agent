@@ -120,6 +120,7 @@ def test_publish_step_updates_state_once_and_isolates_failures(tmp_path, monkeyp
             return PublishResult(name, ok, post_id=f"{name}-1", error="" if ok else "boom")
         return _pub
 
+    monkeypatch.setattr(m, "make_daily_video", lambda cfg, draft, out: {"status": "off"})
     monkeypatch.setattr(m.facebook, "publish", fake("facebook", True))
     monkeypatch.setattr(m.instagram, "publish", fake("instagram", False))
     monkeypatch.setattr(m.linkedin, "publish", fake("linkedin", True))

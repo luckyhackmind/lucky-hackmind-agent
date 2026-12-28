@@ -73,29 +73,60 @@ def _wait_finished(graph: str, container: str, token: str, poll_seconds: int) ->
     raise RuntimeError(f"Instagram video not ready after {poll_seconds}s (status={status or 'unknown'})")
 
 
-def publish_reel(*, graph_version: str, ig_user_id: str, token: str | None, caption: str, video_path: Path,
-                 thumb_offset_ms: int | None = None, poll_seconds: int = 600) -> PublishResult:
-    """Publish a local MP4 as a Reel with the resumable upload protocol (no public URL needed).
+def _container_from_url(graph: str, ig_user_id: str, fields: dict, video_url: str) -> str:
+    return http.request("POST", f"{graph}/{ig_user_id}/media", data=dict(fields, video_url=video_url),
+                        timeout=60).json()["id"]
 
-      1. POST /{ig-user-id}/media  media_type=REELS, upload_type=resumable, caption -> id, uri
-      2. POST https://rupload.facebook.com/ig-api-upload/{version}/{id}  headers offset, file_size; body = bytes
-      3. GET  /{id}?fields=status_code  until FINISHED, then POST /{ig-user-id}/media_publish
+
+def _container_resumable(graph: str, graph_version: str, ig_user_id: str, fields: dict, token: str,
+                         video_path: Path) -> str:
+    data = video_path.read_bytes()
+    created = http.request("POST", f"{graph}/{ig_user_id}/media", data=dict(fields, upload_type="resumable"),
+                           timeout=60).json()
+    container = created["id"]
+    upload_uri = created.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{graph_version}/{container}"
+    http.request("POST", upload_uri, data=data, timeout=300, headers={
+        "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(len(data))})
+    return container
+
+
+def publish_reel(*, graph_version: str, ig_user_id: str, token: str | None, caption: str, video_path: Path | None,
+                 video_url: str = "", thumb_offset_ms: int | None = None, poll_seconds: int = 600) -> PublishResult:
+    """Publish an MP4 as a Reel.
+
+    Preferred: Instagram downloads the video from a public URL (video_url, our
+    GitHub Pages site). Fallback: resumable upload of the local file to
+    rupload.facebook.com (Meta's upload host sometimes answers it with
+    ProcessingFailedError, so it is only the backup).
+      1. POST /{ig-user-id}/media  media_type=REELS, caption, video_url  (or upload_type=resumable + upload)
+      2. GET  /{id}?fields=status_code  until FINISHED, then POST /{ig-user-id}/media_publish
     """
     graph = f"https://graph.facebook.com/{graph_version}"
     try:
         if not token:
             raise RuntimeError("META_ACCESS_TOKEN is not set")
-        data = video_path.read_bytes()
-        fields = {"media_type": "REELS", "upload_type": "resumable", "caption": caption,
-                  "share_to_feed": "true", "access_token": token}
+        fields = {"media_type": "REELS", "caption": caption, "share_to_feed": "true", "access_token": token}
         if thumb_offset_ms is not None:
             fields["thumb_offset"] = str(int(thumb_offset_ms))
-        created = http.request("POST", f"{graph}/{ig_user_id}/media", data=fields, timeout=60).json()
-        container = created["id"]
-        upload_uri = created.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{graph_version}/{container}"
-        http.request("POST", upload_uri, data=data, timeout=300, headers={
-            "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(len(data))})
-        _wait_finished(graph, container, token, poll_seconds)
+        errors = []
+        container = ""
+        if video_url:
+            try:
+                container = _container_from_url(graph, ig_user_id, fields, video_url)
+                _wait_finished(graph, container, token, poll_seconds)
+            except Exception as exc:
+                errors.append(f"from URL: {exc}")
+                log.warning("instagram reel from URL failed (%s); trying direct upload", exc)
+                container = ""
+        if not container:
+            if not video_path or not video_path.exists():
+                raise RuntimeError("; ".join(errors) or "no video file or URL")
+            try:
+                container = _container_resumable(graph, graph_version, ig_user_id, fields, token, video_path)
+                _wait_finished(graph, container, token, poll_seconds)
+            except Exception as exc:
+                errors.append(f"direct upload: {exc}")
+                raise RuntimeError(" | ".join(errors))
         media_id = http.request("POST", f"{graph}/{ig_user_id}/media_publish",
                                 data={"creation_id": container, "access_token": token}, timeout=60,
                                 idempotent=False).json()["id"]

@@ -21,13 +21,47 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 env:
   DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
   PYTHONUNBUFFERED: "1"
 
 jobs:
+  # Instagram downloads the video from a public link, so put it on GitHub Pages
+  # (together with the image cards and today's daily video, which stay online).
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build the Pages site
+        run: |
+          rm -rf _site && cp -r docs _site && mkdir -p _site/videos
+          for f in output/videos/*/video.mp4; do
+            [ -f "$f" ] && cp "$f" "_site/videos/$(basename "$(dirname "$f")").mp4"
+          done
+          owner="${GITHUB_REPOSITORY%%/*}"; repo="${GITHUB_REPOSITORY#*/}"
+          base="https://${owner,,}.github.io/${repo}"
+          today=$(TZ=Asia/Tokyo date +%F)
+          curl -fsSL "$base/videos/$today.mp4" -o "_site/videos/$today.mp4" || rm -f "_site/videos/$today.mp4"
+          ls -la _site/videos
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy-pages:
+    needs: site
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
   publish:
+    needs: deploy-pages
     runs-on: ubuntu-latest
     environment: publish-approval
     steps:
