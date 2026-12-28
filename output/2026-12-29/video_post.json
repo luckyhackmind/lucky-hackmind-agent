@@ -1,0 +1,59 @@
+{
+  "title": "Daily Cyber Brief · Tuesday, 29 December",
+  "facebook": "🎬 Today's cyber brief in one short video · Tuesday, 29 December\n\n📰 Top stories\n1. PaperCut zero-days exploited in AI-assisted attacks\n2. Mistral AI breach: customers told to rotate credentials\n3. French law firm confirms ransomware-linked cyberattack\n\n🎓 Learning Pathway Day 9: VPNs\n\n🛠️ Tool of the Day: shirudo (authorized use only)\n\n💡 Keep internet-facing software, such as VPNs and print servers, patched promptly, and turn on multi-factor authentication so a stolen password alone cannot open the door.\n\n🔗 Sources\n• SecurityWeek: https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/\n• BleepingComputer: https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/\n• The Record: https://therecord.media/france-cyberattack-ransomware-anubis\n• shirudo: https://github.com/shirudo-dev/shirudo\n• Cloudflare Learning: What is a VPN?: https://www.cloudflare.com/learning/access-management/what-is-a-vpn/\n\nFollow Lucky Hackmind for a new cyber lesson every day.\n\n#CyberSecurity #InfoSec #ZeroDay #PatchManagement #Ransomware",
+  "instagram": "🎬 Today's cyber brief in one short video · Tuesday, 29 December\n\n📰 Top stories\n1. PaperCut zero-days exploited in AI-assisted attacks\n2. Mistral AI breach: customers told to rotate credentials\n3. French law firm confirms ransomware-linked cyberattack\n\n🎓 Learning Pathway Day 9: VPNs\n\n🛠️ Tool of the Day: shirudo (authorized use only)\n\n💡 Keep internet-facing software, such as VPNs and print servers, patched promptly, and turn on multi-factor authentication so a stolen password alone cannot open the door.\n\nSources: BleepingComputer, SecurityWeek, The Record, shirudo\n🔗 Source links are in today's post on our Facebook page (Lucky Hackmind)\n\nFollow Lucky Hackmind for a new cyber lesson every day.\n\n#CyberSecurity #InfoSec #ZeroDay #PatchManagement #Ransomware #AISecurity #DataBreach #eBPF #VPN #BlueTeam",
+  "linkedin": "Today's cyber brief in one short video (Tuesday, 29 December).\n\nTop stories:\n1. PaperCut zero-days exploited in AI-assisted attacks\n2. Mistral AI breach: customers told to rotate credentials\n3. French law firm confirms ransomware-linked cyberattack\n\n🎓 Learning Pathway Day 9: VPNs\n\n🛠️ Tool of the Day: shirudo (authorized use only)\n\n💡 Keep internet-facing software, such as VPNs and print servers, patched promptly, and turn on multi-factor authentication so a stolen password alone cannot open the door.\n\nSources:\n• SecurityWeek: https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/\n• BleepingComputer: https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/\n• The Record: https://therecord.media/france-cyberattack-ransomware-anubis\n• shirudo: https://github.com/shirudo-dev/shirudo\n• Cloudflare Learning: What is a VPN?: https://www.cloudflare.com/learning/access-management/what-is-a-vpn/\n\nFollow along for a new lesson every day.",
+  "linkedin_hashtags": [
+    "#CyberSecurity",
+    "#InfoSec",
+    "#ZeroDay",
+    "#PatchManagement",
+    "#Ransomware"
+  ],
+  "cover_ms": 1500,
+  "duration": 62.33,
+  "level": 2,
+  "scenes": [
+    {
+      "kind": "hook",
+      "voice": "Here's your daily cyber brief for Tuesday, 29 December.",
+      "seconds": 4.43
+    },
+    {
+      "kind": "news",
+      "voice": "First, PaperCut zero-days exploited in AI-assisted attacks.",
+      "seconds": 5.03
+    },
+    {
+      "kind": "news",
+      "voice": "Second, Mistral AI breach: customers told to rotate credentials.",
+      "seconds": 5.47
+    },
+    {
+      "kind": "news",
+      "voice": "Third, French law firm confirms ransomware-linked cyberattack.",
+      "seconds": 4.57
+    },
+    {
+      "kind": "lesson",
+      "voice": "Today's lesson: VPNs. A VPN creates an encrypted tunnel between your device and another network, like a sealed pipe through a public road. It hides traffic from local snoops, but it does not stop malware, phishing or tracking by sites you log into.",
+      "seconds": 16.67
+    },
+    {
+      "kind": "tool",
+      "voice": "Tool of the day: shirudo, eBPF security platform. Use it only where you're authorized.",
+      "seconds": 6.83
+    },
+    {
+      "kind": "tip",
+      "voice": "Today's tip. Keep internet-facing software, such as VPNs and print servers, patched promptly, and turn on multi-factor authentication so a stolen password alone cannot open the door.",
+      "seconds": 13.23
+    },
+    {
+      "kind": "outro",
+      "voice": "Sources are in the caption. Follow Lucky Hackmind for a new cyber lesson every day.",
+      "seconds": 6.1
+    }
+  ],
+  "video_url": "https://luckyhackmind.github.io/lucky-hackmind-agent/videos/2026-12-29.mp4"
+}

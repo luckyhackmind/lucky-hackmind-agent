@@ -1,0 +1,233 @@
+{
+  "status": "ready",
+  "date": "2026-12-29",
+  "created_at": "2026-12-28T17:40:55.509478+00:00",
+  "day_number": 9,
+  "drafted_at_index": 8,
+  "news": [
+    {
+      "title": "PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks",
+      "url": "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/",
+      "source": "SecurityWeek",
+      "published": "2026-12-28T07:27:09+00:00",
+      "summary": "PaperCut recommends disconnecting servers from the internet until patches are released on December 28. The post PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks appeared first on SecurityWeek .",
+      "category": "news",
+      "weight": 1.0,
+      "cves": [],
+      "in_kev": false,
+      "score": 39.59,
+      "also_covered_by": []
+    },
+    {
+      "title": "Mistral AI discloses breach, asks users to rotate credentials",
+      "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+      "source": "BleepingComputer",
+      "published": "2026-12-28T15:45:22+00:00",
+      "summary": "Paris-based artificial intelligence (AI) company Mistral AI notified customers of a security breach after attackers accessed their Vibe sandboxes in early November. [...]",
+      "category": "news",
+      "weight": 1.15,
+      "cves": [],
+      "in_kev": false,
+      "score": 30.86,
+      "also_covered_by": []
+    },
+    {
+      "title": "French law firm whose clients include Telegram’s Durov confirms cyberattack",
+      "url": "https://therecord.media/france-cyberattack-ransomware-anubis",
+      "source": "The Record",
+      "published": "2026-12-28T14:45:00+00:00",
+      "summary": "A prominent French law firm whose clients have included Telegram founder Pavel Durov and former French President Nicolas Sarkozy confirmed over the weekend that it was hit by a cyberattack after a ransomware group claimed responsibility for the incident.",
+      "category": "news",
+      "weight": 1.1,
+      "cves": [],
+      "in_kev": false,
+      "score": 30.02,
+      "also_covered_by": []
+    }
+  ],
+  "ai": [
+    {
+      "title": "Trump refuses to sign tougher AI export control bill — but will let it become law",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+      "source": "The Verge (AI)",
+      "published": "2026-12-28T15:13:10+00:00",
+      "summary": "President Donald Trump says he won't sign an export control bill limiting China's access to advanced AI chips, but will allow it to become law, as reported earlier by CNBC. In a Truth Social post on Sunday, Trump writes that the new legislation is \"misguided\" and will do \"serious damage to our relationship with China.\" […]",
+      "category": "ai",
+      "weight": 1.0,
+      "cves": [],
+      "in_kev": false,
+      "score": 17.18,
+      "also_covered_by": []
+    }
+  ],
+  "tool": {
+    "name": "shirudo",
+    "full_name": "shirudo-dev/shirudo",
+    "url": "https://github.com/shirudo-dev/shirudo",
+    "description": "eBPF-based security platform",
+    "stars": 2973,
+    "license": "BSD-2-Clause",
+    "topics": [
+      "bpf",
+      "kernel",
+      "live-patching",
+      "lsm",
+      "observability",
+      "security"
+    ],
+    "language": "C",
+    "created_at": "2026-10-13T16:06:37Z",
+    "pushed_at": "2026-12-28T07:13:48Z",
+    "score": 67.73
+  },
+  "lesson": {
+    "day": 9,
+    "index": 8,
+    "module": "Networking Basics",
+    "title": "VPNs",
+    "concept": "What a VPN protects, what it does not, and how companies use VPNs for remote access.",
+    "resource_name": "Cloudflare Learning: What is a VPN?",
+    "resource_url": "https://www.cloudflare.com/learning/access-management/what-is-a-vpn/"
+  },
+  "components": {
+    "news": [
+      {
+        "ref": "N1",
+        "card_title": "PaperCut zero-days exploited in AI-assisted attacks",
+        "summary": "Attackers are reportedly using AI assistance to exploit previously unknown flaws in PaperCut NG/MF print management software. The vendor advises taking servers off the internet until patches arrive on December 28.",
+        "why_it_matters": "PaperCut administrators should isolate exposed servers, apply the vendor's patches as soon as they are available, and review systems for signs of compromise."
+      },
+      {
+        "ref": "N2",
+        "card_title": "Mistral AI breach: customers told to rotate credentials",
+        "summary": "Mistral AI told customers that attackers got into their Vibe sandboxes in early November. The company is asking affected users to change their credentials.",
+        "why_it_matters": "Mistral customers should rotate any keys or passwords used in those sandboxes and check their logs for unusual activity."
+      },
+      {
+        "ref": "N3",
+        "card_title": "French law firm confirms ransomware-linked cyberattack",
+        "summary": "A prominent French law firm, whose clients have included Pavel Durov and Nicolas Sarkozy, confirmed a cyberattack over the weekend after a ransomware group claimed responsibility.",
+        "why_it_matters": "Firms holding sensitive client data are attractive targets; they should keep offline backups, limit access, and rehearse incident response plans."
+      }
+    ],
+    "ai": [
+      {
+        "ref": "A1",
+        "card_title": "AI chip export bill to become law without signature",
+        "summary": "President Trump says he will not sign a bill restricting China's access to advanced AI chips, but will let it become law. He called the legislation misguided.",
+        "why_it_matters": "Chipmakers, cloud providers and AI companies should watch how the new rules affect supply chains and compliance duties."
+      }
+    ],
+    "tool": {
+      "card_title": "shirudo: eBPF security platform",
+      "what_it_does": "Shirudo is an open-source security platform written in C that uses eBPF to observe and protect Linux systems at the kernel level, with live-patching and LSM topics.",
+      "who_its_for": "Defenders and learners exploring kernel-level observability, in labs or on systems they are authorized to test."
+    },
+    "lesson": {
+      "explanation": "A VPN creates an encrypted tunnel between your device and another network, like a sealed pipe through a public road. It hides traffic from local snoops, but it does not stop malware, phishing or tracking by sites you log into. Companies use VPNs so remote staff can reach internal systems safely."
+    },
+    "tip": "Keep internet-facing software, such as VPNs and print servers, patched promptly, and turn on multi-factor authentication so a stolen password alone cannot open the door.",
+    "hashtags": [
+      "#CyberSecurity",
+      "#InfoSec",
+      "#ZeroDay",
+      "#PatchManagement",
+      "#Ransomware",
+      "#AISecurity",
+      "#DataBreach",
+      "#eBPF",
+      "#VPN",
+      "#BlueTeam"
+    ],
+    "alt_text": "Daily Lucky Hackmind cybersecurity card summarizing PaperCut zero-day attacks, a Mistral AI breach, a French law firm ransomware incident, AI chip export news, the shirudo tool, and a VPN lesson."
+  },
+  "posts": {
+    "date": "2026-12-29",
+    "day_number": 9,
+    "facebook": "🛡️ Daily Cyber Brief · Tue, 29 Dec 2026\n\n📰 TOP 3 CYBER NEWS\n\n1. PaperCut zero-days exploited in AI-assisted attacks\nAttackers are reportedly using AI assistance to exploit previously unknown flaws in PaperCut NG/MF print management software. The vendor advises taking servers off the internet until patches arrive on December 28.\nWhy it matters: PaperCut administrators should isolate exposed servers, apply the vendor's patches as soon as they are available, and review systems for signs of compromise.\nSource: SecurityWeek · https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/\n\n2. Mistral AI breach: customers told to rotate credentials\nMistral AI told customers that attackers got into their Vibe sandboxes in early November. The company is asking affected users to change their credentials.\nWhy it matters: Mistral customers should rotate any keys or passwords used in those sandboxes and check their logs for unusual activity.\nSource: BleepingComputer · https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/\n\n3. French law firm confirms ransomware-linked cyberattack\nA prominent French law firm, whose clients have included Pavel Durov and Nicolas Sarkozy, confirmed a cyberattack over the weekend after a ransomware group claimed responsibility.\nWhy it matters: Firms holding sensitive client data are attractive targets; they should keep offline backups, limit access, and rehearse incident response plans.\nSource: The Record · https://therecord.media/france-cyberattack-ransomware-anubis\n\n🤖 AI UPDATE\nAI chip export bill to become law without signature\nPresident Trump says he will not sign a bill restricting China's access to advanced AI chips, but will let it become law. He called the legislation misguided.\nWhy it matters: Chipmakers, cloud providers and AI companies should watch how the new rules affect supply chains and compliance duties.\nSource: The Verge (AI) · https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act\n\n🛠️ TOOL OF THE DAY: Shirudo\nShirudo is an open-source security platform written in C that uses eBPF to observe and protect Linux systems at the kernel level, with live-patching and LSM topics.\nDefenders and learners exploring kernel-level observability, in labs or on systems they are authorized to test.\n3.0k GitHub stars · BSD-2-Clause license · C\nhttps://github.com/shirudo-dev/shirudo\nFor learning, defence and authorized testing only.\n\n🎓 LEARNING PATHWAY · Day 9: VPNs\nA VPN creates an encrypted tunnel between your device and another network, like a sealed pipe through a public road. It hides traffic from local snoops, but it does not stop malware, phishing or tracking by sites you log into. Companies use VPNs so remote staff can reach internal systems safely.\nFree resource: Cloudflare Learning: What is a VPN?\nhttps://www.cloudflare.com/learning/access-management/what-is-a-vpn/\n\n💡 TIP OF THE DAY\nKeep internet-facing software, such as VPNs and print servers, patched promptly, and turn on multi-factor authentication so a stolen password alone cannot open the door.\n\nFollow Lucky Hackmind for a new brief every morning.\n\n#CyberSecurity #InfoSec #ZeroDay #PatchManagement #Ransomware",
+    "instagram": "🛡️ Daily Cyber Brief · Tue, 29 Dec 2026\n\n📰 Top stories\n1. PaperCut zero-days exploited in AI-assisted attacks: Attackers are reportedly using AI assistance to exploit previously unknown flaws in PaperCut NG/MF print management software. The vendor advises taking servers off the internet until patches arrive on December 28.\n2. Mistral AI breach: customers told to rotate credentials: Mistral AI told customers that attackers got into their Vibe sandboxes in early November. The company is asking affected users to change their credentials.\n3. French law firm confirms ransomware-linked cyberattack: A prominent French law firm, whose clients have included Pavel Durov and Nicolas Sarkozy, confirmed a cyberattack over the weekend after a ransomware group claimed responsibility.\n\n🤖 AI update: AI chip export bill to become law without signature. President Trump says he will not sign a bill restricting China's access to advanced AI chips, but will let it become law.\n\n🛠️ Tool of the Day: Shirudo. Shirudo is an open-source security platform written in C that uses eBPF to observe and protect Linux systems at the kernel level, with live-patching and LSM topics.\n(Authorized use only.)\n\n🎓 Learning Pathway · Day 9: VPNs\nA VPN creates an encrypted tunnel between your device and another network, like a sealed pipe through a public road. It hides traffic from local snoops, but it does not stop malware, phishing or tracking by sites you log into. Companies use VPNs so remote staff can reach internal systems safely.\nFree resource: Cloudflare Learning: What is a VPN?\n\n💡 Tip: Keep internet-facing software, such as VPNs and print servers, patched promptly, and turn on multi-factor authentication so a stolen password alone cannot open the door.\n\nSources: SecurityWeek, BleepingComputer, The Record, The Verge (AI), GitHub\n🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio\n\n#CyberSecurity #InfoSec #ZeroDay #PatchManagement #Ransomware #AISecurity #DataBreach #eBPF #VPN #BlueTeam",
+    "linkedin_body": "Daily Cyber Brief | Tue, 29 Dec 2026\n\nTop 3 in cybersecurity today:\n\n1. PaperCut zero-days exploited in AI-assisted attacks\nAttackers are reportedly using AI assistance to exploit previously unknown flaws in PaperCut NG/MF print management software.\nhttps://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/\n\n2. Mistral AI breach: customers told to rotate credentials\nMistral AI told customers that attackers got into their Vibe sandboxes in early November.\nhttps://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/\n\n3. French law firm confirms ransomware-linked cyberattack\nA prominent French law firm, whose clients have included Pavel Durov and Nicolas Sarkozy, confirmed a cyberattack over the weekend after a ransomware group claimed responsibility.\nhttps://therecord.media/france-cyberattack-ransomware-anubis\n\nAI update: AI chip export bill to become law without signature\nhttps://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act\n\nTool of the Day: Shirudo (3.0k GitHub stars). Authorized use only.\nhttps://github.com/shirudo-dev/shirudo\n\nLearning Pathway, Day 9: VPNs\nFree resource: https://www.cloudflare.com/learning/access-management/what-is-a-vpn/",
+    "linkedin_hashtags": [
+      "#CyberSecurity",
+      "#InfoSec",
+      "#ZeroDay",
+      "#PatchManagement",
+      "#Ransomware"
+    ],
+    "alt_text": "Daily Lucky Hackmind cybersecurity card summarizing PaperCut zero-day attacks, a Mistral AI breach, a French law firm ransomware incident, AI chip export news, the shirudo tool, and a VPN lesson.",
+    "warnings": []
+  },
+  "image_url": "https://luckyhackmind.github.io/lucky-hackmind-agent/cards/2026-12-29.jpg",
+  "selection": {
+    "news": [
+      {
+        "title": "PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks",
+        "source": "SecurityWeek",
+        "score": 39.59,
+        "why": [
+          "source weight 1",
+          "exploited signal ['exploited'] (+25)",
+          "recency +4.6"
+        ]
+      },
+      {
+        "title": "Mistral AI discloses breach, asks users to rotate credentials",
+        "source": "BleepingComputer",
+        "score": 30.86,
+        "why": [
+          "source weight 1.15",
+          "breach signal ['breach'] (+12)",
+          "recency +7.4"
+        ]
+      },
+      {
+        "title": "French law firm whose clients include Telegram’s Durov confirms cyberattack",
+        "source": "The Record",
+        "score": 30.02,
+        "why": [
+          "source weight 1.1",
+          "breach signal ['ransomware'] (+12)",
+          "recency +7.0"
+        ]
+      }
+    ],
+    "runner_ups": [
+      {
+        "title": "Anthropic removes Claude app system scanner after privacy backlash",
+        "source": "BleepingComputer",
+        "score": 29.74
+      },
+      {
+        "title": "Microsoft to disable Exchange Online basic auth by default in January",
+        "source": "BleepingComputer",
+        "score": 29.49
+      },
+      {
+        "title": "CryRaster Hides 64 MB Windows Installer for CryBound RAT in npm Package's SVG Logo",
+        "source": "The Hacker News",
+        "score": 28.47
+      },
+      {
+        "title": "Mistral AI Discloses Security Breach Affecting Vibe Users",
+        "source": "SecurityWeek",
+        "score": 28.19
+      },
+      {
+        "title": "Blackboard Breach Triggers Global Learning Platform Outage",
+        "source": "SecurityWeek",
+        "score": 27.13
+      }
+    ],
+    "candidates": {
+      "news": 26,
+      "ai": 5,
+      "tools": 93
+    }
+  },
+  "feed_errors": [],
+  "video": {
+    "status": "ready",
+    "url": "https://luckyhackmind.github.io/lucky-hackmind-agent/videos/2026-12-29.mp4",
+    "duration": 62.33
+  }
+}

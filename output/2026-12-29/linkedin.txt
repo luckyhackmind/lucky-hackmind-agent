@@ -1,0 +1,26 @@
+Daily Cyber Brief | Tue, 29 Dec 2026
+
+Top 3 in cybersecurity today:
+
+1. PaperCut zero-days exploited in AI-assisted attacks
+Attackers are reportedly using AI assistance to exploit previously unknown flaws in PaperCut NG/MF print management software.
+https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/
+
+2. Mistral AI breach: customers told to rotate credentials
+Mistral AI told customers that attackers got into their Vibe sandboxes in early November.
+https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/
+
+3. French law firm confirms ransomware-linked cyberattack
+A prominent French law firm, whose clients have included Pavel Durov and Nicolas Sarkozy, confirmed a cyberattack over the weekend after a ransomware group claimed responsibility.
+https://therecord.media/france-cyberattack-ransomware-anubis
+
+AI update: AI chip export bill to become law without signature
+https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act
+
+Tool of the Day: Shirudo (3.0k GitHub stars). Authorized use only.
+https://github.com/shirudo-dev/shirudo
+
+Learning Pathway, Day 9: VPNs
+Free resource: https://www.cloudflare.com/learning/access-management/what-is-a-vpn/
+
+#CyberSecurity #InfoSec #ZeroDay #PatchManagement #Ransomware
