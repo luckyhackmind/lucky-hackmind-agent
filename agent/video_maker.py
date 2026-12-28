@@ -36,7 +36,7 @@ FADE = 0.35
 VO_LEAD, VO_TAIL = 0.45, 0.65
 MODEL_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 MODEL_FILES = ("kokoro-v1.0.onnx", "voices-v1.0.bin")
-WORDS_PER_SEC = 2.9          # Kokoro at speed 1.0 (measured); scaled by speed
+WORDS_PER_SEC = 2.27         # Kokoro at speed 1.0 (measured on a real day); scaled by speed
 
 
 # ---------------------------------------------------------------------------
@@ -53,6 +53,7 @@ class Scene:
     color: str = "accent"
     duration: float = 0.0         # filled in after the voice is made
     voice_seconds: float = 0.0
+    read_only_body: bool = False  # body is shown but not spoken: show it at once, give time to read
 
 
 def speakable(text: str) -> str:
@@ -98,7 +99,7 @@ def build_scenes(draft: dict[str, Any], brand: str, level: int = 0) -> list[Scen
         voice = f"{lead}, {item['card_title']}." + (f" {first}" if level < 2 and first else "")
         scenes.append(Scene("news", speakable(voice), pill=f"TOP STORY {i + 1}/{len(items)}",
                             title=item["card_title"], body=first, note=f"Source: {src}" if src else "",
-                            color="pink"))
+                            color="pink", read_only_body=level >= 2))
     if comp.get("lesson") and lesson:
         expl = comp["lesson"].get("explanation", "")
         keep = {0: 99, 1: 2, 2: 2, 3: 1}[min(level, 3)]
@@ -133,7 +134,7 @@ def estimate_seconds(scenes: list[Scene], speed: float) -> float:
 
 def choose_level(draft: dict[str, Any], brand: str, max_seconds: float, speed: float) -> int:
     for level in range(4):
-        if estimate_seconds(build_scenes(draft, brand, level), speed) <= max_seconds * 0.95:
+        if estimate_seconds(build_scenes(draft, brand, level), speed) <= max_seconds:
             return level
     return 3
 
@@ -399,7 +400,8 @@ class Painter:
             # lines appear in step with the narration (title is spoken first)
             span = speak * 0.85
             for i, ln in enumerate(blines):
-                la = appear(t, VO_LEAD + span * (0.15 + 0.85 * i / max(1, len(blines))), 0.35)
+                start = 0.5 if sc.read_only_body else VO_LEAD + span * (0.15 + 0.85 * i / max(1, len(blines)))
+                la = appear(t, start, 0.35)
                 ctx.set_source_rgba(*c["text"], la * pa); ctx.move_to(X0 + 30, yy); ctx.show_text(ln)
                 yy += bsize * 1.3
             y += box_h + 40
@@ -488,6 +490,8 @@ def render_video(draft: dict[str, Any], out_dir: Path, *, brand: str, theme: dic
         for s, (x, sr) in zip(scenes, clips):
             s.voice_seconds = len(x) / sr
             s.duration = max(3.0, round((VO_LEAD + s.voice_seconds + VO_TAIL) * FPS) / FPS)
+            if s.read_only_body and s.body:
+                s.duration = max(s.duration, 6.0)
         total = sum(s.duration for s in scenes)
         if total <= max_seconds or level >= 3:
             break
