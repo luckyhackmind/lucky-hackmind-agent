@@ -306,6 +306,40 @@
       "key": "failsafe-security/artex",
       "url": "https://github.com/failsafe-security/artex",
       "title": "failsafe-security/artex"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-28",
+      "title": "Vodafone data breach exposes banking details of some UK customers",
+      "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+      "url_norm": "https://bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers",
+      "cves": [],
+      "source": "BleepingComputer"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-28",
+      "title": "Rogers warns of data breach impacting internet and TV customers",
+      "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
+      "url_norm": "https://bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers",
+      "cves": [],
+      "source": "BleepingComputer"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-28",
+      "title": "[VIRTUAL EVENT] Know Your Attack Surface: Getting Ahead of Cyber Threats",
+      "url": "https://www.darkreading.com/events/virtual-event-know-your-attack-surface-getting-ahead-of-cyber-threats",
+      "url_norm": "https://darkreading.com/events/virtual-event-know-your-attack-surface-getting-ahead-of-cyber-threats",
+      "cves": [],
+      "source": "Dark Reading"
+    },
+    {
+      "type": "tool",
+      "date": "2026-12-28",
+      "key": "devzeroo/packettriage",
+      "url": "https://github.com/devzeroo/PacketTriage",
+      "title": "devzeroo/PacketTriage"
     }
   ]
 }
