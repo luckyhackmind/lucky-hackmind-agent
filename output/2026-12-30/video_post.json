@@ -1,0 +1,59 @@
+{
+  "title": "Day 10: Why Linux matters in security, explained simply",
+  "facebook": "🎓 Learn cybersecurity in simple words, one lesson a day.\nDay 10: Why Linux matters in security. Linux powers most servers and many security tools, so knowing it is like learning the language of the building you protect.\n\n📰 Top stories\n1. Nu.Validator flaw added to CISA's KEV list\n2. GLPI GenericObject plugin flaw is exploited\n3. Attackers exploit critical flaw in UI-TARS agent\n\n💡 Quick tip: Treat any service that accepts input from the internet as a risk: keep it patched, run it with minimal privileges, and expose it only to people who need it.\n\n🛠️ Tool of the Day: Priv-esc-auditor, Windows LPE checks (authorized use only)\n\n🔗 Sources\n• OverTheWire: Bandit wargame: https://overthewire.org/wargames/bandit/\n• CISA KEV: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-161211\n• CISA KEV: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-52728\n• BleepingComputer: https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/\n• Priv-esc-auditor: https://github.com/elsyegvirre/Priv-esc-auditor\n\nFollow Lucky Hackmind to learn something new every day.\n\n#CyberSecurity #InfoSec #Linux #KEV #Vulnerability",
+  "instagram": "🎓 Learn cybersecurity in simple words, one lesson a day.\nDay 10: Why Linux matters in security. Linux powers most servers and many security tools, so knowing it is like learning the language of the building you protect.\n\n📰 Top stories\n1. Nu.Validator flaw added to CISA's KEV list\n2. GLPI GenericObject plugin flaw is exploited\n3. Attackers exploit critical flaw in UI-TARS agent\n\n💡 Quick tip: Treat any service that accepts input from the internet as a risk: keep it patched, run it with minimal privileges, and expose it only to people who need it.\n\n🛠️ Tool of the Day: Priv-esc-auditor, Windows LPE checks (authorized use only)\n\nSources: OverTheWire: Bandit wargame, CISA KEV, BleepingComputer, Priv-esc-auditor\n🔗 Source links are in today's post on our Facebook page (Lucky Hackmind)\n\nFollow Lucky Hackmind to learn something new every day.\n\n#CyberSecurity #InfoSec #Linux #KEV #Vulnerability #AISecurity #BlueTeam #Windows #PrivilegeEscalation #LearnCybersecurity",
+  "linkedin": "Learn cybersecurity in simple words, one lesson a day.\nDay 10: Why Linux matters in security. Linux powers most servers and many security tools, so knowing it is like learning the language of the building you protect.\n\nTop stories\n1. Nu.Validator flaw added to CISA's KEV list\n2. GLPI GenericObject plugin flaw is exploited\n3. Attackers exploit critical flaw in UI-TARS agent\n\nQuick tip: Treat any service that accepts input from the internet as a risk: keep it patched, run it with minimal privileges, and expose it only to people who need it.\n\nTool of the Day: Priv-esc-auditor, Windows LPE checks (authorized use only)\n\nSources:\n• OverTheWire: Bandit wargame: https://overthewire.org/wargames/bandit/\n• CISA KEV: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-161211\n• CISA KEV: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-52728\n• BleepingComputer: https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/\n• Priv-esc-auditor: https://github.com/elsyegvirre/Priv-esc-auditor\n\nFollow along for a new lesson every day.",
+  "linkedin_hashtags": [
+    "#CyberSecurity",
+    "#InfoSec",
+    "#Linux",
+    "#KEV",
+    "#Vulnerability"
+  ],
+  "cover_ms": 2500,
+  "duration": 83.47,
+  "level": 0,
+  "scenes": [
+    {
+      "kind": "hook",
+      "voice": "Learn cybersecurity in simple words, one lesson a day. Today's lesson: Why Linux matters in security.",
+      "seconds": 7.8
+    },
+    {
+      "kind": "lesson",
+      "voice": "Linux powers most servers and many security tools, so knowing it is like learning the language of the building you protect. The command line gives precise control. You can practise safely and legally with OverTheWire's Bandit wargame, a beginner-friendly game.",
+      "seconds": 16.1
+    },
+    {
+      "kind": "news",
+      "voice": "Now, the top stories. First, Nu.Validator flaw added to CISA's KEV list. CISA flagged a code-generation weakness in Nu.Validator as exploited.",
+      "seconds": 11.13
+    },
+    {
+      "kind": "news",
+      "voice": "Second, GLPI GenericObject plugin flaw is exploited. CISA listed a GenericObject plugin flaw for GLPI as exploited.",
+      "seconds": 10.47
+    },
+    {
+      "kind": "news",
+      "voice": "Third, Attackers exploit critical flaw in UI-TARS agent. A critical vulnerability in UI-TARS, ByteDance's open-source AI agent project, is reportedly being used in real attacks.",
+      "seconds": 13.6
+    },
+    {
+      "kind": "tip",
+      "voice": "Here's a quick security tip. Treat any service that accepts input from the internet as a risk: keep it patched, run it with minimal privileges, and expose it only to people who need it.",
+      "seconds": 11.87
+    },
+    {
+      "kind": "tool",
+      "voice": "And the tool of the day: Priv-esc-auditor, Windows LPE checks. For authorized use only.",
+      "seconds": 6.57
+    },
+    {
+      "kind": "outro",
+      "voice": "Sources are in the caption. Follow Lucky Hackmind to learn something new every day.",
+      "seconds": 5.93
+    }
+  ],
+  "video_url": "https://luckyhackmind.github.io/lucky-hackmind-agent/videos/2026-12-30.mp4"
+}

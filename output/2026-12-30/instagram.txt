@@ -1,0 +1,22 @@
+🛡️ Daily Cyber Brief · Wed, 30 Dec 2026
+
+📰 Top stories
+1. Nu.Validator flaw added to CISA's KEV list: CISA flagged a code-generation weakness in Nu.Validator as exploited. An unauthenticated remote attacker could send a malicious schema to an exposed checker web service and run commands as the service user.
+2. GLPI GenericObject plugin flaw is exploited: CISA listed a GenericObject plugin flaw for GLPI as exploited. A user allowed to edit object types can inject PHP into locale files. It has also been chained with an authorization weakness for unauthenticated remote code execution.
+3. Attackers exploit critical flaw in UI-TARS agent: A critical vulnerability in UI-TARS, ByteDance's open-source AI agent project, is reportedly being used in real attacks. It lets attackers run commands without needing to sign in.
+
+🤖 AI update: Claude adds a document workspace. Claude now offers an office-style tool for building shareable documents beside the chatbot.
+
+🛠️ Tool of the Day: Priv-esc-auditor. Audits Windows systems for local privilege escalation weaknesses such as unquoted service paths and insecure service permissions, and can automatically remediate the issues it finds.
+(Authorized use only.)
+
+🎓 Learning Pathway · Day 10: Why Linux matters in security
+Linux powers most servers and many security tools, so knowing it is like learning the language of the building you protect. The command line gives precise control. You can practise safely and legally with OverTheWire's Bandit wargame, a beginner-friendly game.
+Free resource: OverTheWire: Bandit wargame
+
+💡 Tip: Treat any service that accepts input from the internet as a risk: keep it patched, run it with minimal privileges, and expose it only to people who need it.
+
+Sources: CISA KEV, BleepingComputer, The Verge (AI), GitHub
+🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio
+
+#CyberSecurity #InfoSec #Linux #KEV #Vulnerability #AISecurity #BlueTeam #Windows #PrivilegeEscalation #LearnCybersecurity

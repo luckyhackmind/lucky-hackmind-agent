@@ -1,0 +1,43 @@
+🛡️ Daily Cyber Brief · Wed, 30 Dec 2026
+
+📰 TOP 3 CYBER NEWS
+
+1. Nu.Validator flaw added to CISA's KEV list
+CISA flagged a code-generation weakness in Nu.Validator as exploited. An unauthenticated remote attacker could send a malicious schema to an exposed checker web service and run commands as the service user.
+Why it matters: Anyone hosting a Nu.Validator checker service should apply the vendor's mitigations promptly and follow CISA's forensic triage guidance.
+Source: CISA KEV · https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-161211
+
+2. GLPI GenericObject plugin flaw is exploited
+CISA listed a GenericObject plugin flaw for GLPI as exploited. A user allowed to edit object types can inject PHP into locale files. It has also been chained with an authorization weakness for unauthenticated remote code execution.
+Why it matters: GLPI administrators using this plugin should apply vendor mitigations and review who holds permission to update object types.
+Source: CISA KEV · https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-52728
+
+3. Attackers exploit critical flaw in UI-TARS agent
+A critical vulnerability in UI-TARS, ByteDance's open-source AI agent project, is reportedly being used in real attacks. It lets attackers run commands without needing to sign in.
+Why it matters: Anyone running UI-TARS should check for vendor fixes, limit network exposure of the agent, and watch for unexpected activity.
+Source: BleepingComputer · https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/
+
+🤖 AI UPDATE
+Claude adds a document workspace
+Claude now offers an office-style tool for building shareable documents beside the chatbot. The author finds the idea sensible, yet felt uneasy about what it might do to the quality of workplace writing.
+Why it matters: Review AI-drafted documents carefully before sharing, and check what data you paste into any assistant at work.
+Source: The Verge (AI) · https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop
+
+🛠️ TOOL OF THE DAY: Priv-esc-auditor
+Audits Windows systems for local privilege escalation weaknesses such as unquoted service paths and insecure service permissions, and can automatically remediate the issues it finds.
+Blue teamers and Windows administrators hardening systems they own or are authorized to assess.
+408 GitHub stars · MIT license
+https://github.com/elsyegvirre/Priv-esc-auditor
+For learning, defence and authorized testing only.
+
+🎓 LEARNING PATHWAY · Day 10: Why Linux matters in security
+Linux powers most servers and many security tools, so knowing it is like learning the language of the building you protect. The command line gives precise control. You can practise safely and legally with OverTheWire's Bandit wargame, a beginner-friendly game.
+Free resource: OverTheWire: Bandit wargame
+https://overthewire.org/wargames/bandit/
+
+💡 TIP OF THE DAY
+Treat any service that accepts input from the internet as a risk: keep it patched, run it with minimal privileges, and expose it only to people who need it.
+
+Follow Lucky Hackmind for a new brief every morning.
+
+#CyberSecurity #InfoSec #Linux #KEV #Vulnerability

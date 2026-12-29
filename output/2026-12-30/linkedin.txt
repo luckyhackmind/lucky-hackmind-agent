@@ -1,0 +1,26 @@
+Daily Cyber Brief | Wed, 30 Dec 2026
+
+Top 3 in cybersecurity today:
+
+1. Nu.Validator flaw added to CISA's KEV list
+CISA flagged a code-generation weakness in Nu.Validator as exploited.
+https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-161211
+
+2. GLPI GenericObject plugin flaw is exploited
+CISA listed a GenericObject plugin flaw for GLPI as exploited.
+https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-52728
+
+3. Attackers exploit critical flaw in UI-TARS agent
+A critical vulnerability in UI-TARS, ByteDance's open-source AI agent project, is reportedly being used in real attacks.
+https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/
+
+AI update: Claude adds a document workspace
+https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop
+
+Tool of the Day: Priv-esc-auditor (408 GitHub stars). Authorized use only.
+https://github.com/elsyegvirre/Priv-esc-auditor
+
+Learning Pathway, Day 10: Why Linux matters in security
+Free resource: https://overthewire.org/wargames/bandit/
+
+#CyberSecurity #InfoSec #Linux #KEV #Vulnerability

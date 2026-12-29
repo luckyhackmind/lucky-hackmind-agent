@@ -1,0 +1,258 @@
+{
+  "status": "ready",
+  "date": "2026-12-30",
+  "created_at": "2026-12-29T22:35:07.970573+00:00",
+  "day_number": 10,
+  "drafted_at_index": 9,
+  "news": [
+    {
+      "title": "CISA adds CVE-2026-161211 (Validator Nu.Validator) to Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-161211",
+      "source": "CISA KEV",
+      "published": "2026-12-29T00:00:00+00:00",
+      "summary": "Validator Nu.Validator Improper Control of Generation of Code Vulnerability. Validator Nu.Validator contains an improper control of generation of code vulnerability which can allow an unauthenticated remote attacker to supply a malicious schema to an affected checker web service, which can result in arbitrary command execution in the context of the user running the checker service. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or disc",
+      "category": "kev",
+      "weight": 1.25,
+      "cves": [
+        "CVE-2026-161211",
+        "CVE-2020-15175",
+        "CVE-2026-52728",
+        "CVE-2026-149358"
+      ],
+      "in_kev": true,
+      "score": 75.97,
+      "also_covered_by": [
+        "CISA Advisories"
+      ]
+    },
+    {
+      "title": "CISA adds CVE-2026-52728 (pluginsGLPI GenericObject) to Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-52728",
+      "source": "CISA KEV",
+      "published": "2026-12-29T00:00:00+00:00",
+      "summary": "pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability. pluginsGLPI GenericObject contains an improper control of generation of code vulnerability in object-type name handling. An authenticated user with permission to update GenericObject object types can inject PHP code into generated locale files, leading to arbitrary code execution in the web-server context. The vulnerability has been observed chained with a separate authorization weakness to achieve unauthenticated remote code execution. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes)",
+      "category": "kev",
+      "weight": 1.25,
+      "cves": [
+        "CVE-2026-52728"
+      ],
+      "in_kev": true,
+      "score": 71.97,
+      "also_covered_by": []
+    },
+    {
+      "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+      "source": "BleepingComputer",
+      "published": "2026-12-29T19:17:32+00:00",
+      "summary": "A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands without authentication. [...]",
+      "category": "news",
+      "weight": 1.15,
+      "cves": [
+        "CVE-2026-81735"
+      ],
+      "in_kev": false,
+      "score": 51.4,
+      "also_covered_by": [
+        "The Hacker News"
+      ]
+    }
+  ],
+  "ai": [
+    {
+      "title": "Claude’s office suite is a logical step toward workplace slopification",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
+      "source": "The Verge (AI)",
+      "published": "2026-12-29T13:00:00+00:00",
+      "summary": "Claude's version of Google Docs makes perfect sense. If you spend a lot of time with Claude at work, and I know people who do, then why not have a handy place to build shareable documents right alongside the chatbot? But something slippery nagged at me as I tried using Claude's office suite over the […]",
+      "category": "ai",
+      "weight": 1.0,
+      "cves": [],
+      "in_kev": false,
+      "score": 22.8,
+      "also_covered_by": []
+    }
+  ],
+  "tool": {
+    "name": "Priv-esc-auditor",
+    "full_name": "elsyegvirre/Priv-esc-auditor",
+    "url": "https://github.com/elsyegvirre/Priv-esc-auditor",
+    "description": "Windows local privilege escalation (LPE) auditor and auto-remediator that detects and patches Unquoted Service Paths and insecure service permissions.",
+    "stars": 408,
+    "license": "MIT",
+    "topics": [
+      "blue-team",
+      "blue-team-tool",
+      "blue-teams",
+      "hardening",
+      "indows-security",
+      "privilege-escalation",
+      "privilege-escalation-linux",
+      "privilege-escalation-tool",
+      "vulnerability-scanner",
+      "vulnerability-scanner-tools",
+      "vulnerability-scanners"
+    ],
+    "language": "",
+    "created_at": "2026-12-28T17:24:40Z",
+    "pushed_at": "2026-12-28T17:31:25Z",
+    "score": 69.11
+  },
+  "lesson": {
+    "day": 10,
+    "index": 9,
+    "module": "Linux Foundations",
+    "title": "Why Linux matters in security",
+    "concept": "Why most servers and security tools run on Linux, and how to practise the command line safely in a legal game.",
+    "resource_name": "OverTheWire: Bandit wargame",
+    "resource_url": "https://overthewire.org/wargames/bandit/"
+  },
+  "components": {
+    "news": [
+      {
+        "ref": "N1",
+        "card_title": "Nu.Validator flaw added to CISA's KEV list",
+        "summary": "CISA flagged a code-generation weakness in Nu.Validator as exploited. An unauthenticated remote attacker could send a malicious schema to an exposed checker web service and run commands as the service user.",
+        "why_it_matters": "Anyone hosting a Nu.Validator checker service should apply the vendor's mitigations promptly and follow CISA's forensic triage guidance."
+      },
+      {
+        "ref": "N2",
+        "card_title": "GLPI GenericObject plugin flaw is exploited",
+        "summary": "CISA listed a GenericObject plugin flaw for GLPI as exploited. A user allowed to edit object types can inject PHP into locale files. It has also been chained with an authorization weakness for unauthenticated remote code execution.",
+        "why_it_matters": "GLPI administrators using this plugin should apply vendor mitigations and review who holds permission to update object types."
+      },
+      {
+        "ref": "N3",
+        "card_title": "Attackers exploit critical flaw in UI-TARS agent",
+        "summary": "A critical vulnerability in UI-TARS, ByteDance's open-source AI agent project, is reportedly being used in real attacks. It lets attackers run commands without needing to sign in.",
+        "why_it_matters": "Anyone running UI-TARS should check for vendor fixes, limit network exposure of the agent, and watch for unexpected activity."
+      }
+    ],
+    "ai": [
+      {
+        "ref": "A1",
+        "card_title": "Claude adds a document workspace",
+        "summary": "Claude now offers an office-style tool for building shareable documents beside the chatbot. The author finds the idea sensible, yet felt uneasy about what it might do to the quality of workplace writing.",
+        "why_it_matters": "Review AI-drafted documents carefully before sharing, and check what data you paste into any assistant at work."
+      }
+    ],
+    "tool": {
+      "card_title": "Priv-esc-auditor: Windows LPE checks",
+      "what_it_does": "Audits Windows systems for local privilege escalation weaknesses such as unquoted service paths and insecure service permissions, and can automatically remediate the issues it finds.",
+      "who_its_for": "Blue teamers and Windows administrators hardening systems they own or are authorized to assess."
+    },
+    "lesson": {
+      "explanation": "Linux powers most servers and many security tools, so knowing it is like learning the language of the building you protect. The command line gives precise control. You can practise safely and legally with OverTheWire's Bandit wargame, a beginner-friendly game."
+    },
+    "tip": "Treat any service that accepts input from the internet as a risk: keep it patched, run it with minimal privileges, and expose it only to people who need it.",
+    "hashtags": [
+      "#CyberSecurity",
+      "#InfoSec",
+      "#Linux",
+      "#KEV",
+      "#Vulnerability",
+      "#AISecurity",
+      "#BlueTeam",
+      "#Windows",
+      "#PrivilegeEscalation",
+      "#LearnCybersecurity"
+    ],
+    "alt_text": "Daily cybersecurity roundup card covering three exploited vulnerabilities, a Claude document tool, the Priv-esc-auditor defensive tool, and a Linux basics lesson using the Bandit wargame."
+  },
+  "posts": {
+    "date": "2026-12-30",
+    "day_number": 10,
+    "facebook": "🛡️ Daily Cyber Brief · Wed, 30 Dec 2026\n\n📰 TOP 3 CYBER NEWS\n\n1. Nu.Validator flaw added to CISA's KEV list\nCISA flagged a code-generation weakness in Nu.Validator as exploited. An unauthenticated remote attacker could send a malicious schema to an exposed checker web service and run commands as the service user.\nWhy it matters: Anyone hosting a Nu.Validator checker service should apply the vendor's mitigations promptly and follow CISA's forensic triage guidance.\nSource: CISA KEV · https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-161211\n\n2. GLPI GenericObject plugin flaw is exploited\nCISA listed a GenericObject plugin flaw for GLPI as exploited. A user allowed to edit object types can inject PHP into locale files. It has also been chained with an authorization weakness for unauthenticated remote code execution.\nWhy it matters: GLPI administrators using this plugin should apply vendor mitigations and review who holds permission to update object types.\nSource: CISA KEV · https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-52728\n\n3. Attackers exploit critical flaw in UI-TARS agent\nA critical vulnerability in UI-TARS, ByteDance's open-source AI agent project, is reportedly being used in real attacks. It lets attackers run commands without needing to sign in.\nWhy it matters: Anyone running UI-TARS should check for vendor fixes, limit network exposure of the agent, and watch for unexpected activity.\nSource: BleepingComputer · https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/\n\n🤖 AI UPDATE\nClaude adds a document workspace\nClaude now offers an office-style tool for building shareable documents beside the chatbot. The author finds the idea sensible, yet felt uneasy about what it might do to the quality of workplace writing.\nWhy it matters: Review AI-drafted documents carefully before sharing, and check what data you paste into any assistant at work.\nSource: The Verge (AI) · https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop\n\n🛠️ TOOL OF THE DAY: Priv-esc-auditor\nAudits Windows systems for local privilege escalation weaknesses such as unquoted service paths and insecure service permissions, and can automatically remediate the issues it finds.\nBlue teamers and Windows administrators hardening systems they own or are authorized to assess.\n408 GitHub stars · MIT license\nhttps://github.com/elsyegvirre/Priv-esc-auditor\nFor learning, defence and authorized testing only.\n\n🎓 LEARNING PATHWAY · Day 10: Why Linux matters in security\nLinux powers most servers and many security tools, so knowing it is like learning the language of the building you protect. The command line gives precise control. You can practise safely and legally with OverTheWire's Bandit wargame, a beginner-friendly game.\nFree resource: OverTheWire: Bandit wargame\nhttps://overthewire.org/wargames/bandit/\n\n💡 TIP OF THE DAY\nTreat any service that accepts input from the internet as a risk: keep it patched, run it with minimal privileges, and expose it only to people who need it.\n\nFollow Lucky Hackmind for a new brief every morning.\n\n#CyberSecurity #InfoSec #Linux #KEV #Vulnerability",
+    "instagram": "🛡️ Daily Cyber Brief · Wed, 30 Dec 2026\n\n📰 Top stories\n1. Nu.Validator flaw added to CISA's KEV list: CISA flagged a code-generation weakness in Nu.Validator as exploited. An unauthenticated remote attacker could send a malicious schema to an exposed checker web service and run commands as the service user.\n2. GLPI GenericObject plugin flaw is exploited: CISA listed a GenericObject plugin flaw for GLPI as exploited. A user allowed to edit object types can inject PHP into locale files. It has also been chained with an authorization weakness for unauthenticated remote code execution.\n3. Attackers exploit critical flaw in UI-TARS agent: A critical vulnerability in UI-TARS, ByteDance's open-source AI agent project, is reportedly being used in real attacks. It lets attackers run commands without needing to sign in.\n\n🤖 AI update: Claude adds a document workspace. Claude now offers an office-style tool for building shareable documents beside the chatbot.\n\n🛠️ Tool of the Day: Priv-esc-auditor. Audits Windows systems for local privilege escalation weaknesses such as unquoted service paths and insecure service permissions, and can automatically remediate the issues it finds.\n(Authorized use only.)\n\n🎓 Learning Pathway · Day 10: Why Linux matters in security\nLinux powers most servers and many security tools, so knowing it is like learning the language of the building you protect. The command line gives precise control. You can practise safely and legally with OverTheWire's Bandit wargame, a beginner-friendly game.\nFree resource: OverTheWire: Bandit wargame\n\n💡 Tip: Treat any service that accepts input from the internet as a risk: keep it patched, run it with minimal privileges, and expose it only to people who need it.\n\nSources: CISA KEV, BleepingComputer, The Verge (AI), GitHub\n🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio\n\n#CyberSecurity #InfoSec #Linux #KEV #Vulnerability #AISecurity #BlueTeam #Windows #PrivilegeEscalation #LearnCybersecurity",
+    "linkedin_body": "Daily Cyber Brief | Wed, 30 Dec 2026\n\nTop 3 in cybersecurity today:\n\n1. Nu.Validator flaw added to CISA's KEV list\nCISA flagged a code-generation weakness in Nu.Validator as exploited.\nhttps://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-161211\n\n2. GLPI GenericObject plugin flaw is exploited\nCISA listed a GenericObject plugin flaw for GLPI as exploited.\nhttps://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-52728\n\n3. Attackers exploit critical flaw in UI-TARS agent\nA critical vulnerability in UI-TARS, ByteDance's open-source AI agent project, is reportedly being used in real attacks.\nhttps://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/\n\nAI update: Claude adds a document workspace\nhttps://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop\n\nTool of the Day: Priv-esc-auditor (408 GitHub stars). Authorized use only.\nhttps://github.com/elsyegvirre/Priv-esc-auditor\n\nLearning Pathway, Day 10: Why Linux matters in security\nFree resource: https://overthewire.org/wargames/bandit/",
+    "linkedin_hashtags": [
+      "#CyberSecurity",
+      "#InfoSec",
+      "#Linux",
+      "#KEV",
+      "#Vulnerability"
+    ],
+    "alt_text": "Daily cybersecurity roundup card covering three exploited vulnerabilities, a Claude document tool, the Priv-esc-auditor defensive tool, and a Linux basics lesson using the Bandit wargame.",
+    "warnings": []
+  },
+  "image_url": "https://luckyhackmind.github.io/lucky-hackmind-agent/cards/2026-12-30.jpg",
+  "selection": {
+    "news": [
+      {
+        "title": "CISA adds CVE-2026-161211 (Validator Nu.Validator) to Known Exploited Vulnerabilities",
+        "source": "CISA KEV",
+        "score": 75.97,
+        "why": [
+          "source weight 1.25",
+          "CVE in CISA KEV (+30)",
+          "exploited signal ['exploited'] (+25)",
+          "has CVE ID (+4)",
+          "covered by 2 outlets (+4)",
+          "recency +0.5"
+        ]
+      },
+      {
+        "title": "CISA adds CVE-2026-52728 (pluginsGLPI GenericObject) to Known Exploited Vulnerabilities",
+        "source": "CISA KEV",
+        "score": 71.97,
+        "why": [
+          "source weight 1.25",
+          "CVE in CISA KEV (+30)",
+          "exploited signal ['exploited'] (+25)",
+          "has CVE ID (+4)",
+          "recency +0.5"
+        ]
+      },
+      {
+        "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+        "source": "BleepingComputer",
+        "score": 51.4,
+        "why": [
+          "source weight 1.15",
+          "exploited signal ['exploited'] (+25)",
+          "has CVE ID (+4)",
+          "covered by 2 outlets (+4)",
+          "recency +6.9"
+        ]
+      }
+    ],
+    "runner_ups": [
+      {
+        "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+        "source": "BleepingComputer",
+        "score": 51.4
+      },
+      {
+        "title": "Red Hat Investigating Ansible Galaxy Hack",
+        "source": "SecurityWeek",
+        "score": 50.81
+      },
+      {
+        "title": "CISA confirms SonicWall auth bypass now exploited in attacks",
+        "source": "BleepingComputer",
+        "score": 48.06
+      },
+      {
+        "title": "Laravel Livewire Patches Critical Flaw That Could Let Unauthenticated Attackers Execute PHP Code",
+        "source": "The Hacker News",
+        "score": 47.65
+      },
+      {
+        "title": "CISA Warns of Active Attacks Exploiting SonicWall, Movable Type, and Rocket Software Flaws",
+        "source": "The Hacker News",
+        "score": 47.49
+      }
+    ],
+    "candidates": {
+      "news": 48,
+      "ai": 4,
+      "tools": 92
+    }
+  },
+  "feed_errors": [],
+  "video": {
+    "status": "ready",
+    "url": "https://luckyhackmind.github.io/lucky-hackmind-agent/videos/2026-12-30.mp4",
+    "duration": 83.47
+  }
+}
