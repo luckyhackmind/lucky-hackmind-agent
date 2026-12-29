@@ -1,5 +1,5 @@
 {
-  "next_index": 8,
+  "next_index": 9,
   "cycle": 1,
   "history": [
     {
@@ -41,6 +41,11 @@
       "date": "2026-12-28",
       "day": 8,
       "title": "Firewalls"
+    },
+    {
+      "date": "2026-12-29",
+      "day": 9,
+      "title": "VPNs"
     }
   ]
 }

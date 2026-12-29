@@ -340,6 +340,55 @@
       "key": "devzeroo/packettriage",
       "url": "https://github.com/devzeroo/PacketTriage",
       "title": "devzeroo/PacketTriage"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-29",
+      "title": "CISA adds CVE-2026-152654 (SonicWall SMA1000 Appliances) to Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152654",
+      "url_norm": "https://cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152654",
+      "cves": [
+        "CVE-2026-152654",
+        "CVE-2026-139968",
+        "CVE-2026-155261"
+      ],
+      "source": "CISA KEV"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-29",
+      "title": "CISA adds CVE-2026-155261 (Rocket Software Rocket Terminal Emulator) to Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155261",
+      "url_norm": "https://cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155261",
+      "cves": [
+        "CVE-2026-155261"
+      ],
+      "source": "CISA KEV"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-29",
+      "title": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More",
+      "url": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
+      "url_norm": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
+      "cves": [],
+      "source": "The Hacker News"
+    },
+    {
+      "type": "ai",
+      "date": "2026-12-29",
+      "title": "Trump refuses to sign tougher AI export control bill — but will let it become law",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+      "url_norm": "https://theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+      "cves": [],
+      "source": "The Verge (AI)"
+    },
+    {
+      "type": "tool",
+      "date": "2026-12-29",
+      "key": "shirudo-dev/shirudo",
+      "url": "https://github.com/shirudo-dev/shirudo",
+      "title": "shirudo-dev/shirudo"
     }
   ]
 }

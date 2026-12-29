@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-29",
+  "dry_run": false,
+  "published_at": "2026-12-29T02:52:31.966464+00:00",
+  "results": [
+    {
+      "platform": "facebook",
+      "ok": true,
+      "post_id": "1576995685486305_122109961761582836",
+      "url": "https://www.facebook.com/1576995685486305_122109961761582836",
+      "error": "",
+      "skipped": false
+    },
+    {
+      "platform": "instagram",
+      "ok": true,
+      "post_id": "18009161613011072",
+      "url": "https://www.instagram.com/p/DhhDFtymAZW/",
+      "error": "",
+      "skipped": false
+    },
+    {
+      "platform": "linkedin",
+      "ok": true,
+      "post_id": "urn:li:share:7543509290624679936",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7543509290624679936/",
+      "error": "",
+      "skipped": false
+    }
+  ],
+  "selection": {
+    "news": [
+      {
+        "title": "CISA adds CVE-2026-152654 (SonicWall SMA1000 Appliances) to Known Exploited Vulnerabilities",
+        "source": "CISA KEV",
+        "score": 83.93,
+        "why": [
+          "source weight 1.25",
+          "CVE in CISA KEV (+30)",
+          "exploited signal ['exploited'] (+25)",
+          "widely used software ['SonicWall'] (+8)",
+          "has CVE ID (+4)",
+          "covered by 2 outlets (+4)",
+          "recency +0.4"
+        ]
+      },
+      {
+        "title": "CISA adds CVE-2026-155261 (Rocket Software Rocket Terminal Emulator) to Known Exploited Vulnerabilities",
+        "source": "CISA KEV",
+        "score": 71.93,
+        "why": [
+          "source weight 1.25",
+          "CVE in CISA KEV (+30)",
+          "exploited signal ['exploited'] (+25)",
+          "has CVE ID (+4)",
+          "recency +0.4"
+        ]
+      },
+      {
+        "title": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More",
+        "source": "The Hacker News",
+        "score": 53.1,
+        "why": [
+          "source weight 1",
+          "exploited signal ['0-day'] (+25)",
+          "breach signal ['breach'] (+12)",
+          "recency +6.1"
+        ]
+      }
+    ],
+    "runner_ups": [
+      {
+        "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
+        "source": "BleepingComputer",
+        "score": 43.6
+      },
+      {
+        "title": "PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks",
+        "source": "SecurityWeek",
+        "score": 37.92
+      },
+      {
+        "title": "Blackboard confirms security breach behind global LMS outage",
+        "source": "BleepingComputer",
+        "score": 31.14
+      },
+      {
+        "title": "Cyberattack disrupts access to hundreds of scientific journals",
+        "source": "The Record",
+        "score": 29.76
+      },
+      {
+        "title": "Mistral AI discloses breach, asks users to rotate credentials",
+        "source": "BleepingComputer",
+        "score": 29.18
+      }
+    ],
+    "candidates": {
+      "news": 35,
+      "ai": 5,
+      "tools": 93
+    }
+  },
+  "feed_errors": [],
+  "posts": {
+    "facebook": "🛡️ Daily Cyber Brief · Tue, 29 Dec 2026\n\n📰 TOP 3 CYBER NEWS\n\n1. SonicWall SMA1000 flaw added to CISA KEV list\nCISA added a SonicWall SMA1000 management console flaw to its list of exploited vulnerabilities. An unauthenticated remote attacker who can reach the management interface could read configuration and change security settings.\nWhy it matters: Organizations running SMA1000 should follow vendor mitigation guidance and keep the management interface away from untrusted networks.\nSource: CISA KEV · https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152654\n\n2. Rocket Terminal Emulator flaw now actively exploited\nCISA listed a missing authentication issue in Rocket Terminal Emulator Web Edition. An unauthenticated remote attacker could use the application as a relay to open network connections to systems it can reach, including normally unreachable ones.\nWhy it matters: Teams using RTE Web should apply vendor mitigations promptly and review which internal networks the application can reach.\nSource: CISA KEV · https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155261\n\n3. Weekly recap: attackers often enter via trusted tools\nThe Hacker News weekly recap highlights incidents where the entry point was an unexpected tool, such as a code-checking utility for web pages or a developer build-monitoring tool, alongside email theft aimed at bank details.\nWhy it matters: Security and developer tools are part of your attack surface, so keep them patched, monitored and tightly access-controlled.\nSource: The Hacker News · https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html\n\n🤖 AI UPDATE\nAI chip export bill to become law unsigned\nPresident Trump said he will not sign a bill restricting China's access to advanced AI chips, but he will let it become law. He criticized the measure and its possible effect on relations with China.\nWhy it matters: Companies that build or buy AI hardware may face tighter export rules, so supply and compliance planning could be affected.\nSource: The Verge (AI) · https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act\n\n🛠️ TOOL OF THE DAY: Shirudo\nShirudo is an open-source, C-based security platform that uses eBPF in the Linux kernel, with topics covering observability, LSM hooks and live patching.\nDefenders and learners exploring kernel-level monitoring in lab or authorized environments.\n3.0k GitHub stars · BSD-2-Clause license · C\nhttps://github.com/shirudo-dev/shirudo\nFor learning, defence and authorized testing only.\n\n🎓 LEARNING PATHWAY · Day 9: VPNs\nA VPN creates an encrypted tunnel between your device and another network, like a sealed pipe through a public street. It protects traffic from snooping on untrusted networks, but it does not stop malware, phishing or make you anonymous. Companies use VPNs so staff can reach internal systems remotely.\nFree resource: Cloudflare Learning: What is a VPN?\nhttps://www.cloudflare.com/learning/access-management/what-is-a-vpn/\n\n💡 TIP OF THE DAY\nKeep remote-access gear such as VPNs and admin consoles patched, restrict management interfaces to trusted networks, and enable multi-factor authentication wherever possible.\n\nFollow Lucky Hackmind for a new brief every morning.\n\n#CyberSecurity #InfoSec #CISA #KEV #VulnerabilityManagement",
+    "instagram": "🛡️ Daily Cyber Brief · Tue, 29 Dec 2026\n\n📰 Top stories\n1. SonicWall SMA1000 flaw added to CISA KEV list: CISA added a SonicWall SMA1000 management console flaw to its list of exploited vulnerabilities. An unauthenticated remote attacker who can reach the management interface could read configuration and change security settings.\n2. Rocket Terminal Emulator flaw now actively exploited: CISA listed a missing authentication issue in Rocket Terminal Emulator Web Edition. An unauthenticated remote attacker could use the application as a relay to open network connections to systems it can reach, including normally unreachable ones.\n3. Weekly recap: attackers often enter via trusted tools: The Hacker News weekly recap highlights incidents where the entry point was an unexpected tool, such as a code-checking utility for web pages or a developer build-monitoring tool, alongside email theft aimed at bank details.\n\n🤖 AI update: AI chip export bill to become law unsigned. President Trump said he will not sign a bill restricting China's access to advanced AI chips, but he will let it become law.\n\n🛠️ Tool of the Day: Shirudo. Shirudo is an open-source, C-based security platform that uses eBPF in the Linux kernel, with topics covering observability, LSM hooks and live patching.\n(Authorized use only.)\n\n🎓 Learning Pathway · Day 9: VPNs\nA VPN creates an encrypted tunnel between your device and another network, like a sealed pipe through a public street. It protects traffic from snooping on untrusted networks, but it does not stop malware, phishing or make you anonymous. Companies use VPNs so staff can reach internal systems remotely.\nFree resource: Cloudflare Learning: What is a VPN?\n\n💡 Tip: Keep remote-access gear such as VPNs and admin consoles patched, restrict management interfaces to trusted networks, and enable multi-factor authentication wherever possible.\n\nSources: CISA KEV, The Hacker News, The Verge (AI), GitHub\n🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio\n\n#CyberSecurity #InfoSec #CISA #KEV #VulnerabilityManagement #SonicWall #VPN #AI #eBPF #BlueTeam",
+    "linkedin": "Daily Cyber Brief | Tue, 29 Dec 2026\n\nTop 3 in cybersecurity today:\n\n1. SonicWall SMA1000 flaw added to CISA KEV list\nCISA added a SonicWall SMA1000 management console flaw to its list of exploited vulnerabilities.\nhttps://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-152654\n\n2. Rocket Terminal Emulator flaw now actively exploited\nCISA listed a missing authentication issue in Rocket Terminal Emulator Web Edition.\nhttps://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-155261\n\n3. Weekly recap: attackers often enter via trusted tools\nThe Hacker News weekly recap highlights incidents where the entry point was an unexpected tool, such as a code-checking utility for web pages or a developer build-monitoring tool, alongside email theft aimed at bank details.\nhttps://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html\n\nAI update: AI chip export bill to become law unsigned\nhttps://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act\n\nTool of the Day: Shirudo (3.0k GitHub stars). Authorized use only.\nhttps://github.com/shirudo-dev/shirudo\n\nLearning Pathway, Day 9: VPNs\nFree resource: https://www.cloudflare.com/learning/access-management/what-is-a-vpn/\n\n#CyberSecurity #InfoSec #CISA #KEV #VulnerabilityManagement"
+  }
+}
