@@ -104,14 +104,15 @@ jobs:
 
       - name: Build the Pages site (image cards + videos)
         if: steps.draft.outputs.status == 'ready'
-        run: |
-          rm -rf _site && cp -r docs _site && mkdir -p _site/videos
-          D="${{ steps.draft.outputs.date }}"
-          if [ -f "output/$D/video.mp4" ]; then cp "output/$D/video.mp4" "_site/videos/$D.mp4"; fi
-          for f in output/videos/*/video.mp4; do
-            [ -f "$f" ] && cp "$f" "_site/videos/$(basename "$(dirname "$f")").mp4"
-          done
-          ls -la _site/videos
+        run: bash scripts/build_site.sh
+
+      - name: Keep a copy of the video on the run page (7 days)
+        if: steps.draft.outputs.status == 'ready' && hashFiles(format('output/{0}/video.mp4', steps.draft.outputs.date)) != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ steps.draft.outputs.date }}
+          path: output/${{ steps.draft.outputs.date }}/video.mp4
+          retention-days: 7
 
       - name: Upload the site for GitHub Pages
         if: steps.draft.outputs.status == 'ready'

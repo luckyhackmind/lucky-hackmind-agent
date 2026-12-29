@@ -36,16 +36,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Build the Pages site
-        run: |
-          rm -rf _site && cp -r docs _site && mkdir -p _site/videos
-          for f in output/videos/*/video.mp4; do
-            [ -f "$f" ] && cp "$f" "_site/videos/$(basename "$(dirname "$f")").mp4"
-          done
-          owner="${GITHUB_REPOSITORY%%/*}"; repo="${GITHUB_REPOSITORY#*/}"
-          base="https://${owner,,}.github.io/${repo}"
-          today=$(TZ=Asia/Tokyo date +%F)
-          curl -fsSL "$base/videos/$today.mp4" -o "_site/videos/$today.mp4" || rm -f "_site/videos/$today.mp4"
-          ls -la _site/videos
+        run: bash scripts/build_site.sh
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

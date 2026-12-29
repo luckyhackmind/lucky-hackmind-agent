@@ -2,7 +2,7 @@ name: Tests
 
 on:
   push:
-    paths: ["agent/**", "tests/**", "config/**", "requirements*.txt"]
+    paths: ["agent/**", "tests/**", "config/**", "scripts/**", "requirements*.txt", ".github/workflows/**"]
   pull_request:
   workflow_dispatch:
 
@@ -18,5 +18,10 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Video tools (so the video test really renders)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg libcairo2 fontconfig
+          mkdir -p ~/.local/share/fonts && cp assets/fonts/*.otf assets/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f
+      - run: pip install -r requirements.txt -r requirements-video.txt -r requirements-dev.txt
       - run: python -m pytest -q

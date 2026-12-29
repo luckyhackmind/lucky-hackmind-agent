@@ -1,0 +1,90 @@
+# Make a day's video again from its draft (for example after changing the video
+# style), and put the new video on GitHub Pages. Nothing is posted here: the
+# evening "Daily video post" posts it as usual (only if you approved that
+# day's post). Refused if that day's video was already posted.
+
+name: Remake a daily video
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Day to remake, YYYY-MM-DD (empty = today in Japan)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-and-state
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Video tools (ffmpeg, fonts, voice engine)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg libcairo2 fontconfig
+          mkdir -p ~/.local/share/fonts && cp assets/fonts/*.otf assets/fonts/*.ttf ~/.local/share/fonts/ && fc-cache -f
+          pip install -r requirements.txt -r requirements-video.txt
+
+      - name: Cache the voice model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/kokoro
+          key: kokoro-v1.0
+
+      - name: Remake the video
+        id: remake
+        run: |
+          D="${{ inputs.date }}"; [ -z "$D" ] && D=$(TZ=Asia/Tokyo date +%F)
+          echo "date=$D" >> "$GITHUB_OUTPUT"
+          python -m agent.main remake-video --date "$D"
+
+      - name: Build the Pages site
+        run: bash scripts/build_site.sh
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Keep a copy of the video on the run page (7 days)
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ steps.remake.outputs.date }}
+          path: output/${{ steps.remake.outputs.date }}/video.mp4
+          retention-days: 7
+
+      - name: Commit the new video captions
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output || true
+          git diff --cached --quiet || git commit -m "video remade: ${{ steps.remake.outputs.date }}"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+  deploy-pages:
+    needs: render
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

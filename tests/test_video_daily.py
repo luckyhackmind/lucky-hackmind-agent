@@ -107,7 +107,10 @@ def test_video_waits_for_evening_and_for_your_approval(tmp_path, monkeypatch, dr
 
     morning = datetime(2026, 12, 28, 0, 30, tzinfo=timezone.utc)      # 09:30 JST
     evening = datetime(2026, 12, 28, 9, 30, tzinfo=timezone.utc)      # 18:30 JST
-    assert not m.video_due(cfg, morning) and m.video_due(cfg, evening)
+    next_morning = datetime(2026, 12, 28, 21, 0, tzinfo=timezone.utc)  # 06:00 JST next day
+    assert not m.video_due(cfg, morning, "2026-12-28") and m.video_due(cfg, evening, "2026-12-28")
+    assert m.video_due(cfg, next_morning, "2026-12-28")                 # late approval: post right away
+    assert not m.video_due(cfg, next_morning, "2026-12-29")
 
     class Clock(datetime):
         now_value = evening
@@ -120,3 +123,38 @@ def test_video_waits_for_evening_and_for_your_approval(tmp_path, monkeypatch, dr
     (cfg.logs_dir / "2026-12-28.json").write_text(json.dumps({"results": [{"platform": "facebook", "ok": True, "skipped": False}]}))
     assert m.cmd_video_daily(cfg, args) == 0 and calls == ["fb", "ig", "li"]
     assert m.cmd_video_daily(cfg, args) == 0 and calls == ["fb", "ig", "li"]   # never twice
+
+
+def test_video_opens_with_the_lesson_has_no_date_and_ends_with_the_tool(draft):
+    import re
+    for level in range(4):
+        scenes = vm.build_scenes(draft, "Lucky Hackmind", level)
+        kinds = [s.kind for s in scenes]
+        assert kinds[:2] == ["hook", "lesson"]
+        assert kinds[-2:] == ["tool", "outro"]
+        assert "lesson" in scenes[0].voice.lower() and "Firewalls" in scenes[0].voice
+        everything = " ".join(s.voice + s.title + s.body + s.pill + s.note for s in scenes)
+        assert not re.search(r"December|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|2026-12-28", everything)
+    c = vm.build_captions(draft, "Lucky Hackmind", 10)
+    for text in (c["facebook"], c["instagram"], c["linkedin"], c["title"]):
+        assert "December" not in text and "2026-12-28" not in text
+    for text in (c["facebook"], c["instagram"], c["linkedin"]):
+        assert text.splitlines()[0].endswith("Learn cybersecurity in simple words, one lesson a day.")
+        assert text.index("Tool of the Day") > text.index("Quick tip") > text.index("Top stories")
+    assert c["title"] == "Day 8: Firewalls, explained simply"
+
+
+def test_remake_is_refused_once_the_video_is_posted(tmp_path, monkeypatch, draft):
+    from agent import main as m
+    cfg = _cfg(m, tmp_path)
+    out = cfg.output_dir / "2026-12-28"
+    out.mkdir(parents=True)
+    (out / "draft.json").write_text(json.dumps(draft))
+    made = []
+    monkeypatch.setattr(m, "make_daily_video", lambda c, d, o: made.append(1) or {"status": "ready"})
+    args = type("A", (), {"date": "2026-12-28", "force": False})()
+    assert m.cmd_remake_video(cfg, args) == 0 and made == [1]
+    cfg.logs_dir.mkdir()
+    (cfg.logs_dir / "2026-12-28-video.json").write_text(json.dumps({"results": [
+        {"platform": "facebook", "ok": True, "skipped": False}]}))
+    assert m.cmd_remake_video(cfg, args) == 1 and made == [1]

@@ -22,7 +22,6 @@ import re
 import subprocess
 import wave
 from dataclasses import dataclass, field
-from datetime import date as Date
 from pathlib import Path
 from typing import Any, Callable
 
@@ -71,14 +70,20 @@ def sentences(text: str) -> list[str]:
     return [p for p in parts if p]
 
 
-def human_date(iso: str) -> str:
-    d = Date.fromisoformat(iso)
-    return f"{d.strftime('%A')}, {d.day} {d.strftime('%B')}"
+def tool_name_and_short(comp: dict[str, Any], tool: dict[str, Any]) -> tuple[str, str]:
+    """'shirudo: eBPF security platform' -> ('shirudo', 'eBPF security platform')."""
+    card = comp.get("tool", {}).get("card_title", "")
+    name, _, short = card.partition(":")
+    return (name.strip() or tool.get("name", "")), short.strip()
 
 
 def build_scenes(draft: dict[str, Any], brand: str, level: int = 0) -> list[Scene]:
-    """Scenes and narration. Lower levels make a shorter video:
-       0: news title + first summary sentence, full lesson, tool in one line
+    """Scenes in this order (no date anywhere):
+         1. the day's lesson, in simple words (the first thing people hear)
+         2. the lesson explained   3. top stories   4. quick tip   5. tool of the day (short, last)
+         6. follow
+    Lower levels make a shorter video:
+       0: news title + first summary sentence, full lesson
        1: same, lesson cut to two sentences
        2: news titles only (summary stays on screen), lesson two sentences
        3: as 2, lesson one sentence
@@ -88,41 +93,61 @@ def build_scenes(draft: dict[str, Any], brand: str, level: int = 0) -> list[Scen
     lesson = draft.get("lesson") or {}
     tool = draft.get("tool") or {}
     day = draft.get("day_number")
-    scenes = [Scene("hook", f"Here's your daily cyber brief for {human_date(draft['date'])}.",
-                    pill="DAILY CYBER BRIEF", title=human_date(draft["date"]))]
+    lesson_title = lesson.get("title", "") if comp.get("lesson") else ""
+
+    if lesson_title:
+        hook = Scene("hook", speakable(f"Learn cybersecurity in simple words, one lesson a day. "
+                                       f"Today's lesson: {lesson_title}."),
+                     pill=f"DAILY CYBER LEARNING · DAY {day}" if day else "DAILY CYBER LEARNING",
+                     note="Today's lesson", title=lesson_title, body="explained simply")
+    else:
+        hook = Scene("hook", "Learn cybersecurity in simple words, one step a day.",
+                     pill="DAILY CYBER LEARNING", note="Today in cyber", title="Cyber, made simple",
+                     body="one step a day")
+    scenes = [hook]
+
+    if lesson_title:
+        expl = comp["lesson"].get("explanation", "")
+        keep = {0: 99, 1: 2, 2: 2, 3: 1}[min(level, 3)]
+        expl = " ".join(sentences(expl)[:keep])
+        if expl:
+            scenes.append(Scene("lesson", speakable(expl),
+                                pill=f"LEARNING PATHWAY · DAY {day}" if day else "LEARNING PATHWAY",
+                                title=lesson_title, body=expl,
+                                note=f"Free resource: {lesson.get('resource_name', '')}" if lesson.get("resource_name") else "",
+                                color="lime"))
+
     items = comp.get("news", [])
     order = ["First", "Second", "Third", "Fourth", "Fifth"]
     for i, item in enumerate(items):
         src = news[i].get("source", "") if i < len(news) else ""
         first = (sentences(item.get("summary", "")) or [""])[0]
-        lead = order[min(i, 4)] if len(items) > 1 else "Top story"
-        voice = f"{lead}, {item['card_title']}." + (f" {first}" if level < 2 and first else "")
+        lead = order[min(i, 4)] if len(items) > 1 else "The top story"
+        intro = "Now, the top stories. " if i == 0 else ""
+        voice = f"{intro}{lead}, {item['card_title']}." + (f" {first}" if level < 2 and first else "")
         scenes.append(Scene("news", speakable(voice), pill=f"TOP STORY {i + 1}/{len(items)}",
                             title=item["card_title"], body=first, note=f"Source: {src}" if src else "",
                             color="pink", read_only_body=level >= 2))
-    if comp.get("lesson") and lesson:
-        expl = comp["lesson"].get("explanation", "")
-        keep = {0: 99, 1: 2, 2: 2, 3: 1}[min(level, 3)]
-        expl = " ".join(sentences(expl)[:keep])
-        scenes.append(Scene("lesson", speakable(f"Today's lesson: {lesson.get('title', '')}. {expl}"),
-                            pill=f"LEARNING PATHWAY · DAY {day}" if day else "LEARNING PATHWAY",
-                            title=lesson.get("title", ""), body=expl,
-                            note=f"Free resource: {lesson.get('resource_name', '')}" if lesson.get("resource_name") else "",
-                            color="lime"))
-    if comp.get("tool") and tool:
-        card = comp["tool"].get("card_title", "")
-        name, _, short = card.partition(":")
-        name = name.strip() or tool.get("name", "")
-        what = (sentences(comp["tool"].get("what_it_does", "")) or [""])[0]
-        spoken = f"Tool of the day: {name}" + (f", {short.strip()}" if short.strip() else "") + \
-            ". Use it only where you're authorized."
-        scenes.append(Scene("tool", speakable(spoken), pill="TOOL OF THE DAY", title=name, body=what,
-                            note="For authorized use only", color="accent"))
+
     if comp.get("tip"):
-        scenes.append(Scene("tip", speakable(f"Today's tip. {comp['tip']}"), pill="SECURITY TIP",
-                            title="Today's tip", body=comp["tip"], color="lime"))
-    scenes.append(Scene("outro", f"Sources are in the caption. Follow {brand} for a new cyber lesson every day.",
-                        pill="", title=f"Follow {brand}", body="A new cyber lesson every day",
+        scenes.append(Scene("tip", speakable(f"Here's a quick security tip. {comp['tip']}"), pill="SECURITY TIP",
+                            title="Quick tip", body=comp["tip"], color="lime"))
+
+    if comp.get("tool") and tool:
+        name, short = tool_name_and_short(comp, tool)
+        if short:
+            # capitalise "web scanner" -> "Web scanner", but leave "eBPF ..." / "iOS ..." alone
+            body = short if (len(short) > 1 and short[1].isupper()) else short[:1].upper() + short[1:]
+        else:
+            body = (sentences(comp["tool"].get("what_it_does", "")) or [""])[0]
+        spoken = f"And the tool of the day: {name}" + (f", {short}" if short else "") + ". For authorized use only."
+        where = f"GitHub: {tool['full_name']} · " if tool.get("full_name") else ""
+        scenes.append(Scene("tool", speakable(spoken), pill="TOOL OF THE DAY", title=name, body=body,
+                            note=f"{where}for authorized use only" if where else "For authorized use only",
+                            color="accent"))
+
+    scenes.append(Scene("outro", f"Sources are in the caption. Follow {brand} to learn something new every day.",
+                        pill="", title=f"Follow {brand}", body="Learn something new every day",
                         note="Sources are in the caption"))
     return scenes
 
@@ -140,7 +165,7 @@ def choose_level(draft: dict[str, Any], brand: str, max_seconds: float, speed: f
 
 
 # ---------------------------------------------------------------------------
-# CAPTIONS for the video post
+# CAPTIONS for the video post (same order as the video, no date)
 # ---------------------------------------------------------------------------
 def build_captions(draft: dict[str, Any], brand: str, max_ig_hashtags: int = 10) -> dict[str, Any]:
     comp = draft["components"]
@@ -148,37 +173,52 @@ def build_captions(draft: dict[str, Any], brand: str, max_ig_hashtags: int = 10)
     lesson = draft.get("lesson") or {}
     tool = draft.get("tool") or {}
     day = draft.get("day_number")
-    when = human_date(draft["date"])
     titles = [n["card_title"] for n in comp.get("news", [])]
     tags = [t if t.startswith("#") else f"#{t}" for t in comp.get("hashtags", [])]
     li_tags = (draft.get("posts", {}).get("linkedin_hashtags") or tags)[:5]
-    tool_name = (comp.get("tool", {}).get("card_title", "").split(":")[0].strip() or tool.get("name", ""))
+    name, short = tool_name_and_short(comp, tool) if (comp.get("tool") and tool) else ("", "")
+    lesson_title = lesson.get("title", "") if comp.get("lesson") else ""
+    first_expl = (sentences(comp.get("lesson", {}).get("explanation", "")) or [""])[0]
 
+    opener = "Learn cybersecurity in simple words, one lesson a day."
+    lesson_line = (f"Day {day}: {lesson_title}. {first_expl}" if day else f"{lesson_title}. {first_expl}").strip() \
+        if lesson_title else ""
     stories = "\n".join(f"{i + 1}. {t}" for i, t in enumerate(titles))
-    lesson_line = f"🎓 Learning Pathway Day {day}: {lesson.get('title', '')}" if lesson else ""
-    tool_line = f"🛠️ Tool of the Day: {tool_name} (authorized use only)" if tool_name else ""
-    tip_line = f"💡 {comp['tip']}" if comp.get("tip") else ""
+    tip = f"Quick tip: {comp['tip']}" if comp.get("tip") else ""
+    tool_line = (f"Tool of the Day: {name}" + (f", {short}" if short else "") + " (authorized use only)") if name else ""
 
-    links = [f"• {n.get('source', '')}: {n.get('url', '')}" for n in news[:len(titles)] if n.get("url")]
-    if tool.get("url"):
-        links.append(f"• {tool_name}: {tool['url']}")
+    def link(label: str, url: str) -> str:
+        return f"• {label} {url}" if label[-1:] in "?!.:" else f"• {label}: {url}"
+
+    links = []
     if lesson.get("resource_url"):
-        links.append(f"• {lesson.get('resource_name', 'Free resource')}: {lesson['resource_url']}")
-    names = sorted({n.get("source", "") for n in news[:len(titles)] if n.get("source")})
+        links.append(link(lesson.get("resource_name") or "Free resource", lesson["resource_url"]))
+    links += [link(n.get("source", "Source"), n["url"]) for n in news[:len(titles)] if n.get("url")]
+    if tool.get("url") and name:
+        links.append(link(name, tool["url"]))
+    names = []
+    for n in [lesson.get("resource_name", "")] + [n.get("source", "") for n in news[:len(titles)]] + [name]:
+        if n and n not in names:
+            names.append(n)
 
-    head = f"🎬 Today's cyber brief in one short video · {when}"
-    blocks = [head, "📰 Top stories\n" + stories, lesson_line, tool_line, tip_line]
-    fb = "\n\n".join(b for b in blocks if b) + "\n\n🔗 Sources\n" + "\n".join(links) + \
-        f"\n\nFollow {brand} for a new cyber lesson every day.\n\n" + " ".join(tags[:5])
-    ig = "\n\n".join(b for b in blocks if b) + \
-        f"\n\nSources: {', '.join(names + ([tool_name] if tool_name else []))}" + \
+    def blocks(emoji: bool) -> str:
+        e = (lambda x, t: f"{x} {t}") if emoji else (lambda x, t: t)
+        parts = [e("🎓", opener) + ("\n" + lesson_line if lesson_line else ""),
+                 (e("📰", "Top stories") + "\n" + stories) if stories else "",
+                 e("💡", tip) if tip else "",
+                 e("🛠️", tool_line) if tool_line else ""]
+        return "\n\n".join(p for p in parts if p)
+
+    follow = f"Follow {brand} to learn something new every day."
+    fb = blocks(True) + "\n\n🔗 Sources\n" + "\n".join(links) + f"\n\n{follow}\n\n" + " ".join(tags[:5])
+    ig = blocks(True) + f"\n\nSources: {', '.join(names)}" + \
         f"\n🔗 Source links are in today's post on our Facebook page ({brand})" + \
-        f"\n\nFollow {brand} for a new cyber lesson every day.\n\n" + " ".join(tags[:max_ig_hashtags])
-    li = "\n\n".join(b for b in [f"Today's cyber brief in one short video ({when}).",
-                                 "Top stories:\n" + stories, lesson_line, tool_line, tip_line] if b) + \
-        "\n\nSources:\n" + "\n".join(links) + "\n\nFollow along for a new lesson every day."
-    return {"title": f"Daily Cyber Brief · {when}", "facebook": fb, "instagram": ig, "linkedin": li,
-            "linkedin_hashtags": li_tags, "cover_ms": 1500}
+        f"\n\n{follow}\n\n" + " ".join(tags[:max_ig_hashtags])
+    li = blocks(False) + "\n\nSources:\n" + "\n".join(links) + "\n\nFollow along for a new lesson every day."
+    title = (f"Day {day}: {lesson_title}, explained simply" if day else f"{lesson_title}, explained simply") \
+        if lesson_title else "Cybersecurity, made simple"
+    return {"title": title, "facebook": fb, "instagram": ig, "linkedin": li,
+            "linkedin_hashtags": li_tags, "cover_ms": 2500}
 
 
 # ---------------------------------------------------------------------------
@@ -350,16 +390,24 @@ class Painter:
         speak = max(1.0, sc.voice_seconds)
         if sc.kind == "hook":
             a = appear(t, 0.05)
-            self.pill(ctx, sc.pill, X0, 520 + 30 * (1 - a), c["accent_2"], a, 40)
-            self.font(ctx, 118)
-            ctx.set_source_rgba(*c["accent"], appear(t, 0.35))
-            ctx.move_to(X0 - 4, 780 + 30 * (1 - appear(t, 0.35))); ctx.show_text("Today in")
-            ctx.move_to(X0 - 4, 910 + 30 * (1 - appear(t, 0.55))); ctx.show_text("Cyber")
-            b = appear(t, 0.9)
-            self.font(ctx, 50, bold=False); ctx.set_source_rgba(*c["text"], b)
-            ctx.move_to(X0, 1020); ctx.show_text(sc.title)
-            self.shield(ctx, W / 2, 1300, 150 * (0.85 + 0.15 * b), c["accent"], b, fill=0.16)
-            self.check(ctx, W / 2, 1300, 130, c["accent_2"], b, appear(t, 1.2, 0.6))
+            self.pill(ctx, sc.pill, X0, 470 + 30 * (1 - a), c["accent_2"], a, 36)
+            b = appear(t, 0.3)
+            self.font(ctx, 62, bold=False); ctx.set_source_rgba(*c["muted"], b)
+            ctx.move_to(X0, 680 + 24 * (1 - b)); ctx.show_text(sc.note)
+            size, lines = self.fit(ctx, sc.title, X1 - X0, 330, [150, 132, 116, 100, 88, 76], line=1.08)
+            e = appear(t, 0.55)
+            y = 690 + size * 1.08
+            self.font(ctx, size)
+            for ln in lines:
+                ctx.set_source_rgba(*c["accent"], e); ctx.move_to(X0 - 4, y + 30 * (1 - e)); ctx.show_text(ln)
+                y += size * 1.08
+            f = appear(t, 0.95)
+            self.font(ctx, 56); ctx.set_source_rgba(*c["text"], f)
+            ctx.move_to(X0, y + 6); ctx.show_text(sc.body)
+            g = appear(t, 1.25)
+            cy = min(y + 330, 1450)
+            self.shield(ctx, W / 2, cy, 140 * (0.85 + 0.15 * g), c["accent"], g, fill=0.16)
+            self.check(ctx, W / 2, cy, 120, c["accent_2"], g, appear(t, 1.5, 0.6))
             return
         if sc.kind == "outro":
             a = appear(t, 0.05)

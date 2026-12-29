@@ -480,10 +480,13 @@ def cmd_video(cfg: Config, args: argparse.Namespace) -> int:
     return 0 if (not failed or live_ok) else 1
 
 
-def video_due(cfg: Config, now: datetime) -> bool:
+def video_due(cfg: Config, now: datetime, date: str) -> bool:
+    """True once it is video.not_before (your time) on the post's own day, or any later day
+    (so a draft approved after midnight still gets its video straight away)."""
+    tz = ZoneInfo(cfg.get("schedule.timezone", "Asia/Tokyo"))
     hh, mm = (int(x) for x in str(cfg.get("video.not_before", "18:00")).split(":"))
-    local = now.astimezone(ZoneInfo(cfg.get("schedule.timezone", "Asia/Tokyo")))
-    return (local.hour, local.minute) >= (hh, mm)
+    y, mo, d = (int(x) for x in date.split("-"))
+    return now.astimezone(tz) >= datetime(y, mo, d, hh, mm, tzinfo=tz)
 
 
 def morning_post_published(cfg: Config, date: str) -> bool:
@@ -520,7 +523,7 @@ def cmd_video_daily(cfg: Config, args: argparse.Namespace) -> int:
     if not cfg.get("video.enabled", False) or not meta_path.exists():
         log.info("no video for %s", date)
         return 0
-    if args.if_due and not video_due(cfg, now):
+    if args.if_due and not video_due(cfg, now, date):
         log.info("video for %s waits until %s", date, cfg.get("video.not_before"))
         return 0
     if not cfg.dry_run and not morning_post_published(cfg, date):
@@ -578,6 +581,29 @@ def cmd_video_daily(cfg: Config, args: argparse.Namespace) -> int:
     return 0 if (not failed or live_ok) else 1
 
 
+def cmd_remake_video(cfg: Config, args: argparse.Namespace) -> int:
+    """Make a day's video again from its draft (e.g. after changing the video style).
+    Refused once that video has been posted anywhere, so a post never changes under you."""
+    now = datetime.now(timezone.utc)
+    date = args.date or local_date(cfg, now)
+    out = cfg.output_dir / date
+    if not (out / "draft.json").exists():
+        log.error("no draft for %s", date)
+        return 1
+    vlog = cfg.logs_dir / f"{date}-video.json"
+    if vlog.exists() and not args.force:
+        posted = [r["platform"] for r in json.loads(vlog.read_text(encoding="utf-8")).get("results", [])
+                  if r.get("ok") and not r.get("skipped")]
+        if posted:
+            log.error("the %s video is already posted on %s; not remaking it", date, ", ".join(posted))
+            return 1
+    draft = json.loads((out / "draft.json").read_text(encoding="utf-8"))
+    draft["video"] = make_daily_video(cfg, draft, out)
+    write_json(out / "draft.json", draft)
+    log.info("video for %s: %s", date, draft["video"])
+    return 0 if draft["video"].get("status") == "ready" else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)-7s %(name)s: %(message)s")
     p = argparse.ArgumentParser(prog="agent")
@@ -595,6 +621,9 @@ def main(argv: list[str] | None = None) -> int:
     dv = sub.add_parser("video-daily", help="post the day's video Reel")
     dv.add_argument("--date", help="YYYY-MM-DD (default: today in your timezone)")
     dv.add_argument("--if-due", action="store_true", help="only after video.not_before (your time)")
+    rv = sub.add_parser("remake-video", help="make a day's video again from its draft")
+    rv.add_argument("--date", help="YYYY-MM-DD (default: today in your timezone)")
+    rv.add_argument("--force", action="store_true", help="remake even if it was already posted")
     args = p.parse_args(argv)
     cfg = load_config()
     log.info("mode: %s, approval: %s", "DRY RUN" if cfg.dry_run else "LIVE", cfg.approval_mode)
@@ -608,6 +637,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_video(cfg, args)
     if args.cmd == "video-daily":
         return cmd_video_daily(cfg, args)
+    if args.cmd == "remake-video":
+        return cmd_remake_video(cfg, args)
     rc = cmd_draft(cfg, args)
     if rc:
         return rc
