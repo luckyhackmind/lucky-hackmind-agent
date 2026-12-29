@@ -509,6 +509,7 @@ def fetch_video(url: str, dest: Path) -> bool:
                 for chunk in r.iter_content(1 << 20):
                     fh.write(chunk)
             tmp.replace(dest)
+        log.info("downloaded %s (%d bytes)", url, dest.stat().st_size)
         return dest.stat().st_size > 10_000
     except requests.RequestException:
         return False
