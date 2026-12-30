@@ -389,6 +389,58 @@
       "key": "shirudo-dev/shirudo",
       "url": "https://github.com/shirudo-dev/shirudo",
       "title": "shirudo-dev/shirudo"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-30",
+      "title": "CISA adds CVE-2026-161211 (Validator Nu.Validator) to Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-161211",
+      "url_norm": "https://cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-161211",
+      "cves": [
+        "CVE-2026-161211",
+        "CVE-2020-15175",
+        "CVE-2026-52728",
+        "CVE-2026-149358"
+      ],
+      "source": "CISA KEV"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-30",
+      "title": "CISA adds CVE-2026-52728 (pluginsGLPI GenericObject) to Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-52728",
+      "url_norm": "https://cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-52728",
+      "cves": [
+        "CVE-2026-52728"
+      ],
+      "source": "CISA KEV"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-30",
+      "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+      "url_norm": "https://bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent",
+      "cves": [
+        "CVE-2026-81735"
+      ],
+      "source": "BleepingComputer"
+    },
+    {
+      "type": "ai",
+      "date": "2026-12-30",
+      "title": "Claude’s office suite is a logical step toward workplace slopification",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
+      "url_norm": "https://theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
+      "cves": [],
+      "source": "The Verge (AI)"
+    },
+    {
+      "type": "tool",
+      "date": "2026-12-30",
+      "key": "elsyegvirre/priv-esc-auditor",
+      "url": "https://github.com/elsyegvirre/Priv-esc-auditor",
+      "title": "elsyegvirre/Priv-esc-auditor"
     }
   ]
 }

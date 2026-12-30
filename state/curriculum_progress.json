@@ -1,5 +1,5 @@
 {
-  "next_index": 9,
+  "next_index": 10,
   "cycle": 1,
   "history": [
     {
@@ -46,6 +46,11 @@
       "date": "2026-12-29",
       "day": 9,
       "title": "VPNs"
+    },
+    {
+      "date": "2026-12-30",
+      "day": 10,
+      "title": "Why Linux matters in security"
     }
   ]
 }
