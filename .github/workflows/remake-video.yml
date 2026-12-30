@@ -59,7 +59,7 @@ jobs:
       - name: Build the Pages site
         run: bash scripts/build_site.sh
 
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
