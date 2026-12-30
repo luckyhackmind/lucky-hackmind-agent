@@ -1,5 +1,6 @@
-"""Token health check: warn ~7 days before LinkedIn's token expires and as
-soon as the Meta token is invalid or close to expiry."""
+"""Token health check: warn ~7 days before LinkedIn's token expires, as soon as
+the Meta token is invalid or close to expiry, and when Buffer (TikTok/YouTube)
+refuses its key or loses its connection to a channel."""
 from __future__ import annotations
 
 import logging
@@ -7,6 +8,7 @@ from datetime import datetime, timedelta, timezone
 
 from . import http
 from .config import Config
+from .publishers import buffer
 
 log = logging.getLogger(__name__)
 
@@ -99,9 +101,28 @@ def check_linkedin(cfg: Config, now: datetime, warn_days: int = 7) -> list[str]:
     return []
 
 
+def check_buffer(cfg: Config) -> list[str]:
+    """TikTok and YouTube. Silent until BUFFER_API_KEY is set: they are optional."""
+    key = cfg.secret("BUFFER_API_KEY")
+    wanted = [p for p in ("youtube", "tiktok") if cfg.platform_enabled(p)]
+    if not key or not wanted:
+        return []
+    try:
+        channels = buffer.list_channels(key)
+    except Exception as exc:
+        return [f"TikTok/YouTube: {exc}"[:400]]
+    warnings = []
+    for p in wanted:
+        try:
+            buffer.pick_channel(channels, p, str(cfg.get(f"buffer.channels.{p}", "") or ""))
+        except buffer.BufferError as exc:
+            warnings.append(str(exc))
+    return warnings
+
+
 def run_health(cfg: Config, now: datetime | None = None) -> list[str]:
     now = now or datetime.now(timezone.utc)
-    return check_meta(cfg, now) + check_linkedin(cfg, now)
+    return check_meta(cfg, now) + check_linkedin(cfg, now) + check_buffer(cfg)
 
 
 def expires_on(days: int, now: datetime | None = None) -> str:

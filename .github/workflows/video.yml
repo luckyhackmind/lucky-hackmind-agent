@@ -68,6 +68,7 @@ jobs:
       - name: Publish the video
         run: python -m agent.main video --slug "${{ inputs.slug }}"
         env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
           META_PAGE_ID: ${{ secrets.META_PAGE_ID }}

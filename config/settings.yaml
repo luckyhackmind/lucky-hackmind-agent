@@ -44,6 +44,20 @@ platforms:
     hard_limit: 3000        # never exceed
     min_hashtags: 3
     max_hashtags: 5
+  # YouTube Shorts and TikTok get the daily VIDEO only (no image post). They are
+  # posted through Buffer and stay quiet until the BUFFER_API_KEY secret exists.
+  youtube:
+    enabled: true
+    category_id: "27"       # 27 = Education, 28 = Science & Technology
+    privacy: "public"       # public, unlisted or private
+  tiktok:
+    enabled: true
+
+buffer:                     # used for YouTube and TikTok, see README
+  ai_label: true            # marks the videos as AI-generated (their voice and text are)
+  channels:                 # only needed if Buffer has two accounts of the same kind:
+    youtube: ""             # the account name as shown in Buffer
+    tiktok: ""
 
 content:
   news_items: 3             # "Top 3" cyber news

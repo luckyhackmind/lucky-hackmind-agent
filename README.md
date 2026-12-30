@@ -8,6 +8,7 @@ Every morning, ready by about **08:00 JST**, this agent:
 4. **Draws** a 1080×1080 branded image card.
 5. **Emails you the draft** and waits for your **Approve** click (approval mode).
 6. **Publishes** to your Facebook Page, Instagram and LinkedIn, logs the result and emails you if anything fails.
+   The daily video can also go to **YouTube Shorts and TikTok** ([setup](#tiktok-and-youtube-shorts-optional)).
 
 Nothing is ever posted unless you set `DRY_RUN=false`. See `samples/2026-12-06/` for a full example day (all three posts and the image card).
 
@@ -131,6 +132,7 @@ Repository → **Settings → Secrets and variables → Actions**.
 | `LINKEDIN_TOKEN_EXPIRES_AT` | `YYYY-MM-DD` |
 | `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET` | lets the health check ask LinkedIn for the exact expiry |
 | `GMAIL_ADDRESS`, `GMAIL_APP_PASSWORD`, `NOTIFY_EMAIL` | step 4 |
+| `BUFFER_API_KEY` | optional: [TikTok and YouTube Shorts](#tiktok-and-youtube-shorts-optional) |
 
 **Variables** (Variables tab → New repository variable):
 
@@ -195,6 +197,33 @@ tip, the **Tool of the Day last** (short), and "follow". There is no date in the
 - **Turn it off:** `config/settings.yaml` → `video.enabled: false`. Change the voice
   (`video.voice`, e.g. `am_michael` for a male voice) or speed there too.
 
+## TikTok and YouTube Shorts (optional)
+
+The daily video can also go to YouTube Shorts and TikTok, with the same single approval and at the same time as the
+other videos. Both are posted through [Buffer](https://buffer.com), a posting service, with one key.
+
+**Why Buffer?** TikTok shows posts from an app to the public only after TikTok has audited that app, and its rules
+turn away apps made for personal use or for uploading to your own accounts. So a personal agent can't get its own
+TikTok access; an approved service can post for you. YouTube could be connected directly (since 2 November 2026 Google
+no longer forces uploads from small, unaudited projects to private), but that needs a Google Cloud project. Using Buffer
+for both means one sign-up. Its free plan (checked December 2026) covers 3 channels and includes the API; you need 2.
+
+**Set it up (about 10 minutes)**
+1. Have a YouTube **channel** and a **public** TikTok account.
+2. Sign up at [buffer.com](https://buffer.com) (Free plan) and connect both: **Channels → Connect** → YouTube, then TikTok.
+3. Create a key at [publish.buffer.com/settings/api](https://publish.buffer.com/settings/api) and copy it.
+4. In this repository: **Settings → Secrets and variables → Actions → New repository secret**, name `BUFFER_API_KEY`.
+5. **Actions → Check TikTok and YouTube → Run workflow.** Green means ready; if it is red, open the run and it says what is missing.
+
+From then on every approved daily video goes to all five platforms. To post one straight away: **Actions → Daily video
+post → Run workflow**, tick **Post now**. Platforms that already have the video are skipped. The run page lists the links.
+
+- Without the `BUFFER_API_KEY` secret, YouTube and TikTok are simply skipped.
+- Turn one off, or change the YouTube category or privacy: `config/settings.yaml` → `platforms.youtube` / `platforms.tiktok`.
+- The videos are marked as AI-generated on both (`buffer.ai_label`), because their voice and text are.
+- The daily health check emails you if Buffer loses its connection to a channel; reconnect it in Buffer → Channels.
+- Buffer can post to the accounts you connect. To take that away, disconnect the channel in Buffer and delete the key.
+
 ## Customizing
 
 | Change | File |
@@ -232,6 +261,7 @@ If a draft is rejected, Claude gets up to two rewrites with the exact reasons. I
 | LinkedIn 401 | Token expired → `python scripts/linkedin_auth.py`, update secrets |
 | LinkedIn text cut off | Shouldn't happen (special characters are escaped). Open an issue with the log |
 | No emails | Check the Gmail app password; spaces in it are fine |
+| TikTok or YouTube didn't get the video | Run **Actions → Check TikTok and YouTube**; it says what is wrong. Then run **Daily video post** with **Post now** |
 | A feed keeps failing | It's listed in `logs/<date>.json → feed_errors`; fix or remove it in `sources.yaml` |
 
 ## Project structure
@@ -239,7 +269,7 @@ If a draft is rejected, Claude gets up to two rewrites with the exact reasons. I
 config/      settings.yaml · sources.yaml · curriculum.yaml
 agent/       research · history (dedupe) · ranking · curriculum · writer · factcheck
              formatting · image_maker · notify · token_health · main
-agent/publishers/   facebook.py · instagram.py · linkedin.py
+agent/publishers/   facebook.py · instagram.py · linkedin.py · buffer.py (YouTube Shorts + TikTok)
 state/       posted_history.json · curriculum_progress.json   (committed by the workflow)
 output/      daily drafts      logs/  daily results      docs/cards/  public image cards
 scripts/     linkedin_auth.py · meta_check.py

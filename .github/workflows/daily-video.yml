@@ -1,4 +1,6 @@
-# Evening video post: the day's Reel with AI voice-over.
+# Evening video post: the day's short video with AI voice-over, to Facebook and
+# Instagram (Reels), LinkedIn, and, once the BUFFER_API_KEY secret is set, also to
+# YouTube Shorts and TikTok (through Buffer).
 #
 # It goes out only if you approved (and the agent published) that morning's
 # post, so one approval covers both. Target: around 18:00-19:00 JST.
@@ -18,9 +20,19 @@ on:
         description: "Post now (don't wait for the evening time)"
         type: boolean
         default: false
+      date:
+        description: "Day to post, YYYY-MM-DD (empty = today)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
+
+# One at a time: if "Post now" and the evening run overlap, the second one waits,
+# then sees what was already posted (it checks out the newest commit) and skips it.
+concurrency:
+  group: daily-video
+  cancel-in-progress: false
 
 env:
   DRY_RUN: ${{ vars.DRY_RUN || 'true' }}
@@ -31,6 +43,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}    # newest commit, not the one from when the run was queued
 
       - uses: actions/setup-python@v6
         with:
@@ -42,12 +56,14 @@ jobs:
       # Still posts only if you approved that day's morning post.
       - name: Post today's video
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.now }}" = "true" ]; then
-            python -m agent.main video-daily
-          else
-            python -m agent.main video-daily --if-due
-          fi
+          args=()
+          if [ -n "$POST_DATE" ]; then args+=(--date "$POST_DATE"); fi
+          if [ "$POST_NOW" != "true" ]; then args+=(--if-due); fi
+          python -m agent.main video-daily "${args[@]}"
         env:
+          POST_NOW: ${{ github.event_name == 'workflow_dispatch' && inputs.now }}
+          POST_DATE: ${{ github.event_name == 'workflow_dispatch' && inputs.date || '' }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
           META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
           META_PAGE_ID: ${{ secrets.META_PAGE_ID }}

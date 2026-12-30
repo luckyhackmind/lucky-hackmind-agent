@@ -215,9 +215,15 @@ def build_captions(draft: dict[str, Any], brand: str, max_ig_hashtags: int = 10)
         f"\n🔗 Source links are in today's post on our Facebook page ({brand})" + \
         f"\n\n{follow}\n\n" + " ".join(tags[:max_ig_hashtags])
     li = blocks(False) + "\n\nSources:\n" + "\n".join(links) + "\n\nFollow along for a new lesson every day."
+    # YouTube: links are fine in the description. TikTok: links are not clickable, so name the sources.
+    yt = blocks(False) + "\n\nSources:\n" + "\n".join(links) + \
+        f"\n\nSubscribe to {brand} for a new cyber lesson every day.\n\n" + " ".join(tags[:4] + ["#Shorts"])
+    tt = blocks(True) + f"\n\nSources: {', '.join(names)}" + \
+        f"\n🔗 Source links are in today's post on our Facebook page ({brand})" + \
+        f"\n\n{follow}\n\n" + " ".join(tags[:5])
     title = (f"Day {day}: {lesson_title}, explained simply" if day else f"{lesson_title}, explained simply") \
         if lesson_title else "Cybersecurity, made simple"
-    return {"title": title, "facebook": fb, "instagram": ig, "linkedin": li,
+    return {"title": title, "facebook": fb, "instagram": ig, "linkedin": li, "youtube": yt, "tiktok": tt,
             "linkedin_hashtags": li_tags, "cover_ms": 2500}
 
 

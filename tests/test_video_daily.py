@@ -102,6 +102,8 @@ def test_video_waits_for_evening_and_for_your_approval(tmp_path, monkeypatch, dr
     monkeypatch.setattr(m.facebook, "publish_reel", lambda **k: calls.append("fb") or m.PublishResult("facebook", True))
     monkeypatch.setattr(m.instagram, "publish_reel", lambda **k: calls.append("ig") or m.PublishResult("instagram", True))
     monkeypatch.setattr(m.linkedin, "publish_video", lambda **k: calls.append("li") or m.PublishResult("linkedin", True))
+    monkeypatch.setattr(m.buffer, "publish_video",
+                        lambda **k: calls.append(k["service"]) or m.PublishResult(k["service"], True))
     monkeypatch.setattr(m.notify, "send_email", lambda *a, **k: True)
     args = type("A", (), {"date": "2026-12-28", "if_due": True})()
 
@@ -121,8 +123,8 @@ def test_video_waits_for_evening_and_for_your_approval(tmp_path, monkeypatch, dr
     assert m.cmd_video_daily(cfg, args) == 0 and calls == []       # morning post not approved yet
     cfg.logs_dir.mkdir()
     (cfg.logs_dir / "2026-12-28.json").write_text(json.dumps({"results": [{"platform": "facebook", "ok": True, "skipped": False}]}))
-    assert m.cmd_video_daily(cfg, args) == 0 and calls == ["fb", "ig", "li"]
-    assert m.cmd_video_daily(cfg, args) == 0 and calls == ["fb", "ig", "li"]   # never twice
+    assert m.cmd_video_daily(cfg, args) == 0 and calls == ["fb", "ig", "li", "youtube", "tiktok"]
+    assert m.cmd_video_daily(cfg, args) == 0 and len(calls) == 5   # never twice
 
 
 def test_video_opens_with_the_lesson_has_no_date_and_ends_with_the_tool(draft):
@@ -136,9 +138,9 @@ def test_video_opens_with_the_lesson_has_no_date_and_ends_with_the_tool(draft):
         everything = " ".join(s.voice + s.title + s.body + s.pill + s.note for s in scenes)
         assert not re.search(r"December|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|2026-12-28", everything)
     c = vm.build_captions(draft, "Lucky Hackmind", 10)
-    for text in (c["facebook"], c["instagram"], c["linkedin"], c["title"]):
+    for text in (c["facebook"], c["instagram"], c["linkedin"], c["youtube"], c["tiktok"], c["title"]):
         assert "December" not in text and "2026-12-28" not in text
-    for text in (c["facebook"], c["instagram"], c["linkedin"]):
+    for text in (c["facebook"], c["instagram"], c["linkedin"], c["youtube"], c["tiktok"]):
         assert text.splitlines()[0].endswith("Learn cybersecurity in simple words, one lesson a day.")
         assert text.index("Tool of the Day") > text.index("Quick tip") > text.index("Top stories")
     assert c["title"] == "Day 8: Firewalls, explained simply"

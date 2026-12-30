@@ -139,7 +139,7 @@ def test_video_command_skips_platforms_already_posted(monkeypatch, tmp_path):
         output_dir = tmp_path / "output"
         def get(self, k, d=None): return d
         def secret(self, k): return "x"
-        def platform_enabled(self, p): return True
+        def platform_enabled(self, p): return p in ("facebook", "instagram", "linkedin")
         def video_public_url(self, name): return ""
 
     seen = []

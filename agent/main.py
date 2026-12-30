@@ -4,6 +4,7 @@
   python -m agent.main publish   publish the saved draft (skipped when DRY_RUN=true)
   python -m agent.main run       draft + publish in one go (handy locally)
   python -m agent.main health    token health check (emails warnings)
+  python -m agent.main check-buffer   is TikTok / YouTube (through Buffer) ready?
 
 DRY_RUN defaults to true: nothing is ever published unless DRY_RUN=false.
 """
@@ -28,7 +29,7 @@ from .curriculum import Progress, flatten
 from .formatting import PostBundle, build_posts, text_len
 from .image_maker import card_from_components, render_card
 from .models import Lesson, NewsItem, PublishResult, ToolItem
-from .publishers import facebook, instagram, linkedin
+from .publishers import buffer, facebook, instagram, linkedin
 from .research import ResearchResult, run_research, tool_text_excluded
 from .token_health import run_health
 
@@ -51,6 +52,14 @@ def set_github_output(**values: str) -> None:
         with open(out, "a", encoding="utf-8") as fh:
             for k, v in values.items():
                 fh.write(f"{k}={v}\n")
+
+
+def step_summary(text: str) -> None:
+    """Show text on the GitHub run page (does nothing locally)."""
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if path:
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write(text.rstrip() + "\n\n")
 
 
 def brand(cfg: Config) -> str:
@@ -420,6 +429,113 @@ def cmd_health(cfg: Config, args: argparse.Namespace) -> int:
     return 0
 
 
+VIDEO_PLATFORMS = ("facebook", "instagram", "linkedin", "youtube", "tiktok")
+BUFFER_PLATFORMS = ("youtube", "tiktok")      # posted through Buffer, videos only
+PLATFORM_NAMES = {"facebook": "Facebook", "instagram": "Instagram", "linkedin": "LinkedIn", **buffer.NAMES}
+
+
+def video_platforms(cfg: Config) -> list[str]:
+    """Platforms that get videos. YouTube and TikTok join in once BUFFER_API_KEY is set."""
+    out = []
+    for p in VIDEO_PLATFORMS:
+        if not cfg.platform_enabled(p):
+            continue
+        if p in BUFFER_PLATFORMS and not cfg.secret("BUFFER_API_KEY"):
+            log.info("%s is not connected yet (no BUFFER_API_KEY secret); skipping it", PLATFORM_NAMES[p])
+            continue
+        out.append(p)
+    return out
+
+
+def post_video_to(platform: str, cfg: Config, meta: dict[str, Any], video: Path, url: str) -> PublishResult:
+    """Post one video to one platform. Never raises; the result says what happened."""
+    title = meta.get("title", "")
+    if platform == "facebook":
+        return facebook.publish_reel(
+            graph_version=cfg.get("apis.graph_api_version", "v27.0"), page_id=cfg.secret("META_PAGE_ID") or "",
+            video_path=video, description=meta["facebook"], title=title,
+            user_token=cfg.secret("META_ACCESS_TOKEN"), page_token=cfg.secret("META_PAGE_ACCESS_TOKEN"))
+    if platform == "instagram":
+        return instagram.publish_reel(
+            graph_version=cfg.get("apis.graph_api_version", "v27.0"), ig_user_id=cfg.secret("META_IG_USER_ID") or "",
+            token=cfg.secret("META_ACCESS_TOKEN"), caption=meta["instagram"], video_path=video, video_url=url,
+            thumb_offset_ms=meta.get("cover_ms"))
+    if platform == "linkedin":
+        return linkedin.publish_video(
+            token=cfg.secret("LINKEDIN_ACCESS_TOKEN"), person_urn=cfg.secret("LINKEDIN_PERSON_URN"),
+            version=cfg.get("apis.linkedin_version", "202611"), body=meta["linkedin"],
+            hashtags=meta.get("linkedin_hashtags", []), video_path=video, title=title)
+    if platform in BUFFER_PLATFORMS:
+        # videos made before YouTube/TikTok were added have no caption of their own
+        text = meta.get(platform) or meta["facebook" if platform == "youtube" else "instagram"]
+        return buffer.publish_video(
+            service=platform, api_key=cfg.secret("BUFFER_API_KEY"), text=text, video_url=url, title=title,
+            category_id=str(cfg.get("platforms.youtube.category_id", "27")),
+            privacy=cfg.get("platforms.youtube.privacy", "public"),
+            ai_generated=bool(cfg.get("buffer.ai_label", True)), cover_ms=meta.get("cover_ms"),
+            channel=str(cfg.get(f"buffer.channels.{platform}", "") or ""))
+    return PublishResult(platform, False, error=f"unknown platform {platform}")
+
+
+def results_table(title: str, results: list[PublishResult]) -> str:
+    rows = [f"### {title}", "", "| Platform | Result | Link |", "|---|---|---|"]
+    for r in results:
+        state = "not posted (dry run)" if r.skipped else ("✅ posted" if r.ok else "❌ failed")
+        detail = " ".join(filter(None, [r.url, r.error])).replace("|", "/").replace("\n", " ")
+        rows.append(f"| {PLATFORM_NAMES.get(r.platform, r.platform)} | {state} | {detail or '-'} |")
+    return "\n".join(rows)
+
+
+def cmd_check_buffer(cfg: Config, args: argparse.Namespace) -> int:
+    """Is everything ready for TikTok and YouTube? Reads only; never posts."""
+    lines, problems = [], 0
+    if args.schema_only:
+        try:
+            found = buffer.schema_problems(None)
+            lines += [f"❌ {x}" for x in found] or ["✅ Buffer's API still has every field the agent uses"]
+            problems = len(found)
+        except Exception as exc:
+            lines.append(f"ℹ️ Buffer doesn't show its API format without a key ({exc})")
+    else:
+        key = cfg.secret("BUFFER_API_KEY")
+        wanted = [p for p in BUFFER_PLATFORMS if cfg.platform_enabled(p)]
+        if not key:
+            problems += 1
+            lines.append("❌ The secret BUFFER_API_KEY is not there yet. Add it in this repository: Settings → Secrets "
+                         "and variables → Actions → New repository secret (the name must match exactly).")
+        else:
+            try:
+                channels = buffer.list_channels(key)
+                lines.append("✅ The Buffer key works")
+                for p in wanted:
+                    try:
+                        ch = buffer.pick_channel(channels, p, str(cfg.get(f"buffer.channels.{p}", "") or ""))
+                        lines.append(f"✅ {PLATFORM_NAMES[p]}: connected ({ch.name})")
+                    except buffer.BufferError as exc:
+                        problems += 1
+                        lines.append(f"❌ {PLATFORM_NAMES[p]}: {exc}")
+                try:
+                    found = buffer.schema_problems(key)
+                    problems += len(found)
+                    lines += [f"❌ {x}" for x in found] or ["✅ Buffer's API still has every field the agent uses"]
+                except Exception as exc:
+                    lines.append(f"ℹ️ Could not check Buffer's API format ({exc}); this is usually harmless")
+            except Exception as exc:
+                problems += 1
+                lines.append(f"❌ {exc}")
+        for p in BUFFER_PLATFORMS:
+            if p not in wanted:
+                lines.append(f"ℹ️ {PLATFORM_NAMES[p]} is turned off in config/settings.yaml")
+        lines.append("" if problems else
+                     "\n**Ready.** Every daily video you approve now also goes to "
+                     f"{' and '.join(PLATFORM_NAMES[p] for p in wanted) or 'no extra platform'}.")
+    for line in lines:
+        if line:
+            log.info("%s", line.strip())
+    step_summary("### TikTok and YouTube check\n\n" + "\n\n".join(x for x in lines if x))
+    return 1 if problems else 0
+
+
 def cmd_video(cfg: Config, args: argparse.Namespace) -> int:
     """Publish a one-off video from output/videos/<slug>/ (video.mp4 + post.json).
 
@@ -435,34 +551,18 @@ def cmd_video(cfg: Config, args: argparse.Namespace) -> int:
     log_path = folder / "published.json"
     prior = json.loads(log_path.read_text(encoding="utf-8")) if log_path.exists() else {}
     done = {r["platform"] for r in prior.get("results", []) if r.get("ok") and not r.get("skipped")}
-    platforms = [p for p in ("facebook", "instagram", "linkedin") if cfg.platform_enabled(p)]
+    platforms = video_platforms(cfg)
     now = datetime.now(timezone.utc)
     results: list[PublishResult] = []
     if cfg.dry_run:
         log.info("DRY_RUN=true: not publishing the video in %s", folder)
         results = [PublishResult(p, True, skipped=True, error="dry run") for p in platforms]
     else:
-        graph_v = cfg.get("apis.graph_api_version", "v27.0")
-        meta_token = cfg.secret("META_ACCESS_TOKEN")
         for p in platforms:
             if p in done:
                 log.info("%s already has this video; skipping", p)
                 continue
-            if p == "facebook":
-                results.append(facebook.publish_reel(
-                    graph_version=graph_v, page_id=cfg.secret("META_PAGE_ID") or "", video_path=video,
-                    description=meta["facebook"], title=meta.get("title", ""), user_token=meta_token,
-                    page_token=cfg.secret("META_PAGE_ACCESS_TOKEN")))
-            elif p == "instagram":
-                results.append(instagram.publish_reel(
-                    graph_version=graph_v, ig_user_id=cfg.secret("META_IG_USER_ID") or "", token=meta_token,
-                    caption=meta["instagram"], video_path=video, thumb_offset_ms=meta.get("cover_ms"),
-                    video_url=cfg.video_public_url(args.slug)))
-            elif p == "linkedin":
-                results.append(linkedin.publish_video(
-                    token=cfg.secret("LINKEDIN_ACCESS_TOKEN"), person_urn=cfg.secret("LINKEDIN_PERSON_URN"),
-                    version=cfg.get("apis.linkedin_version", "202611"), body=meta["linkedin"],
-                    hashtags=meta.get("linkedin_hashtags", []), video_path=video, title=meta.get("title", "")))
+            results.append(post_video_to(p, cfg, meta, video, cfg.video_public_url(args.slug)))
     merged = [r for r in prior.get("results", []) if r.get("platform") in done] + [r.to_dict() for r in results]
     write_json(log_path, {"slug": args.slug, "dry_run": cfg.dry_run, "published_at": now.isoformat(), "results": merged})
     for r in results:
@@ -516,19 +616,22 @@ def fetch_video(url: str, dest: Path) -> bool:
 
 
 def cmd_video_daily(cfg: Config, args: argparse.Namespace) -> int:
-    """Post the day's video Reel (evening run, or right after a late approval)."""
+    """Post the day's video to every platform that doesn't have it yet
+    (evening run, right after a late approval, or "Post now")."""
     now = datetime.now(timezone.utc)
     date = args.date or local_date(cfg, now)
     out = cfg.output_dir / date
     meta_path = out / "video_post.json"
     if not cfg.get("video.enabled", False) or not meta_path.exists():
         log.info("no video for %s", date)
+        step_summary(f"There is no video for {date} yet. It is made with the morning draft.")
         return 0
     if args.if_due and not video_due(cfg, now, date):
         log.info("video for %s waits until %s", date, cfg.get("video.not_before"))
         return 0
     if not cfg.dry_run and not morning_post_published(cfg, date):
         log.info("the %s post was not approved/published; the video is not posted either", date)
+        step_summary(f"The {date} post has not been approved yet, so its video was not posted.")
         return 0
     draft = json.loads((out / "draft.json").read_text(encoding="utf-8"))
     age_h = (now - datetime.fromisoformat(draft["created_at"])).total_seconds() / 3600
@@ -538,9 +641,10 @@ def cmd_video_daily(cfg: Config, args: argparse.Namespace) -> int:
     log_path = cfg.logs_dir / f"{date}-video.json"
     prior = json.loads(log_path.read_text(encoding="utf-8")) if log_path.exists() else {}
     done = {r["platform"] for r in prior.get("results", []) if r.get("ok") and not r.get("skipped")}
-    platforms = [p for p in ("facebook", "instagram", "linkedin") if cfg.platform_enabled(p) and p not in done]
+    platforms = [p for p in video_platforms(cfg) if p not in done]
     if not platforms:
         log.info("video for %s already posted everywhere", date)
+        step_summary(f"The {date} video is already posted everywhere. Nothing to do.")
         return 0
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     video = out / "video.mp4"
@@ -551,27 +655,12 @@ def cmd_video_daily(cfg: Config, args: argparse.Namespace) -> int:
     elif not video.exists() and not fetch_video(url, video):
         results = [PublishResult(p, False, error=f"video file not found at {url}") for p in platforms]
     else:
-        graph_v = cfg.get("apis.graph_api_version", "v27.0")
-        meta_token = cfg.secret("META_ACCESS_TOKEN")
-        for p in platforms:
-            if p == "facebook":
-                results.append(facebook.publish_reel(
-                    graph_version=graph_v, page_id=cfg.secret("META_PAGE_ID") or "", video_path=video,
-                    description=meta["facebook"], title=meta.get("title", ""), user_token=meta_token,
-                    page_token=cfg.secret("META_PAGE_ACCESS_TOKEN")))
-            elif p == "instagram":
-                results.append(instagram.publish_reel(
-                    graph_version=graph_v, ig_user_id=cfg.secret("META_IG_USER_ID") or "", token=meta_token,
-                    caption=meta["instagram"], video_path=video, video_url=url, thumb_offset_ms=meta.get("cover_ms")))
-            elif p == "linkedin":
-                results.append(linkedin.publish_video(
-                    token=cfg.secret("LINKEDIN_ACCESS_TOKEN"), person_urn=cfg.secret("LINKEDIN_PERSON_URN"),
-                    version=cfg.get("apis.linkedin_version", "202611"), body=meta["linkedin"],
-                    hashtags=meta.get("linkedin_hashtags", []), video_path=video, title=meta.get("title", "")))
+        results = [post_video_to(p, cfg, meta, video, url) for p in platforms]
     merged = [r for r in prior.get("results", []) if r.get("platform") in done] + [r.to_dict() for r in results]
     write_json(log_path, {"date": date, "dry_run": cfg.dry_run, "published_at": now.isoformat(), "results": merged})
     for r in results:
         log.info("video %-9s ok=%s %s %s", r.platform, r.ok, r.url or r.post_id, r.error)
+    step_summary(results_table(f"Video for {date}", results))
     failed = [r for r in results if not r.ok]
     live_ok = [r for r in results if r.ok and not r.skipped]
     if failed:
@@ -625,6 +714,8 @@ def main(argv: list[str] | None = None) -> int:
     rv = sub.add_parser("remake-video", help="make a day's video again from its draft")
     rv.add_argument("--date", help="YYYY-MM-DD (default: today in your timezone)")
     rv.add_argument("--force", action="store_true", help="remake even if it was already posted")
+    cb = sub.add_parser("check-buffer", help="check the TikTok / YouTube connection (never posts)")
+    cb.add_argument("--schema-only", action="store_true", help="only check Buffer's API format (no key needed)")
     args = p.parse_args(argv)
     cfg = load_config()
     log.info("mode: %s, approval: %s", "DRY RUN" if cfg.dry_run else "LIVE", cfg.approval_mode)
@@ -640,6 +731,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_video_daily(cfg, args)
     if args.cmd == "remake-video":
         return cmd_remake_video(cfg, args)
+    if args.cmd == "check-buffer":
+        return cmd_check_buffer(cfg, args)
     rc = cmd_draft(cfg, args)
     if rc:
         return rc
