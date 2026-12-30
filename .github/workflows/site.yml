@@ -1,0 +1,55 @@
+# Publish the GitHub Pages site (image cards, videos and the Privacy Policy,
+# Terms of Service and Data deletion pages) after a change to docs/*.html.
+# Daily posts deploy the site themselves; this is for the website pages.
+
+name: Update website
+
+on:
+  push:
+    branches: [main]
+    paths: ["docs/*.html"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build the Pages site
+        run: bash scripts/build_site.sh
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy-pages:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  check:
+    needs: deploy-pages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the policy pages are online
+        run: |
+          owner="${GITHUB_REPOSITORY%%/*}"; repo="${GITHUB_REPOSITORY#*/}"
+          base="https://${owner,,}.github.io/${repo}"
+          for page in privacy.html terms.html data-deletion.html; do
+            ok=""
+            for i in 1 2 3 4 5 6; do
+              code=$(curl -s -o /tmp/p.html -w "%{http_code}" "$base/$page?check=$GITHUB_RUN_ID")
+              if [ "$code" = "200" ] && grep -q "Lucky Hackmind Agent" /tmp/p.html; then ok=1; break; fi
+              sleep 15
+            done
+            if [ -n "$ok" ]; then echo "OK   $base/$page"; else echo "MISSING $base/$page (HTTP $code)"; exit 1; fi
+          done
