@@ -1,0 +1,253 @@
+{
+  "status": "ready",
+  "date": "2026-12-31",
+  "created_at": "2026-12-30T22:39:22.295063+00:00",
+  "day_number": 11,
+  "drafted_at_index": 10,
+  "news": [
+    {
+      "title": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
+      "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+      "source": "The Hacker News",
+      "published": "2026-12-30T15:18:58+00:00",
+      "summary": "A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by",
+      "category": "news",
+      "weight": 1.0,
+      "cves": [
+        "CVE-2026-19490"
+      ],
+      "in_kev": true,
+      "score": 82.55,
+      "also_covered_by": []
+    },
+    {
+      "title": "CISA adds CVE-2026-149566 (Broadcom VMware vCenter) to Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-149566",
+      "source": "CISA KEV",
+      "published": "2026-12-30T00:00:00+00:00",
+      "summary": "Broadcom VMware vCenter OS Command Injection Vulnerability. Broadcom VMware vCenter contains an OS command injection vulnerability in the sendmail workflow that allows an authenticated attacker with administrative privileges and network access to execute arbitrary commands on vCenter. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluat",
+      "category": "kev",
+      "weight": 1.25,
+      "cves": [
+        "CVE-2026-149566"
+      ],
+      "in_kev": true,
+      "score": 79.95,
+      "also_covered_by": []
+    },
+    {
+      "title": "CISA adds CVE-2026-107105 (Trellix Trellix HX Console) to Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-107105",
+      "source": "CISA KEV",
+      "published": "2026-12-30T00:00:00+00:00",
+      "summary": "Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability. Trellix HX Console contains an authentication bypass using an alternate path or channel vulnerability. An unauthenticated remote attacker with network access to an affected HX Console may send specially crafted data to bypass application authorization controls and upload arbitrary files to the security-content update directory. This vulnerability can be chained with CVE-2026-107101 and CVE-2026-13403. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “For",
+      "category": "kev",
+      "weight": 1.25,
+      "cves": [
+        "CVE-2026-107105",
+        "CVE-2026-13403"
+      ],
+      "in_kev": true,
+      "score": 71.95,
+      "also_covered_by": []
+    }
+  ],
+  "ai": [
+    {
+      "title": "Google’s Gemini AI code breach is being investigated by the FBI",
+      "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+      "source": "The Verge (AI)",
+      "published": "2026-12-30T14:28:47+00:00",
+      "summary": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models. Citing \"a person familiar with the matter,\" the Financial Times reports that Google is working with the agency to resolve the incident, though the extent of what was stolen from the Gemini 4 […]",
+      "category": "ai",
+      "weight": 1.0,
+      "cves": [],
+      "in_kev": false,
+      "score": 35.27,
+      "also_covered_by": []
+    }
+  ],
+  "tool": {
+    "name": "Trapman",
+    "full_name": "colombo-77/Trapman",
+    "url": "https://github.com/colombo-77/Trapman",
+    "description": "Endless honeypot maze for AI attack agents",
+    "stars": 703,
+    "license": "Apache-2.0",
+    "topics": [
+      "ai-agents",
+      "ai-security",
+      "cyber-deception",
+      "cybersecurity",
+      "deception",
+      "honeynet",
+      "honeypot",
+      "nodejs",
+      "tarpit",
+      "threat-intelligence"
+    ],
+    "language": "JavaScript",
+    "created_at": "2026-12-28T20:59:58Z",
+    "pushed_at": "2026-12-30T22:29:55Z",
+    "score": 71.47
+  },
+  "lesson": {
+    "day": 11,
+    "index": 10,
+    "module": "Linux Foundations",
+    "title": "Navigating the file system",
+    "concept": "The Linux directory tree, absolute vs relative paths, and where important files live.",
+    "resource_name": "Linux Journey",
+    "resource_url": "https://linuxjourney.com/"
+  },
+  "components": {
+    "news": [
+      {
+        "ref": "N1",
+        "card_title": "Citrix NetScaler flaw hit in mass scanning wave",
+        "summary": "SOCRadar reports a December 24 campaign that probed 9,337 NetScaler endpoints across 69 countries for CVE-2026-19490, a patched authentication bypass rated CVSS 9.3. The flaw is listed in CISA's KEV catalog.",
+        "why_it_matters": "Organisations running NetScaler should confirm the vendor patch is applied and review logs for unexpected sessions.",
+        "ai_note": null
+      },
+      {
+        "ref": "N2",
+        "card_title": "CISA flags VMware vCenter command injection flaw",
+        "summary": "CISA added CVE-2026-149566 to its Known Exploited Vulnerabilities catalog. The vCenter issue sits in the sendmail workflow and lets an authenticated administrator run arbitrary commands.",
+        "why_it_matters": "vCenter admins should apply vendor mitigations, follow CISA's listed guidance, and restrict administrative network access."
+      },
+      {
+        "ref": "N3",
+        "card_title": "Trellix HX Console bypass added to CISA KEV",
+        "summary": "CISA listed CVE-2026-107105, an authentication bypass in Trellix HX Console. An unauthenticated remote attacker could upload files to the security-content update directory, and the flaw can be chained with other vulnerabilities.",
+        "why_it_matters": "Teams using HX Console should apply vendor mitigations quickly and limit network exposure of the console."
+      }
+    ],
+    "ai": [
+      {
+        "ref": "A1",
+        "card_title": "FBI reportedly probes Google Gemini code theft",
+        "summary": "The FBI is reportedly investigating a cyberattack on Google in which hackers stole code from two recently released Gemini models. Google is said to be working with the agency.",
+        "why_it_matters": "The full scope of what was taken remains unclear, so treat early reports cautiously until official details emerge."
+      }
+    ],
+    "tool": {
+      "card_title": "Trapman: honeypot maze for AI agents",
+      "what_it_does": "Trapman is a JavaScript honeypot that builds an endless maze of decoy content meant to trap and study automated AI attack agents.",
+      "who_its_for": "Defenders and researchers exploring cyber deception, for use in authorized, controlled environments."
+    },
+    "lesson": {
+      "explanation": "Linux organises everything in one tree that starts at the root, written as a single slash. An absolute path gives the full address from the root, like a street address with the country. A relative path starts from where you are now, like directions from your front door."
+    },
+    "tip": "Restrict administrative interfaces such as vCenter or security consoles to trusted networks, and prioritise patching anything listed in CISA's KEV catalog.",
+    "hashtags": [
+      "#CyberSecurity",
+      "#InfoSec",
+      "#Citrix",
+      "#NetScaler",
+      "#VMware",
+      "#CISA",
+      "#Linux",
+      "#AISecurity",
+      "#Honeypot",
+      "#PatchManagement"
+    ],
+    "alt_text": "Daily Lucky Hackmind security roundup covering a Citrix NetScaler attack campaign, two CISA KEV additions, the Gemini code theft probe, the Trapman honeypot tool and a Linux file system lesson."
+  },
+  "posts": {
+    "date": "2026-12-31",
+    "day_number": 11,
+    "facebook": "🛡️ Daily Cyber Brief · Thu, 31 Dec 2026\n\n📰 TOP 3 CYBER NEWS\n\n1. Citrix NetScaler flaw hit in mass scanning wave\nSOCRadar reports a December 24 campaign that probed 9,337 NetScaler endpoints across 69 countries for CVE-2026-19490, a patched authentication bypass rated CVSS 9.3. The flaw is listed in CISA's KEV catalog.\nWhy it matters: Organisations running NetScaler should confirm the vendor patch is applied and review logs for unexpected sessions.\nSource: The Hacker News · https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html\n\n2. CISA flags VMware vCenter command injection flaw\nCISA added CVE-2026-149566 to its Known Exploited Vulnerabilities catalog. The vCenter issue sits in the sendmail workflow and lets an authenticated administrator run arbitrary commands.\nWhy it matters: vCenter admins should apply vendor mitigations, follow CISA's listed guidance, and restrict administrative network access.\nSource: CISA KEV · https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-149566\n\n3. Trellix HX Console bypass added to CISA KEV\nCISA listed CVE-2026-107105, an authentication bypass in Trellix HX Console. An unauthenticated remote attacker could upload files to the security-content update directory, and the flaw can be chained with other vulnerabilities.\nWhy it matters: Teams using HX Console should apply vendor mitigations quickly and limit network exposure of the console.\nSource: CISA KEV · https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-107105\n\n🤖 AI UPDATE\nFBI reportedly probes Google Gemini code theft\nThe FBI is reportedly investigating a cyberattack on Google in which hackers stole code from two recently released Gemini models. Google is said to be working with the agency.\nWhy it matters: The full scope of what was taken remains unclear, so treat early reports cautiously until official details emerge.\nSource: The Verge (AI) · https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi\n\n🛠️ TOOL OF THE DAY: Trapman\nTrapman is a JavaScript honeypot that builds an endless maze of decoy content meant to trap and study automated AI attack agents.\nDefenders and researchers exploring cyber deception, for use in authorized, controlled environments.\n703 GitHub stars · Apache-2.0 license · JavaScript\nhttps://github.com/colombo-77/Trapman\nFor learning, defence and authorized testing only.\n\n🎓 LEARNING PATHWAY · Day 11: Navigating the file system\nLinux organises everything in one tree that starts at the root, written as a single slash. An absolute path gives the full address from the root, like a street address with the country. A relative path starts from where you are now, like directions from your front door.\nFree resource: Linux Journey\nhttps://linuxjourney.com/\n\n💡 TIP OF THE DAY\nRestrict administrative interfaces such as vCenter or security consoles to trusted networks, and prioritise patching anything listed in CISA's KEV catalog.\n\nFollow Lucky Hackmind for a new brief every morning.\n\n#CyberSecurity #InfoSec #Citrix #NetScaler #VMware",
+    "instagram": "🛡️ Daily Cyber Brief · Thu, 31 Dec 2026\n\n📰 Top stories\n1. Citrix NetScaler flaw hit in mass scanning wave: SOCRadar reports a December 24 campaign that probed 9,337 NetScaler endpoints across 69 countries for CVE-2026-19490, a patched authentication bypass rated CVSS 9.3. The flaw is listed in CISA's KEV catalog.\n2. CISA flags VMware vCenter command injection flaw: CISA added CVE-2026-149566 to its Known Exploited Vulnerabilities catalog. The vCenter issue sits in the sendmail workflow and lets an authenticated administrator run arbitrary commands.\n3. Trellix HX Console bypass added to CISA KEV: CISA listed CVE-2026-107105, an authentication bypass in Trellix HX Console. An unauthenticated remote attacker could upload files to the security-content update directory, and the flaw can be chained with other vulnerabilities.\n\n🤖 AI update: FBI reportedly probes Google Gemini code theft. The FBI is reportedly investigating a cyberattack on Google in which hackers stole code from two recently released Gemini models.\n\n🛠️ Tool of the Day: Trapman. Trapman is a JavaScript honeypot that builds an endless maze of decoy content meant to trap and study automated AI attack agents.\n(Authorized use only.)\n\n🎓 Learning Pathway · Day 11: Navigating the file system\nLinux organises everything in one tree that starts at the root, written as a single slash. An absolute path gives the full address from the root, like a street address with the country. A relative path starts from where you are now, like directions from your front door.\nFree resource: Linux Journey\n\n💡 Tip: Restrict administrative interfaces such as vCenter or security consoles to trusted networks, and prioritise patching anything listed in CISA's KEV catalog.\n\nSources: The Hacker News, CISA KEV, The Verge (AI), GitHub\n🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio\n\n#CyberSecurity #InfoSec #Citrix #NetScaler #VMware #CISA #Linux #AISecurity #Honeypot #PatchManagement",
+    "linkedin_body": "Daily Cyber Brief | Thu, 31 Dec 2026\n\nTop 3 in cybersecurity today:\n\n1. Citrix NetScaler flaw hit in mass scanning wave\nSOCRadar reports a December 24 campaign that probed 9,337 NetScaler endpoints across 69 countries for CVE-2026-19490, a patched authentication bypass rated CVSS 9.3.\nhttps://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html\n\n2. CISA flags VMware vCenter command injection flaw\nCISA added CVE-2026-149566 to its Known Exploited Vulnerabilities catalog.\nhttps://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-149566\n\n3. Trellix HX Console bypass added to CISA KEV\nCISA listed CVE-2026-107105, an authentication bypass in Trellix HX Console.\nhttps://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-107105\n\nAI update: FBI reportedly probes Google Gemini code theft\nhttps://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi\n\nTool of the Day: Trapman (703 GitHub stars). Authorized use only.\nhttps://github.com/colombo-77/Trapman\n\nLearning Pathway, Day 11: Navigating the file system\nFree resource: https://linuxjourney.com/",
+    "linkedin_hashtags": [
+      "#CyberSecurity",
+      "#InfoSec",
+      "#Citrix",
+      "#NetScaler",
+      "#VMware"
+    ],
+    "alt_text": "Daily Lucky Hackmind security roundup covering a Citrix NetScaler attack campaign, two CISA KEV additions, the Gemini code theft probe, the Trapman honeypot tool and a Linux file system lesson.",
+    "warnings": []
+  },
+  "image_url": "https://luckyhackmind.github.io/lucky-hackmind-agent/cards/2026-12-31.jpg",
+  "selection": {
+    "news": [
+      {
+        "title": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
+        "source": "The Hacker News",
+        "score": 82.55,
+        "why": [
+          "source weight 1",
+          "CVE in CISA KEV (+30)",
+          "exploited signal ['mass exploitation'] (+25)",
+          "widely used software ['Citrix'] (+8)",
+          "has CVE ID (+4)",
+          "recency +5.6"
+        ]
+      },
+      {
+        "title": "CISA adds CVE-2026-149566 (Broadcom VMware vCenter) to Known Exploited Vulnerabilities",
+        "source": "CISA KEV",
+        "score": 79.95,
+        "why": [
+          "source weight 1.25",
+          "CVE in CISA KEV (+30)",
+          "exploited signal ['exploited'] (+25)",
+          "widely used software ['VMware'] (+8)",
+          "has CVE ID (+4)",
+          "recency +0.4"
+        ]
+      },
+      {
+        "title": "CISA adds CVE-2026-107105 (Trellix Trellix HX Console) to Known Exploited Vulnerabilities",
+        "source": "CISA KEV",
+        "score": 71.95,
+        "why": [
+          "source weight 1.25",
+          "CVE in CISA KEV (+30)",
+          "exploited signal ['exploited'] (+25)",
+          "has CVE ID (+4)",
+          "recency +0.4"
+        ]
+      }
+    ],
+    "runner_ups": [
+      {
+        "title": "CISA adds CVE-2026-94182 (PaperCut PaperCut NG/MF) to Known Exploited Vulnerabilities",
+        "source": "CISA KEV",
+        "score": 71.95
+      },
+      {
+        "title": "CISA Urges Immediate Patching of Seven Exploited Vulnerabilities",
+        "source": "SecurityWeek",
+        "score": 49.31
+      },
+      {
+        "title": "Critical ByteDance AI Agent Vulnerability Exploited in Attacks",
+        "source": "SecurityWeek",
+        "score": 46.24
+      },
+      {
+        "title": "Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls",
+        "source": "The Hacker News",
+        "score": 44.49
+      },
+      {
+        "title": "New macOS RPG Stealer Poses as Chrome Update to Steal Passwords and Hijack Browser Sessions",
+        "source": "The Hacker News",
+        "score": 40.35
+      }
+    ],
+    "candidates": {
+      "news": 40,
+      "ai": 5,
+      "tools": 93
+    }
+  },
+  "feed_errors": [],
+  "video": {
+    "status": "ready",
+    "url": "https://luckyhackmind.github.io/lucky-hackmind-agent/videos/2026-12-31.mp4",
+    "duration": 63.03
+  }
+}

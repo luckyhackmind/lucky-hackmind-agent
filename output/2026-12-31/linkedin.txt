@@ -1,0 +1,26 @@
+Daily Cyber Brief | Thu, 31 Dec 2026
+
+Top 3 in cybersecurity today:
+
+1. Citrix NetScaler flaw hit in mass scanning wave
+SOCRadar reports a December 24 campaign that probed 9,337 NetScaler endpoints across 69 countries for CVE-2026-19490, a patched authentication bypass rated CVSS 9.3.
+https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html
+
+2. CISA flags VMware vCenter command injection flaw
+CISA added CVE-2026-149566 to its Known Exploited Vulnerabilities catalog.
+https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-149566
+
+3. Trellix HX Console bypass added to CISA KEV
+CISA listed CVE-2026-107105, an authentication bypass in Trellix HX Console.
+https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-107105
+
+AI update: FBI reportedly probes Google Gemini code theft
+https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi
+
+Tool of the Day: Trapman (703 GitHub stars). Authorized use only.
+https://github.com/colombo-77/Trapman
+
+Learning Pathway, Day 11: Navigating the file system
+Free resource: https://linuxjourney.com/
+
+#CyberSecurity #InfoSec #Citrix #NetScaler #VMware

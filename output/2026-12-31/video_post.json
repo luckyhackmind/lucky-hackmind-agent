@@ -1,0 +1,61 @@
+{
+  "title": "Day 11: Navigating the file system, explained simply",
+  "facebook": "🎓 Learn cybersecurity in simple words, one lesson a day.\nDay 11: Navigating the file system. Linux organises everything in one tree that starts at the root, written as a single slash.\n\n📰 Top stories\n1. Citrix NetScaler flaw hit in mass scanning wave\n2. CISA flags VMware vCenter command injection flaw\n3. Trellix HX Console bypass added to CISA KEV\n\n💡 Quick tip: Restrict administrative interfaces such as vCenter or security consoles to trusted networks, and prioritise patching anything listed in CISA's KEV catalog.\n\n🛠️ Tool of the Day: Trapman, honeypot maze for AI agents (authorized use only)\n\n🔗 Sources\n• Linux Journey: https://linuxjourney.com/\n• The Hacker News: https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html\n• CISA KEV: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-149566\n• CISA KEV: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-107105\n• Trapman: https://github.com/colombo-77/Trapman\n\nFollow Lucky Hackmind to learn something new every day.\n\n#CyberSecurity #InfoSec #Citrix #NetScaler #VMware",
+  "instagram": "🎓 Learn cybersecurity in simple words, one lesson a day.\nDay 11: Navigating the file system. Linux organises everything in one tree that starts at the root, written as a single slash.\n\n📰 Top stories\n1. Citrix NetScaler flaw hit in mass scanning wave\n2. CISA flags VMware vCenter command injection flaw\n3. Trellix HX Console bypass added to CISA KEV\n\n💡 Quick tip: Restrict administrative interfaces such as vCenter or security consoles to trusted networks, and prioritise patching anything listed in CISA's KEV catalog.\n\n🛠️ Tool of the Day: Trapman, honeypot maze for AI agents (authorized use only)\n\nSources: Linux Journey, The Hacker News, CISA KEV, Trapman\n🔗 Source links are in today's post on our Facebook page (Lucky Hackmind)\n\nFollow Lucky Hackmind to learn something new every day.\n\n#CyberSecurity #InfoSec #Citrix #NetScaler #VMware #CISA #Linux #AISecurity #Honeypot #PatchManagement",
+  "linkedin": "Learn cybersecurity in simple words, one lesson a day.\nDay 11: Navigating the file system. Linux organises everything in one tree that starts at the root, written as a single slash.\n\nTop stories\n1. Citrix NetScaler flaw hit in mass scanning wave\n2. CISA flags VMware vCenter command injection flaw\n3. Trellix HX Console bypass added to CISA KEV\n\nQuick tip: Restrict administrative interfaces such as vCenter or security consoles to trusted networks, and prioritise patching anything listed in CISA's KEV catalog.\n\nTool of the Day: Trapman, honeypot maze for AI agents (authorized use only)\n\nSources:\n• Linux Journey: https://linuxjourney.com/\n• The Hacker News: https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html\n• CISA KEV: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-149566\n• CISA KEV: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-107105\n• Trapman: https://github.com/colombo-77/Trapman\n\nFollow along for a new lesson every day.",
+  "youtube": "Learn cybersecurity in simple words, one lesson a day.\nDay 11: Navigating the file system. Linux organises everything in one tree that starts at the root, written as a single slash.\n\nTop stories\n1. Citrix NetScaler flaw hit in mass scanning wave\n2. CISA flags VMware vCenter command injection flaw\n3. Trellix HX Console bypass added to CISA KEV\n\nQuick tip: Restrict administrative interfaces such as vCenter or security consoles to trusted networks, and prioritise patching anything listed in CISA's KEV catalog.\n\nTool of the Day: Trapman, honeypot maze for AI agents (authorized use only)\n\nSources:\n• Linux Journey: https://linuxjourney.com/\n• The Hacker News: https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html\n• CISA KEV: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-149566\n• CISA KEV: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-107105\n• Trapman: https://github.com/colombo-77/Trapman\n\nSubscribe to Lucky Hackmind for a new cyber lesson every day.\n\n#CyberSecurity #InfoSec #Citrix #NetScaler #Shorts",
+  "tiktok": "🎓 Learn cybersecurity in simple words, one lesson a day.\nDay 11: Navigating the file system. Linux organises everything in one tree that starts at the root, written as a single slash.\n\n📰 Top stories\n1. Citrix NetScaler flaw hit in mass scanning wave\n2. CISA flags VMware vCenter command injection flaw\n3. Trellix HX Console bypass added to CISA KEV\n\n💡 Quick tip: Restrict administrative interfaces such as vCenter or security consoles to trusted networks, and prioritise patching anything listed in CISA's KEV catalog.\n\n🛠️ Tool of the Day: Trapman, honeypot maze for AI agents (authorized use only)\n\nSources: Linux Journey, The Hacker News, CISA KEV, Trapman\n🔗 Source links are in today's post on our Facebook page (Lucky Hackmind)\n\nFollow Lucky Hackmind to learn something new every day.\n\n#CyberSecurity #InfoSec #Citrix #NetScaler #VMware",
+  "linkedin_hashtags": [
+    "#CyberSecurity",
+    "#InfoSec",
+    "#Citrix",
+    "#NetScaler",
+    "#VMware"
+  ],
+  "cover_ms": 2500,
+  "duration": 63.03,
+  "level": 2,
+  "scenes": [
+    {
+      "kind": "hook",
+      "voice": "Learn cybersecurity in simple words, one lesson a day. Today's lesson: Navigating the file system.",
+      "seconds": 7.37
+    },
+    {
+      "kind": "lesson",
+      "voice": "Linux organises everything in one tree that starts at the root, written as a single slash. An absolute path gives the full address from the root, like a street address with the country.",
+      "seconds": 11.57
+    },
+    {
+      "kind": "news",
+      "voice": "Now, the top stories. First, Citrix NetScaler flaw hit in mass scanning wave.",
+      "seconds": 6.0
+    },
+    {
+      "kind": "news",
+      "voice": "Second, CISA flags VMware vCenter command injection flaw.",
+      "seconds": 6.0
+    },
+    {
+      "kind": "news",
+      "voice": "Third, Trellix HX Console bypass added to CISA KEV.",
+      "seconds": 6.0
+    },
+    {
+      "kind": "tip",
+      "voice": "Here's a quick security tip. Restrict administrative interfaces such as vCenter or security consoles to trusted networks, and prioritise patching anything listed in CISA's KEV catalog.",
+      "seconds": 13.43
+    },
+    {
+      "kind": "tool",
+      "voice": "And the tool of the day: Trapman, honeypot maze for AI agents. For authorized use only.",
+      "seconds": 6.73
+    },
+    {
+      "kind": "outro",
+      "voice": "Sources are in the caption. Follow Lucky Hackmind to learn something new every day.",
+      "seconds": 5.93
+    }
+  ],
+  "video_url": "https://luckyhackmind.github.io/lucky-hackmind-agent/videos/2026-12-31.mp4"
+}

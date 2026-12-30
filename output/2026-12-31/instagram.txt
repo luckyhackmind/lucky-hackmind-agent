@@ -1,0 +1,22 @@
+🛡️ Daily Cyber Brief · Thu, 31 Dec 2026
+
+📰 Top stories
+1. Citrix NetScaler flaw hit in mass scanning wave: SOCRadar reports a December 24 campaign that probed 9,337 NetScaler endpoints across 69 countries for CVE-2026-19490, a patched authentication bypass rated CVSS 9.3. The flaw is listed in CISA's KEV catalog.
+2. CISA flags VMware vCenter command injection flaw: CISA added CVE-2026-149566 to its Known Exploited Vulnerabilities catalog. The vCenter issue sits in the sendmail workflow and lets an authenticated administrator run arbitrary commands.
+3. Trellix HX Console bypass added to CISA KEV: CISA listed CVE-2026-107105, an authentication bypass in Trellix HX Console. An unauthenticated remote attacker could upload files to the security-content update directory, and the flaw can be chained with other vulnerabilities.
+
+🤖 AI update: FBI reportedly probes Google Gemini code theft. The FBI is reportedly investigating a cyberattack on Google in which hackers stole code from two recently released Gemini models.
+
+🛠️ Tool of the Day: Trapman. Trapman is a JavaScript honeypot that builds an endless maze of decoy content meant to trap and study automated AI attack agents.
+(Authorized use only.)
+
+🎓 Learning Pathway · Day 11: Navigating the file system
+Linux organises everything in one tree that starts at the root, written as a single slash. An absolute path gives the full address from the root, like a street address with the country. A relative path starts from where you are now, like directions from your front door.
+Free resource: Linux Journey
+
+💡 Tip: Restrict administrative interfaces such as vCenter or security consoles to trusted networks, and prioritise patching anything listed in CISA's KEV catalog.
+
+Sources: The Hacker News, CISA KEV, The Verge (AI), GitHub
+🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio
+
+#CyberSecurity #InfoSec #Citrix #NetScaler #VMware #CISA #Linux #AISecurity #Honeypot #PatchManagement
