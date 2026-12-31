@@ -1,5 +1,5 @@
 {
-  "next_index": 10,
+  "next_index": 11,
   "cycle": 1,
   "history": [
     {
@@ -51,6 +51,11 @@
       "date": "2026-12-30",
       "day": 10,
       "title": "Why Linux matters in security"
+    },
+    {
+      "date": "2026-12-31",
+      "day": 11,
+      "title": "Navigating the file system"
     }
   ]
 }

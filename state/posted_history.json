@@ -441,6 +441,56 @@
       "key": "elsyegvirre/priv-esc-auditor",
       "url": "https://github.com/elsyegvirre/Priv-esc-auditor",
       "title": "elsyegvirre/Priv-esc-auditor"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-31",
+      "title": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds",
+      "url": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+      "url_norm": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
+      "cves": [
+        "CVE-2026-19490"
+      ],
+      "source": "The Hacker News"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-31",
+      "title": "CISA adds CVE-2026-149566 (Broadcom VMware vCenter) to Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-149566",
+      "url_norm": "https://cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-149566",
+      "cves": [
+        "CVE-2026-149566"
+      ],
+      "source": "CISA KEV"
+    },
+    {
+      "type": "news",
+      "date": "2026-12-31",
+      "title": "CISA adds CVE-2026-107105 (Trellix Trellix HX Console) to Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-107105",
+      "url_norm": "https://cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-107105",
+      "cves": [
+        "CVE-2026-107105",
+        "CVE-2026-13403"
+      ],
+      "source": "CISA KEV"
+    },
+    {
+      "type": "ai",
+      "date": "2026-12-31",
+      "title": "Google’s Gemini AI code breach is being investigated by the FBI",
+      "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+      "url_norm": "https://theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+      "cves": [],
+      "source": "The Verge (AI)"
+    },
+    {
+      "type": "tool",
+      "date": "2026-12-31",
+      "key": "colombo-77/trapman",
+      "url": "https://github.com/colombo-77/Trapman",
+      "title": "colombo-77/Trapman"
     }
   ]
 }
