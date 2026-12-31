@@ -1,0 +1,22 @@
+🛡️ Daily Cyber Brief · Fri, 1 Jan 2027
+
+📰 Top stories
+1. HaloPSA flaw added to CISA's KEV catalog: CISA added a HaloPSA flaw to its Known Exploited Vulnerabilities list. An unauthenticated attacker could reach ticket-import features through an API endpoint and run database operations, including creating admin access and resetting administrator passwords.
+2. PaperCut NG/MF weak authentication now in KEV: CISA listed a weak authentication issue in PaperCut NG/MF as exploited. In the Release Station XML-RPC feature, a remote attacker without credentials may obtain a valid token and reach protected functions.
+3. ZeroTier reports breach tied to suspected zero-day: ZeroTier disclosed that attackers accessed its systems between December 18 and 22, 2026, likely through a suspected zero-day in its Legacy Central platform. Internal networks, databases and limited billing data were affected.
+
+🤖 AI update: AI's growing appetite for electricity. A report looks at Meta's planned AI data center in rural Louisiana, which was expected to use about triple the yearly electricity of New Orleans.
+
+🛠️ Tool of the Day: Osert-suite. OSERT Suite is a free, open-source toolkit with an intercepting proxy, Repeater, Intruder, Collaborator and a built-in ZAP scanner for examining web application security.
+(Authorized use only.)
+
+🎓 Learning Pathway · Day 12: Users, groups and permissions
+Every Linux file has an owner, a group and settings for who may read, write or execute it. Think of a building with keys: each person gets only the keys needed for their job. That is least privilege, and it limits damage when an account is misused.
+Free resource: Linux Journey
+
+💡 Tip: Give every account and service only the access it needs. Review permissions and admin accounts regularly, and remove anything unused or unexpected.
+
+Sources: CISA KEV, The Hacker News, The Verge (AI), GitHub
+🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio
+
+#CyberSecurity #InfoSec #CISA #KEV #VulnerabilityManagement #Linux #AppSec #AI #BlueTeam #LearnCybersecurity

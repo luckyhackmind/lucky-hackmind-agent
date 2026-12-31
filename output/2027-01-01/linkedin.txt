@@ -1,0 +1,28 @@
+Daily Cyber Brief | Fri, 1 Jan 2027
+
+Top 3 in cybersecurity today:
+
+1. HaloPSA flaw added to CISA's KEV catalog
+CISA added a HaloPSA flaw to its Known Exploited Vulnerabilities list.
+https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160777
+
+2. PaperCut NG/MF weak authentication now in KEV
+CISA listed a weak authentication issue in PaperCut NG/MF as exploited.
+https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-94182
+
+3. ZeroTier reports breach tied to suspected zero-day
+ZeroTier disclosed that attackers accessed its systems between December 18 and 22, 2026, likely through a suspected zero-day in its Legacy Central platform.
+https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html
+
+AI update: AI's growing appetite for electricity
+https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids
+
+Tool of the Day: Osert-suite (3.4k GitHub stars). Authorized use only.
+https://github.com/osert-org/osert-suite
+
+Learning Pathway, Day 12: Users, groups and permissions
+Free resource: https://linuxjourney.com/
+
+Tip: Give every account and service only the access it needs. Review permissions and admin accounts regularly, and remove anything unused or unexpected.
+
+#CyberSecurity #InfoSec #CISA #KEV #VulnerabilityManagement

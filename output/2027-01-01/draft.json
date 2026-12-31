@@ -1,0 +1,260 @@
+{
+  "status": "ready",
+  "date": "2027-01-01",
+  "created_at": "2026-12-31T22:38:58.135386+00:00",
+  "day_number": 12,
+  "drafted_at_index": 11,
+  "news": [
+    {
+      "title": "CISA adds CVE-2026-160777 (Halo Service Solutions HaloPSA) to Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160777",
+      "source": "CISA KEV",
+      "published": "2026-12-31T00:00:00+00:00",
+      "summary": "Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability. Halo Service Solutions HaloPSA contains an authentication bypass using an alternate path or channel vulnerability in the /api/Tickets endpoint that allows an unauthenticated attacker to access trusted ticket-import functionality and execute attacker-controlled SQL operations as the HaloPSA database login. This can be used to create an Administrator API application, reset administrator passwords, and delete tickets. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes",
+      "category": "kev",
+      "weight": 1.25,
+      "cves": [
+        "CVE-2026-160777"
+      ],
+      "in_kev": true,
+      "score": 75.95,
+      "also_covered_by": [
+        "CISA Advisories"
+      ]
+    },
+    {
+      "title": "CISA adds CVE-2026-94182 (PaperCut PaperCut NG/MF) to Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-94182",
+      "source": "CISA KEV",
+      "published": "2026-12-30T00:00:00+00:00",
+      "summary": "PaperCut NG/MF Weak Authentication Vulnerability. PaperCut NG/MF contains a weak authentication vulnerability in its Release Station XML-RPC functionality that can allow an unauthenticated remote attacker to obtain a valid authentication token and access protected application functionality. Required action: Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for e",
+      "category": "kev",
+      "weight": 1.25,
+      "cves": [
+        "CVE-2026-94182",
+        "CVE-2026-160616",
+        "CVE-2026-160618",
+        "CVE-2026-160619"
+      ],
+      "in_kev": true,
+      "score": 71.5,
+      "also_covered_by": []
+    },
+    {
+      "title": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
+      "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+      "source": "The Hacker News",
+      "published": "2026-12-31T15:17:26+00:00",
+      "summary": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. According to the virtual networking solutions provider, the incident occurred between December 18 and 22, 2026, and targeted its internal network, databases and limited billing data, and potentially code repositories. In",
+      "category": "news",
+      "weight": 1.0,
+      "cves": [],
+      "in_kev": false,
+      "score": 52.55,
+      "also_covered_by": []
+    }
+  ],
+  "ai": [
+    {
+      "title": "2026’s biggest power play",
+      "url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+      "source": "The Verge (AI)",
+      "published": "2026-12-31T12:00:00+00:00",
+      "summary": "At the start of the year, Meta's new AI data center in rural Louisiana was expected to consume triple the amount of electricity annually that the City of New Orleans uses. Local utility Entergy intended to build three new gas plants to meet the energy demands of the $27 billion project. These plans were more […]",
+      "category": "ai",
+      "weight": 1.0,
+      "cves": [],
+      "in_kev": false,
+      "score": 14.45,
+      "also_covered_by": []
+    }
+  ],
+  "tool": {
+    "name": "osert-suite",
+    "full_name": "osert-org/osert-suite",
+    "url": "https://github.com/osert-org/osert-suite",
+    "description": "OSERT Suite: free and open-source web security testing. Intercepting proxy, Repeater, Intruder, Collaborator and a built-in ZAP scanner. Linux, macOS and Windows. AGPL-3.0.",
+    "stars": 3384,
+    "license": "AGPL-3.0",
+    "topics": [
+      "application-security",
+      "appsec",
+      "bug-bounty",
+      "dast",
+      "http-proxy",
+      "infosec",
+      "intercepting-proxy",
+      "java",
+      "owasp",
+      "penetration-testing",
+      "pentesting",
+      "security",
+      "security-tools",
+      "vulnerability-scanner",
+      "web-application-security",
+      "web-security",
+      "zap"
+    ],
+    "language": "Java",
+    "created_at": "2026-10-19T03:29:08Z",
+    "pushed_at": "2026-12-31T19:40:13Z",
+    "score": 72.29
+  },
+  "lesson": {
+    "day": 12,
+    "index": 11,
+    "module": "Linux Foundations",
+    "title": "Users, groups and permissions",
+    "concept": "Read/write/execute permissions, owners and groups, and why least privilege matters.",
+    "resource_name": "Linux Journey",
+    "resource_url": "https://linuxjourney.com/"
+  },
+  "components": {
+    "news": [
+      {
+        "ref": "N1",
+        "card_title": "HaloPSA flaw added to CISA's KEV catalog",
+        "summary": "CISA added a HaloPSA flaw to its Known Exploited Vulnerabilities list. An unauthenticated attacker could reach ticket-import features through an API endpoint and run database operations, including creating admin access and resetting administrator passwords.",
+        "why_it_matters": "HaloPSA administrators should follow the vendor's mitigation guidance promptly and review their systems for unexpected admin accounts or changes.",
+        "ref_note": ""
+      },
+      {
+        "ref": "N2",
+        "card_title": "PaperCut NG/MF weak authentication now in KEV",
+        "summary": "CISA listed a weak authentication issue in PaperCut NG/MF as exploited. In the Release Station XML-RPC feature, a remote attacker without credentials may obtain a valid token and reach protected functions.",
+        "why_it_matters": "Organizations running PaperCut should apply vendor mitigations, follow CISA's listed requirements, and stop using the product if no mitigation is available."
+      },
+      {
+        "ref": "N3",
+        "card_title": "ZeroTier reports breach tied to suspected zero-day",
+        "summary": "ZeroTier disclosed that attackers accessed its systems between December 18 and 22, 2026, likely through a suspected zero-day in its Legacy Central platform. Internal networks, databases and limited billing data were affected.",
+        "why_it_matters": "ZeroTier users should read the vendor's guidance, which urges recreating networks, and review their own accounts and configurations."
+      }
+    ],
+    "ai": [
+      {
+        "ref": "A1",
+        "card_title": "AI's growing appetite for electricity",
+        "summary": "A report looks at Meta's planned AI data center in rural Louisiana, which was expected to use about triple the yearly electricity of New Orleans. The local utility planned three new gas plants to supply it.",
+        "why_it_matters": "AI growth relies on physical infrastructure, so energy supply and planning are becoming important parts of the technology's wider impact."
+      }
+    ],
+    "tool": {
+      "card_title": "OSERT Suite: open-source web security testing",
+      "what_it_does": "OSERT Suite is a free, open-source toolkit with an intercepting proxy, Repeater, Intruder, Collaborator and a built-in ZAP scanner for examining web application security.",
+      "who_its_for": "Learners and security testers who work on web apps they own or are authorized to test."
+    },
+    "lesson": {
+      "explanation": "Every Linux file has an owner, a group and settings for who may read, write or execute it. Think of a building with keys: each person gets only the keys needed for their job. That is least privilege, and it limits damage when an account is misused."
+    },
+    "tip": "Give every account and service only the access it needs. Review permissions and admin accounts regularly, and remove anything unused or unexpected.",
+    "hashtags": [
+      "#CyberSecurity",
+      "#InfoSec",
+      "#CISA",
+      "#KEV",
+      "#VulnerabilityManagement",
+      "#Linux",
+      "#AppSec",
+      "#AI",
+      "#BlueTeam",
+      "#LearnCybersecurity"
+    ],
+    "alt_text": "Daily Lucky Hackmind security roundup covering exploited HaloPSA and PaperCut flaws, a ZeroTier breach, AI data center energy use, the OSERT Suite tool and a Linux permissions lesson."
+  },
+  "posts": {
+    "date": "2027-01-01",
+    "day_number": 12,
+    "facebook": "🛡️ Daily Cyber Brief · Fri, 1 Jan 2027\n\n📰 TOP 3 CYBER NEWS\n\n1. HaloPSA flaw added to CISA's KEV catalog\nCISA added a HaloPSA flaw to its Known Exploited Vulnerabilities list. An unauthenticated attacker could reach ticket-import features through an API endpoint and run database operations, including creating admin access and resetting administrator passwords.\nWhy it matters: HaloPSA administrators should follow the vendor's mitigation guidance promptly and review their systems for unexpected admin accounts or changes.\nSource: CISA KEV · https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160777\n\n2. PaperCut NG/MF weak authentication now in KEV\nCISA listed a weak authentication issue in PaperCut NG/MF as exploited. In the Release Station XML-RPC feature, a remote attacker without credentials may obtain a valid token and reach protected functions.\nWhy it matters: Organizations running PaperCut should apply vendor mitigations, follow CISA's listed requirements, and stop using the product if no mitigation is available.\nSource: CISA KEV · https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-94182\n\n3. ZeroTier reports breach tied to suspected zero-day\nZeroTier disclosed that attackers accessed its systems between December 18 and 22, 2026, likely through a suspected zero-day in its Legacy Central platform. Internal networks, databases and limited billing data were affected.\nWhy it matters: ZeroTier users should read the vendor's guidance, which urges recreating networks, and review their own accounts and configurations.\nSource: The Hacker News · https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html\n\n🤖 AI UPDATE\nAI's growing appetite for electricity\nA report looks at Meta's planned AI data center in rural Louisiana, which was expected to use about triple the yearly electricity of New Orleans. The local utility planned three new gas plants to supply it.\nWhy it matters: AI growth relies on physical infrastructure, so energy supply and planning are becoming important parts of the technology's wider impact.\nSource: The Verge (AI) · https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids\n\n🛠️ TOOL OF THE DAY: Osert-suite\nOSERT Suite is a free, open-source toolkit with an intercepting proxy, Repeater, Intruder, Collaborator and a built-in ZAP scanner for examining web application security.\nLearners and security testers who work on web apps they own or are authorized to test.\n3.4k GitHub stars · AGPL-3.0 license · Java\nhttps://github.com/osert-org/osert-suite\nFor learning, defence and authorized testing only.\n\n🎓 LEARNING PATHWAY · Day 12: Users, groups and permissions\nEvery Linux file has an owner, a group and settings for who may read, write or execute it. Think of a building with keys: each person gets only the keys needed for their job. That is least privilege, and it limits damage when an account is misused.\nFree resource: Linux Journey\nhttps://linuxjourney.com/\n\n💡 TIP OF THE DAY\nGive every account and service only the access it needs. Review permissions and admin accounts regularly, and remove anything unused or unexpected.\n\nFollow Lucky Hackmind for a new brief every morning.\n\n#CyberSecurity #InfoSec #CISA #KEV #VulnerabilityManagement",
+    "instagram": "🛡️ Daily Cyber Brief · Fri, 1 Jan 2027\n\n📰 Top stories\n1. HaloPSA flaw added to CISA's KEV catalog: CISA added a HaloPSA flaw to its Known Exploited Vulnerabilities list. An unauthenticated attacker could reach ticket-import features through an API endpoint and run database operations, including creating admin access and resetting administrator passwords.\n2. PaperCut NG/MF weak authentication now in KEV: CISA listed a weak authentication issue in PaperCut NG/MF as exploited. In the Release Station XML-RPC feature, a remote attacker without credentials may obtain a valid token and reach protected functions.\n3. ZeroTier reports breach tied to suspected zero-day: ZeroTier disclosed that attackers accessed its systems between December 18 and 22, 2026, likely through a suspected zero-day in its Legacy Central platform. Internal networks, databases and limited billing data were affected.\n\n🤖 AI update: AI's growing appetite for electricity. A report looks at Meta's planned AI data center in rural Louisiana, which was expected to use about triple the yearly electricity of New Orleans.\n\n🛠️ Tool of the Day: Osert-suite. OSERT Suite is a free, open-source toolkit with an intercepting proxy, Repeater, Intruder, Collaborator and a built-in ZAP scanner for examining web application security.\n(Authorized use only.)\n\n🎓 Learning Pathway · Day 12: Users, groups and permissions\nEvery Linux file has an owner, a group and settings for who may read, write or execute it. Think of a building with keys: each person gets only the keys needed for their job. That is least privilege, and it limits damage when an account is misused.\nFree resource: Linux Journey\n\n💡 Tip: Give every account and service only the access it needs. Review permissions and admin accounts regularly, and remove anything unused or unexpected.\n\nSources: CISA KEV, The Hacker News, The Verge (AI), GitHub\n🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio\n\n#CyberSecurity #InfoSec #CISA #KEV #VulnerabilityManagement #Linux #AppSec #AI #BlueTeam #LearnCybersecurity",
+    "linkedin_body": "Daily Cyber Brief | Fri, 1 Jan 2027\n\nTop 3 in cybersecurity today:\n\n1. HaloPSA flaw added to CISA's KEV catalog\nCISA added a HaloPSA flaw to its Known Exploited Vulnerabilities list.\nhttps://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160777\n\n2. PaperCut NG/MF weak authentication now in KEV\nCISA listed a weak authentication issue in PaperCut NG/MF as exploited.\nhttps://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-94182\n\n3. ZeroTier reports breach tied to suspected zero-day\nZeroTier disclosed that attackers accessed its systems between December 18 and 22, 2026, likely through a suspected zero-day in its Legacy Central platform.\nhttps://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html\n\nAI update: AI's growing appetite for electricity\nhttps://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids\n\nTool of the Day: Osert-suite (3.4k GitHub stars). Authorized use only.\nhttps://github.com/osert-org/osert-suite\n\nLearning Pathway, Day 12: Users, groups and permissions\nFree resource: https://linuxjourney.com/\n\nTip: Give every account and service only the access it needs. Review permissions and admin accounts regularly, and remove anything unused or unexpected.",
+    "linkedin_hashtags": [
+      "#CyberSecurity",
+      "#InfoSec",
+      "#CISA",
+      "#KEV",
+      "#VulnerabilityManagement"
+    ],
+    "alt_text": "Daily Lucky Hackmind security roundup covering exploited HaloPSA and PaperCut flaws, a ZeroTier breach, AI data center energy use, the OSERT Suite tool and a Linux permissions lesson.",
+    "warnings": []
+  },
+  "image_url": "https://luckyhackmind.github.io/lucky-hackmind-agent/cards/2027-01-01.jpg",
+  "selection": {
+    "news": [
+      {
+        "title": "CISA adds CVE-2026-160777 (Halo Service Solutions HaloPSA) to Known Exploited Vulnerabilities",
+        "source": "CISA KEV",
+        "score": 75.95,
+        "why": [
+          "source weight 1.25",
+          "CVE in CISA KEV (+30)",
+          "exploited signal ['exploited'] (+25)",
+          "has CVE ID (+4)",
+          "covered by 2 outlets (+4)",
+          "recency +0.5"
+        ]
+      },
+      {
+        "title": "CISA adds CVE-2026-94182 (PaperCut PaperCut NG/MF) to Known Exploited Vulnerabilities",
+        "source": "CISA KEV",
+        "score": 71.5,
+        "why": [
+          "source weight 1.25",
+          "CVE in CISA KEV (+30)",
+          "exploited signal ['exploited'] (+25)",
+          "has CVE ID (+4)",
+          "recency +0.0"
+        ]
+      },
+      {
+        "title": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
+        "source": "The Hacker News",
+        "score": 52.55,
+        "why": [
+          "source weight 1",
+          "exploited signal ['zero-day'] (+25)",
+          "breach signal ['breach'] (+12)",
+          "recency +5.5"
+        ]
+      }
+    ],
+    "runner_ups": [
+      {
+        "title": "In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor",
+        "source": "SecurityWeek",
+        "score": 50.05
+      },
+      {
+        "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+        "source": "BleepingComputer",
+        "score": 37.36
+      },
+      {
+        "title": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft",
+        "source": "The Hacker News",
+        "score": 33.4
+      },
+      {
+        "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
+        "source": "BleepingComputer",
+        "score": 29.23
+      },
+      {
+        "title": "Zoho confirms data breach after hackers compromise employee accounts",
+        "source": "BleepingComputer",
+        "score": 28.87
+      }
+    ],
+    "candidates": {
+      "news": 35,
+      "ai": 1,
+      "tools": 92
+    }
+  },
+  "feed_errors": [],
+  "video": {
+    "status": "ready",
+    "url": "https://luckyhackmind.github.io/lucky-hackmind-agent/videos/2027-01-01.mp4",
+    "duration": 62.63
+  }
+}

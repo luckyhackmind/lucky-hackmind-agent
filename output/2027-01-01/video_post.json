@@ -1,0 +1,61 @@
+{
+  "title": "Day 12: Users, groups and permissions, explained simply",
+  "facebook": "🎓 Learn cybersecurity in simple words, one lesson a day.\nDay 12: Users, groups and permissions. Every Linux file has an owner, a group and settings for who may read, write or execute it.\n\n📰 Top stories\n1. HaloPSA flaw added to CISA's KEV catalog\n2. PaperCut NG/MF weak authentication now in KEV\n3. ZeroTier reports breach tied to suspected zero-day\n\n💡 Quick tip: Give every account and service only the access it needs. Review permissions and admin accounts regularly, and remove anything unused or unexpected.\n\n🛠️ Tool of the Day: OSERT Suite, open-source web security testing (authorized use only)\n\n🔗 Sources\n• Linux Journey: https://linuxjourney.com/\n• CISA KEV: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160777\n• CISA KEV: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-94182\n• The Hacker News: https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html\n• OSERT Suite: https://github.com/osert-org/osert-suite\n\nFollow Lucky Hackmind to learn something new every day.\n\n#CyberSecurity #InfoSec #CISA #KEV #VulnerabilityManagement",
+  "instagram": "🎓 Learn cybersecurity in simple words, one lesson a day.\nDay 12: Users, groups and permissions. Every Linux file has an owner, a group and settings for who may read, write or execute it.\n\n📰 Top stories\n1. HaloPSA flaw added to CISA's KEV catalog\n2. PaperCut NG/MF weak authentication now in KEV\n3. ZeroTier reports breach tied to suspected zero-day\n\n💡 Quick tip: Give every account and service only the access it needs. Review permissions and admin accounts regularly, and remove anything unused or unexpected.\n\n🛠️ Tool of the Day: OSERT Suite, open-source web security testing (authorized use only)\n\nSources: Linux Journey, CISA KEV, The Hacker News, OSERT Suite\n🔗 Source links are in today's post on our Facebook page (Lucky Hackmind)\n\nFollow Lucky Hackmind to learn something new every day.\n\n#CyberSecurity #InfoSec #CISA #KEV #VulnerabilityManagement #Linux #AppSec #AI #BlueTeam #LearnCybersecurity",
+  "linkedin": "Learn cybersecurity in simple words, one lesson a day.\nDay 12: Users, groups and permissions. Every Linux file has an owner, a group and settings for who may read, write or execute it.\n\nTop stories\n1. HaloPSA flaw added to CISA's KEV catalog\n2. PaperCut NG/MF weak authentication now in KEV\n3. ZeroTier reports breach tied to suspected zero-day\n\nQuick tip: Give every account and service only the access it needs. Review permissions and admin accounts regularly, and remove anything unused or unexpected.\n\nTool of the Day: OSERT Suite, open-source web security testing (authorized use only)\n\nSources:\n• Linux Journey: https://linuxjourney.com/\n• CISA KEV: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160777\n• CISA KEV: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-94182\n• The Hacker News: https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html\n• OSERT Suite: https://github.com/osert-org/osert-suite\n\nFollow along for a new lesson every day.",
+  "youtube": "Learn cybersecurity in simple words, one lesson a day.\nDay 12: Users, groups and permissions. Every Linux file has an owner, a group and settings for who may read, write or execute it.\n\nTop stories\n1. HaloPSA flaw added to CISA's KEV catalog\n2. PaperCut NG/MF weak authentication now in KEV\n3. ZeroTier reports breach tied to suspected zero-day\n\nQuick tip: Give every account and service only the access it needs. Review permissions and admin accounts regularly, and remove anything unused or unexpected.\n\nTool of the Day: OSERT Suite, open-source web security testing (authorized use only)\n\nSources:\n• Linux Journey: https://linuxjourney.com/\n• CISA KEV: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160777\n• CISA KEV: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-94182\n• The Hacker News: https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html\n• OSERT Suite: https://github.com/osert-org/osert-suite\n\nSubscribe to Lucky Hackmind for a new cyber lesson every day.\n\n#CyberSecurity #InfoSec #CISA #KEV #Shorts",
+  "tiktok": "🎓 Learn cybersecurity in simple words, one lesson a day.\nDay 12: Users, groups and permissions. Every Linux file has an owner, a group and settings for who may read, write or execute it.\n\n📰 Top stories\n1. HaloPSA flaw added to CISA's KEV catalog\n2. PaperCut NG/MF weak authentication now in KEV\n3. ZeroTier reports breach tied to suspected zero-day\n\n💡 Quick tip: Give every account and service only the access it needs. Review permissions and admin accounts regularly, and remove anything unused or unexpected.\n\n🛠️ Tool of the Day: OSERT Suite, open-source web security testing (authorized use only)\n\nSources: Linux Journey, CISA KEV, The Hacker News, OSERT Suite\n🔗 Source links are in today's post on our Facebook page (Lucky Hackmind)\n\nFollow Lucky Hackmind to learn something new every day.\n\n#CyberSecurity #InfoSec #CISA #KEV #VulnerabilityManagement",
+  "linkedin_hashtags": [
+    "#CyberSecurity",
+    "#InfoSec",
+    "#CISA",
+    "#KEV",
+    "#VulnerabilityManagement"
+  ],
+  "cover_ms": 2500,
+  "duration": 62.63,
+  "level": 2,
+  "scenes": [
+    {
+      "kind": "hook",
+      "voice": "Learn cybersecurity in simple words, one lesson a day. Today's lesson: Users, groups and permissions.",
+      "seconds": 7.47
+    },
+    {
+      "kind": "lesson",
+      "voice": "Every Linux file has an owner, a group and settings for who may read, write or execute it. Think of a building with keys: each person gets only the keys needed for their job.",
+      "seconds": 11.43
+    },
+    {
+      "kind": "news",
+      "voice": "Now, the top stories. First, HaloPSA flaw added to CISA's KEV catalog.",
+      "seconds": 6.53
+    },
+    {
+      "kind": "news",
+      "voice": "Second, PaperCut NG/MF weak authentication now in KEV.",
+      "seconds": 6.0
+    },
+    {
+      "kind": "news",
+      "voice": "Third, ZeroTier reports breach tied to suspected zero-day.",
+      "seconds": 6.0
+    },
+    {
+      "kind": "tip",
+      "voice": "Here's a quick security tip. Give every account and service only the access it needs. Review permissions and admin accounts regularly, and remove anything unused or unexpected.",
+      "seconds": 11.9
+    },
+    {
+      "kind": "tool",
+      "voice": "And the tool of the day: OSERT Suite, open-source web security testing. For authorized use only.",
+      "seconds": 7.37
+    },
+    {
+      "kind": "outro",
+      "voice": "Sources are in the caption. Follow Lucky Hackmind to learn something new every day.",
+      "seconds": 5.93
+    }
+  ],
+  "video_url": "https://luckyhackmind.github.io/lucky-hackmind-agent/videos/2027-01-01.mp4"
+}
