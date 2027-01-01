@@ -491,6 +491,56 @@
       "key": "colombo-77/trapman",
       "url": "https://github.com/colombo-77/Trapman",
       "title": "colombo-77/Trapman"
+    },
+    {
+      "type": "news",
+      "date": "2027-01-01",
+      "title": "CISA adds CVE-2026-160777 (Halo Service Solutions HaloPSA) to Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160777",
+      "url_norm": "https://cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160777",
+      "cves": [
+        "CVE-2026-160777"
+      ],
+      "source": "CISA KEV"
+    },
+    {
+      "type": "news",
+      "date": "2027-01-01",
+      "title": "CISA adds CVE-2026-94182 (PaperCut PaperCut NG/MF) to Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-94182",
+      "url_norm": "https://cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-94182",
+      "cves": [
+        "CVE-2026-94182",
+        "CVE-2026-160616",
+        "CVE-2026-160618",
+        "CVE-2026-160619"
+      ],
+      "source": "CISA KEV"
+    },
+    {
+      "type": "news",
+      "date": "2027-01-01",
+      "title": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks",
+      "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+      "url_norm": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+      "cves": [],
+      "source": "The Hacker News"
+    },
+    {
+      "type": "ai",
+      "date": "2027-01-01",
+      "title": "2026’s biggest power play",
+      "url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+      "url_norm": "https://theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+      "cves": [],
+      "source": "The Verge (AI)"
+    },
+    {
+      "type": "tool",
+      "date": "2027-01-01",
+      "key": "osert-org/osert-suite",
+      "url": "https://github.com/osert-org/osert-suite",
+      "title": "osert-org/osert-suite"
     }
   ]
 }
