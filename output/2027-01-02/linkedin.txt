@@ -1,0 +1,26 @@
+Daily Cyber Brief | Sat, 2 Jan 2027
+
+Top 3 in cybersecurity today:
+
+1. Foxit Admin Console breach prompts secret rotation
+Foxit reported a coordinated attack on its systems, including its Admin Console.
+https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html
+
+2. Zapier incident exposes customer and config data
+Zapier disclosed that an outside party used a team member's account to reach its Looker analytics tool.
+https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html
+
+3. New iOS exploit kit d0wnp0ur targets session cookies
+Reporting describes a new exploit kit, named d0wnp0ur, placed on compromised websites.
+https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/
+
+AI update: Plaud breach may expose private AI recordings
+https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder
+
+Tool of the Day: AdvisoryGuard (3.1k GitHub stars). Authorized use only.
+https://github.com/zuhairhalawa/AdvisoryGuard
+
+Learning Pathway, Day 13: Processes and services
+Free resource: https://linuxjourney.com/
+
+#CyberSecurity #InfoSec #DataBreach #AI #SOC

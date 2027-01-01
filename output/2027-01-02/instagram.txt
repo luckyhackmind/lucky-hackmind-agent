@@ -1,0 +1,22 @@
+🛡️ Daily Cyber Brief · Sat, 2 Jan 2027
+
+📰 Top stories
+1. Foxit Admin Console breach prompts secret rotation: Foxit reported a coordinated attack on its systems, including its Admin Console. Attackers abused a cross-tenant authorization flaw and reached some customer integration settings and credentials.
+2. Zapier incident exposes customer and config data: Zapier disclosed that an outside party used a team member's account to reach its Looker analytics tool. Permissions there were abused to query customer records and Zap configuration data during a months-long window in 2026.
+3. New iOS exploit kit d0wnp0ur targets session cookies: Reporting describes a new exploit kit, named d0wnp0ur, placed on compromised websites. It aims at vulnerable iPhones running iOS 27 to steal session cookies and take over online accounts.
+
+🤖 AI update: Plaud breach may expose private AI recordings. Plaud announced a data breach in which an attacker actually accessed stored data.
+
+🛠️ Tool of the Day: AdvisoryGuard. AdvisoryGuard is a command-line tool that checks security advisories before release, flagging accidental data loss and risky changes to metadata such as severity scoring.
+(Authorized use only.)
+
+🎓 Learning Pathway · Day 13: Processes and services
+A process is a running program; a service is a process that runs in the background, like staff working behind the scenes in a shop. Defenders learn what is normal, then investigate unfamiliar names, odd locations or unexpected network activity.
+Free resource: Linux Journey
+
+💡 Tip: Treat any secret exposed in a vendor breach as compromised: rotate API keys, tokens and app secrets, and prefer short-lived credentials with the minimum permissions needed.
+
+Sources: The Hacker News, BleepingComputer, The Verge (AI), GitHub
+🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio
+
+#CyberSecurity #InfoSec #DataBreach #AI #SOC #Linux #ThreatIntelligence #iOS #SupplyChainSecurity #BlueTeam

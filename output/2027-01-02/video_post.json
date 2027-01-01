@@ -1,0 +1,61 @@
+{
+  "title": "Day 13: Processes and services, explained simply",
+  "facebook": "🎓 Learn cybersecurity in simple words, one lesson a day.\nDay 13: Processes and services. A process is a running program; a service is a process that runs in the background, like staff working behind the scenes in a shop.\n\n📰 Top stories\n1. Foxit Admin Console breach prompts secret rotation\n2. Zapier incident exposes customer and config data\n3. New iOS exploit kit d0wnp0ur targets session cookies\n\n💡 Quick tip: Treat any secret exposed in a vendor breach as compromised: rotate API keys, tokens and app secrets, and prefer short-lived credentials with the minimum permissions needed.\n\n🛠️ Tool of the Day: AdvisoryGuard, check advisories pre-publish (authorized use only)\n\n🔗 Sources\n• Linux Journey: https://linuxjourney.com/\n• The Hacker News: https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html\n• The Hacker News: https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html\n• BleepingComputer: https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/\n• AdvisoryGuard: https://github.com/zuhairhalawa/AdvisoryGuard\n\nFollow Lucky Hackmind to learn something new every day.\n\n#CyberSecurity #InfoSec #DataBreach #AI #SOC",
+  "instagram": "🎓 Learn cybersecurity in simple words, one lesson a day.\nDay 13: Processes and services. A process is a running program; a service is a process that runs in the background, like staff working behind the scenes in a shop.\n\n📰 Top stories\n1. Foxit Admin Console breach prompts secret rotation\n2. Zapier incident exposes customer and config data\n3. New iOS exploit kit d0wnp0ur targets session cookies\n\n💡 Quick tip: Treat any secret exposed in a vendor breach as compromised: rotate API keys, tokens and app secrets, and prefer short-lived credentials with the minimum permissions needed.\n\n🛠️ Tool of the Day: AdvisoryGuard, check advisories pre-publish (authorized use only)\n\nSources: Linux Journey, The Hacker News, BleepingComputer, AdvisoryGuard\n🔗 Source links are in today's post on our Facebook page (Lucky Hackmind)\n\nFollow Lucky Hackmind to learn something new every day.\n\n#CyberSecurity #InfoSec #DataBreach #AI #SOC #Linux #ThreatIntelligence #iOS #SupplyChainSecurity #BlueTeam",
+  "linkedin": "Learn cybersecurity in simple words, one lesson a day.\nDay 13: Processes and services. A process is a running program; a service is a process that runs in the background, like staff working behind the scenes in a shop.\n\nTop stories\n1. Foxit Admin Console breach prompts secret rotation\n2. Zapier incident exposes customer and config data\n3. New iOS exploit kit d0wnp0ur targets session cookies\n\nQuick tip: Treat any secret exposed in a vendor breach as compromised: rotate API keys, tokens and app secrets, and prefer short-lived credentials with the minimum permissions needed.\n\nTool of the Day: AdvisoryGuard, check advisories pre-publish (authorized use only)\n\nSources:\n• Linux Journey: https://linuxjourney.com/\n• The Hacker News: https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html\n• The Hacker News: https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html\n• BleepingComputer: https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/\n• AdvisoryGuard: https://github.com/zuhairhalawa/AdvisoryGuard\n\nFollow along for a new lesson every day.",
+  "youtube": "Learn cybersecurity in simple words, one lesson a day.\nDay 13: Processes and services. A process is a running program; a service is a process that runs in the background, like staff working behind the scenes in a shop.\n\nTop stories\n1. Foxit Admin Console breach prompts secret rotation\n2. Zapier incident exposes customer and config data\n3. New iOS exploit kit d0wnp0ur targets session cookies\n\nQuick tip: Treat any secret exposed in a vendor breach as compromised: rotate API keys, tokens and app secrets, and prefer short-lived credentials with the minimum permissions needed.\n\nTool of the Day: AdvisoryGuard, check advisories pre-publish (authorized use only)\n\nSources:\n• Linux Journey: https://linuxjourney.com/\n• The Hacker News: https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html\n• The Hacker News: https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html\n• BleepingComputer: https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/\n• AdvisoryGuard: https://github.com/zuhairhalawa/AdvisoryGuard\n\nSubscribe to Lucky Hackmind for a new cyber lesson every day.\n\n#CyberSecurity #InfoSec #DataBreach #AI #Shorts",
+  "tiktok": "🎓 Learn cybersecurity in simple words, one lesson a day.\nDay 13: Processes and services. A process is a running program; a service is a process that runs in the background, like staff working behind the scenes in a shop.\n\n📰 Top stories\n1. Foxit Admin Console breach prompts secret rotation\n2. Zapier incident exposes customer and config data\n3. New iOS exploit kit d0wnp0ur targets session cookies\n\n💡 Quick tip: Treat any secret exposed in a vendor breach as compromised: rotate API keys, tokens and app secrets, and prefer short-lived credentials with the minimum permissions needed.\n\n🛠️ Tool of the Day: AdvisoryGuard, check advisories pre-publish (authorized use only)\n\nSources: Linux Journey, The Hacker News, BleepingComputer, AdvisoryGuard\n🔗 Source links are in today's post on our Facebook page (Lucky Hackmind)\n\nFollow Lucky Hackmind to learn something new every day.\n\n#CyberSecurity #InfoSec #DataBreach #AI #SOC",
+  "linkedin_hashtags": [
+    "#CyberSecurity",
+    "#InfoSec",
+    "#DataBreach",
+    "#AI",
+    "#SOC"
+  ],
+  "cover_ms": 2500,
+  "duration": 69.23,
+  "level": 2,
+  "scenes": [
+    {
+      "kind": "hook",
+      "voice": "Learn cybersecurity in simple words, one lesson a day. Today's lesson: Processes and services.",
+      "seconds": 7.17
+    },
+    {
+      "kind": "lesson",
+      "voice": "A process is a running program; a service is a process that runs in the background, like staff working behind the scenes in a shop. Defenders learn what is normal, then investigate unfamiliar names, odd locations or unexpected network activity.",
+      "seconds": 16.6
+    },
+    {
+      "kind": "news",
+      "voice": "Now, the top stories. First, Foxit Admin Console breach prompts secret rotation.",
+      "seconds": 6.4
+    },
+    {
+      "kind": "news",
+      "voice": "Second, Zapier incident exposes customer and config data.",
+      "seconds": 6.0
+    },
+    {
+      "kind": "news",
+      "voice": "Third, New iOS exploit kit d0wnp0ur targets session cookies.",
+      "seconds": 6.57
+    },
+    {
+      "kind": "tip",
+      "voice": "Here's a quick security tip. Treat any secret exposed in a vendor breach as compromised: rotate API keys, tokens and app secrets, and prefer short-lived credentials with the minimum permissions needed.",
+      "seconds": 13.63
+    },
+    {
+      "kind": "tool",
+      "voice": "And the tool of the day: AdvisoryGuard, check advisories pre-publish. For authorized use only.",
+      "seconds": 6.93
+    },
+    {
+      "kind": "outro",
+      "voice": "Sources are in the caption. Follow Lucky Hackmind to learn something new every day.",
+      "seconds": 5.93
+    }
+  ],
+  "video_url": "https://luckyhackmind.github.io/lucky-hackmind-agent/videos/2027-01-02.mp4"
+}
