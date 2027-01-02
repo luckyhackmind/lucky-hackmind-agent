@@ -1,0 +1,31 @@
+{
+  "date": "2027-01-02",
+  "dry_run": false,
+  "published_at": "2027-01-02T09:38:44.166524+00:00",
+  "results": [
+    {
+      "platform": "facebook",
+      "ok": true,
+      "post_id": "1166360042674688",
+      "url": "https://www.facebook.com/reel/1166360042674688",
+      "error": "",
+      "skipped": false
+    },
+    {
+      "platform": "instagram",
+      "ok": true,
+      "post_id": "18065893526801939",
+      "url": "https://www.instagram.com/reel/DhsE8rhO7GL/",
+      "error": "",
+      "skipped": false
+    },
+    {
+      "platform": "linkedin",
+      "ok": true,
+      "post_id": "urn:li:ugcPost:7545061667634651136",
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7545061667634651136/",
+      "error": "",
+      "skipped": false
+    }
+  ]
+}
