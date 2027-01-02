@@ -1,0 +1,100 @@
+{
+  "date": "2027-01-02",
+  "dry_run": false,
+  "published_at": "2027-01-02T07:49:56.416508+00:00",
+  "results": [
+    {
+      "platform": "facebook",
+      "ok": true,
+      "post_id": "1576995685486305_122111177997582836",
+      "url": "https://www.facebook.com/1576995685486305_122111177997582836",
+      "error": "",
+      "skipped": false
+    },
+    {
+      "platform": "instagram",
+      "ok": true,
+      "post_id": "18116582216337539",
+      "url": "https://www.instagram.com/p/Dhr4TeFDYMF/",
+      "error": "",
+      "skipped": false
+    },
+    {
+      "platform": "linkedin",
+      "ok": true,
+      "post_id": "urn:li:share:7545033698316857344",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7545033698316857344/",
+      "error": "",
+      "skipped": false
+    }
+  ],
+  "selection": {
+    "news": [
+      {
+        "title": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
+        "source": "The Hacker News",
+        "score": 57.81,
+        "why": [
+          "source weight 1",
+          "exploited signal ['exploited'] (+25)",
+          "breach signal ['breach'] (+12)",
+          "widely used software ['Microsoft'] (+8)",
+          "recency +2.8"
+        ]
+      },
+      {
+        "title": "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens",
+        "source": "The Hacker News",
+        "score": 24.77,
+        "why": [
+          "source weight 1",
+          "breach signal ['breach', 'compromised'] (+12)",
+          "recency +2.8"
+        ]
+      },
+      {
+        "title": "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies",
+        "source": "BleepingComputer",
+        "score": 24.47,
+        "why": [
+          "source weight 1.15",
+          "widely used software ['iOS'] (+8)",
+          "recency +5.0"
+        ]
+      }
+    ],
+    "runner_ups": [
+      {
+        "title": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
+        "source": "The Hacker News",
+        "score": 23.15
+      },
+      {
+        "title": "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count",
+        "source": "The Hacker News",
+        "score": 14.3
+      },
+      {
+        "title": "ProjectDiscovery’s Own AI Agents Push Credential-Stealing Code Into Nuclei Templates",
+        "source": "The Hacker News",
+        "score": 14.24
+      },
+      {
+        "title": "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years",
+        "source": "The Hacker News",
+        "score": 13.98
+      }
+    ],
+    "candidates": {
+      "news": 10,
+      "ai": 4,
+      "tools": 95
+    }
+  },
+  "feed_errors": [],
+  "posts": {
+    "facebook": "🛡️ Daily Cyber Brief · Sat, 2 Jan 2027\n\n📰 TOP 3 CYBER NEWS\n\n1. Foxit Admin Console breach prompts secret rotation\nFoxit reported a coordinated attack on its systems, including its Admin Console. Attackers abused a cross-tenant authorization flaw and reached some customer integration settings and credentials.\nWhy it matters: Foxit customers using Microsoft Entra single sign-on should follow the vendor advisory and revoke and reissue any app secrets tied to the integration.\nSource: The Hacker News · https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html\n\n2. Zapier incident exposes customer and config data\nZapier disclosed that an outside party used a team member's account to reach its Looker analytics tool. Permissions there were abused to query customer records and Zap configuration data during a months-long window in 2026.\nWhy it matters: Zapier users should review the company's notice and rotate any API keys or access tokens stored in their automations.\nSource: The Hacker News · https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html\n\n3. New iOS exploit kit d0wnp0ur targets session cookies\nReporting describes a new exploit kit, named d0wnp0ur, placed on compromised websites. It aims at vulnerable iPhones running iOS 27 to steal session cookies and take over online accounts.\nWhy it matters: iPhone owners should install current iOS updates promptly, and teams should be ready to revoke sessions if account hijacking is suspected.\nSource: BleepingComputer · https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/\n\n🤖 AI UPDATE\nPlaud breach may expose private AI recordings\nPlaud announced a data breach in which an attacker actually accessed stored data. Users of its AI voice recorders may have had recordings, transcripts or AI summaries exposed.\nWhy it matters: Plaud users should read the company's notice, change their passwords, and think twice about recording sensitive conversations in cloud-linked tools.\nSource: The Verge (AI) · https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder\n\n🛠️ TOOL OF THE DAY: AdvisoryGuard\nAdvisoryGuard is a command-line tool that checks security advisories before release, flagging accidental data loss and risky changes to metadata such as severity scoring.\nMaintainers and security teams who publish vulnerability advisories and want a safety check in their release workflow.\n3.1k GitHub stars · MIT license · TypeScript\nhttps://github.com/zuhairhalawa/AdvisoryGuard\nFor learning, defence and authorized testing only.\n\n🎓 LEARNING PATHWAY · Day 13: Processes and services\nA process is a running program; a service is a process that runs in the background, like staff working behind the scenes in a shop. Defenders learn what is normal, then investigate unfamiliar names, odd locations or unexpected network activity.\nFree resource: Linux Journey\nhttps://linuxjourney.com/\n\n💡 TIP OF THE DAY\nTreat any secret exposed in a vendor breach as compromised: rotate API keys, tokens and app secrets, and prefer short-lived credentials with the minimum permissions needed.\n\nFollow Lucky Hackmind for a new brief every morning.\n\n#CyberSecurity #InfoSec #DataBreach #AI #SOC",
+    "instagram": "🛡️ Daily Cyber Brief · Sat, 2 Jan 2027\n\n📰 Top stories\n1. Foxit Admin Console breach prompts secret rotation: Foxit reported a coordinated attack on its systems, including its Admin Console. Attackers abused a cross-tenant authorization flaw and reached some customer integration settings and credentials.\n2. Zapier incident exposes customer and config data: Zapier disclosed that an outside party used a team member's account to reach its Looker analytics tool. Permissions there were abused to query customer records and Zap configuration data during a months-long window in 2026.\n3. New iOS exploit kit d0wnp0ur targets session cookies: Reporting describes a new exploit kit, named d0wnp0ur, placed on compromised websites. It aims at vulnerable iPhones running iOS 27 to steal session cookies and take over online accounts.\n\n🤖 AI update: Plaud breach may expose private AI recordings. Plaud announced a data breach in which an attacker actually accessed stored data.\n\n🛠️ Tool of the Day: AdvisoryGuard. AdvisoryGuard is a command-line tool that checks security advisories before release, flagging accidental data loss and risky changes to metadata such as severity scoring.\n(Authorized use only.)\n\n🎓 Learning Pathway · Day 13: Processes and services\nA process is a running program; a service is a process that runs in the background, like staff working behind the scenes in a shop. Defenders learn what is normal, then investigate unfamiliar names, odd locations or unexpected network activity.\nFree resource: Linux Journey\n\n💡 Tip: Treat any secret exposed in a vendor breach as compromised: rotate API keys, tokens and app secrets, and prefer short-lived credentials with the minimum permissions needed.\n\nSources: The Hacker News, BleepingComputer, The Verge (AI), GitHub\n🔗 Full links in today's post on our Facebook page (Lucky Hackmind) · link in bio\n\n#CyberSecurity #InfoSec #DataBreach #AI #SOC #Linux #ThreatIntelligence #iOS #SupplyChainSecurity #BlueTeam",
+    "linkedin": "Daily Cyber Brief | Sat, 2 Jan 2027\n\nTop 3 in cybersecurity today:\n\n1. Foxit Admin Console breach prompts secret rotation\nFoxit reported a coordinated attack on its systems, including its Admin Console.\nhttps://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html\n\n2. Zapier incident exposes customer and config data\nZapier disclosed that an outside party used a team member's account to reach its Looker analytics tool.\nhttps://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html\n\n3. New iOS exploit kit d0wnp0ur targets session cookies\nReporting describes a new exploit kit, named d0wnp0ur, placed on compromised websites.\nhttps://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/\n\nAI update: Plaud breach may expose private AI recordings\nhttps://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder\n\nTool of the Day: AdvisoryGuard (3.1k GitHub stars). Authorized use only.\nhttps://github.com/zuhairhalawa/AdvisoryGuard\n\nLearning Pathway, Day 13: Processes and services\nFree resource: https://linuxjourney.com/\n\n#CyberSecurity #InfoSec #DataBreach #AI #SOC"
+  }
+}

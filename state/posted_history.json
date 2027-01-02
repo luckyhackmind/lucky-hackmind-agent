@@ -541,6 +541,49 @@
       "key": "osert-org/osert-suite",
       "url": "https://github.com/osert-org/osert-suite",
       "title": "osert-org/osert-suite"
+    },
+    {
+      "type": "news",
+      "date": "2027-01-02",
+      "title": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
+      "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+      "url_norm": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+      "cves": [],
+      "source": "The Hacker News"
+    },
+    {
+      "type": "news",
+      "date": "2027-01-02",
+      "title": "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens",
+      "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
+      "url_norm": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
+      "cves": [],
+      "source": "The Hacker News"
+    },
+    {
+      "type": "news",
+      "date": "2027-01-02",
+      "title": "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies",
+      "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/",
+      "url_norm": "https://bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies",
+      "cves": [],
+      "source": "BleepingComputer"
+    },
+    {
+      "type": "ai",
+      "date": "2027-01-02",
+      "title": "Plaud says a hacker may have accessed your private recordings and conversations",
+      "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+      "url_norm": "https://theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+      "cves": [],
+      "source": "The Verge (AI)"
+    },
+    {
+      "type": "tool",
+      "date": "2027-01-02",
+      "key": "zuhairhalawa/advisoryguard",
+      "url": "https://github.com/zuhairhalawa/AdvisoryGuard",
+      "title": "zuhairhalawa/AdvisoryGuard"
     }
   ]
 }

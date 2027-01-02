@@ -1,5 +1,5 @@
 {
-  "next_index": 12,
+  "next_index": 13,
   "cycle": 1,
   "history": [
     {
@@ -61,6 +61,11 @@
       "date": "2027-01-01",
       "day": 12,
       "title": "Users, groups and permissions"
+    },
+    {
+      "date": "2027-01-02",
+      "day": 13,
+      "title": "Processes and services"
     }
   ]
 }
