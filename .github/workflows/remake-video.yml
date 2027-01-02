@@ -44,7 +44,7 @@ jobs:
           pip install -r requirements.txt -r requirements-video.txt
 
       - name: Cache the voice model
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/kokoro
           key: kokoro-v1.0
